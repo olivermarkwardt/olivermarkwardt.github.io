@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="HONEY – THE VIZSLADOR: tap, click or press space to help Honey the golden-brown Vizslador leap through the gaps between the green pipes." />
+<meta name="description" content="HONEY – THE VIZSLADOR: Honey runs along the floor — tap, click or press space to jump, tap again in the air for up to 3 ear-flap jumps, then land to refill and leap through the gaps between the green pipes." />
 <link rel="icon" href="data:," />
 <title>HONEY – THE VIZSLADOR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,6 +39,21 @@
   #score.show{display:block}
   #score.pop{animation:pop .28s ease}
   @keyframes pop{40%{transform:translateX(-50%) scale(1.22)}}
+
+  /* remaining jumps: three paws that empty as jumps are used */
+  #jumpHud{
+    position:absolute;top:max(12px,env(safe-area-inset-top,0px));left:12px;z-index:10;
+    display:none;align-items:center;gap:5px;padding:8px 12px 8px 13px;border-radius:999px;
+    background:rgba(255,248,234,.92);border:3px solid var(--ink);
+    box-shadow:0 4px 0 rgba(64,32,10,.45);pointer-events:none;
+  }
+  #jumpHud.show{display:flex}
+  #jumpHud .jumpLabel{font-weight:700;font-size:12px;letter-spacing:.12em;color:#5b3410;margin-right:2px}
+  #jumpHud .jumpPaw{width:23px;height:23px;color:#f59a1d;transition:opacity .18s ease,transform .18s ease,color .18s ease}
+  #jumpHud .jumpPaw svg{width:100%;height:100%;fill:currentColor;stroke:var(--ink);stroke-width:4;display:block}
+  #jumpHud .jumpPaw.used{color:#c9b896;opacity:.38;transform:scale(.82)}
+  #jumpHud.deny{animation:deny .3s ease}
+  @keyframes deny{25%{transform:translateX(-4px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
 
   #muteBtn{
     position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:20;
@@ -85,8 +100,15 @@
   .bestLine{margin:16px 0 0;font-weight:700;color:#fff;font-size:16px;letter-spacing:.04em;
     text-shadow:0 2px 0 rgba(29,43,18,.65),0 3px 8px rgba(29,43,18,.5)}
   .bestLine:empty{display:none}
+  .howTo{
+    margin:16px 0 0;padding:10px 18px;border-radius:16px;max-width:min(430px,92vw);
+    background:rgba(255,248,234,.92);border:3px solid var(--ink);
+    box-shadow:0 5px 0 rgba(64,32,10,.4);
+    font-weight:600;font-size:clamp(15px,4.2vw,18px);line-height:1.35;color:#5b3410;
+  }
+  .howTo strong{color:#d92323}
   .tapPrompt{
-    position:relative;margin-top:auto;margin-bottom:13vh;
+    position:relative;margin-top:auto;margin-bottom:25vh;
     padding:16px 44px 15px;border-radius:20px;
     font-weight:700;font-size:clamp(21px,5.4vw,28px);letter-spacing:.14em;color:#5b3410;
     background:var(--btn-grad);border:3.5px solid var(--ink);
@@ -161,20 +183,31 @@
     .panel{padding-top:26px}
     .scoreRow .value{font-size:32px}
     #playAgain{padding:13px;font-size:20px}
-    .tapPrompt{margin-bottom:10vh}
+    .tapPrompt{margin-bottom:21vh}
+    h1.title{font-size:54px}
+    .subtitle{font-size:23px}
+    .howTo{margin-top:10px;padding:8px 14px;font-size:14px}
+    .pawMark svg{width:32px;height:32px}
   }
   @media (prefers-reduced-motion:reduce){
-    .tapPrompt,.panel,.overTitle,#score.pop{animation:none}
+    .tapPrompt,.panel,.overTitle,#score.pop,#jumpHud.deny{animation:none}
   }
 </style>
 </head>
 <body>
 <div id="wrap">
   <h1 class="sr-only">HONEY – THE VIZSLADOR</h1>
-  <p class="sr-only">Tap, click, or press space to flap Honey the Vizslador's ears and fly her through the gaps between the green pipes. Catch golden paw prints for a bonus point. Press M to mute.</p>
-  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to help Honey fly."></canvas>
+  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then tap again in the air to flap her ears for up to 3 jumps in total. Land back on the floor to refill her jumps. Leap through the gaps between the green pipes and catch golden paw prints for a bonus point. Press M to mute.</p>
+  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, and tap again in the air for up to 3 jumps."></canvas>
 
   <div id="score" aria-hidden="true">0</div>
+
+  <div id="jumpHud" aria-hidden="true">
+    <span class="jumpLabel">JUMPS</span>
+    <span class="jumpPaw"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></span>
+    <span class="jumpPaw"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></span>
+    <span class="jumpPaw"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></span>
+  </div>
 
   <button id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -193,6 +226,7 @@
     <h1 class="title">HONEY</h1>
     <p class="subtitle">THE VIZSLADOR</p>
     <p class="bestLine" id="bestLine"></p>
+    <p class="howTo">Tap to jump from the floor!<br />Tap again in the air — up to <strong>3 jumps</strong> —<br />then land to refill her jumps.</p>
     <div class="tapPrompt">TAP TO PLAY
       <span class="tab" aria-hidden="true">
         <svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg>
@@ -255,8 +289,11 @@
   "use strict";
 
   /* HONEY – THE VIZSLADOR
-     The simple classic: tap / click / Space to help Honey leap through
-     the gaps between the green pipes, catching golden paw prints for a
+     Honey runs along the floor. Tap / click / Space makes her jump from
+     the floor with a big ear-flap; tapping again in the air gives extra
+     ear-flap jumps, up to 3 jumps in total, and landing back on the
+     floor (safe — she keeps running) refills them. Leap through the
+     gaps between the green pipes, catching golden paw prints for a
      bonus point. Honey is drawn on canvas to match her artwork — warm
      golden-brown coat, lighter muzzle and belly, long floppy ear, big
      glossy eye, open smiling mouth with tongue out, red collar with a
@@ -271,6 +308,7 @@
 
   var canvas = $("game"), ctx = canvas.getContext("2d"), wrap = $("wrap");
   var scoreEl = $("score"), startScreen = $("startScreen"), overScreen = $("overScreen");
+  var jumpHud = $("jumpHud"), jumpPaws = jumpHud.querySelectorAll(".jumpPaw");
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var W = 0, H = 0, groundH = 84, K = 1; // K scales physics to the screen
@@ -280,12 +318,22 @@
   var score = 0, best = 0, newBest = false;
   var pipes = [], particles = [], clouds = [], tokens = [], floaters = [];
   var scroll = 0, shake = 0, flash = 0, time = 0, overAt = 0;
-  var honey = { x: 0, y: 0, vy: 0, rot: 0, phase: 0, scale: 1, leaping: 0, earTimer: 0 };
+  var MAX_JUMPS = 3;
+  var honey = { x: 0, y: 0, vy: 0, rot: 0, phase: 0, scale: 1, leaping: 0, earTimer: 0,
+    grounded: true, jumps: 0, landTimer: 0 };
 
-  function speed() { return (168 + Math.min(72, score * 2.4)) * K; }
-  function gapSize() { return Math.max(136, 172 - score * 0.9) * K; }
+  function speed() { return (168 + Math.min(64, score * 2)) * K; }
+  function gapSize() { return Math.max(158, 188 - score * 1) * K; }
   function pipeWidth() { return 76 * K; }
-  function pipeSpacing() { return Math.max(240, 272 - score * 0.8) * K; }
+  function pipeSpacing() { return Math.max(258, 294 - score * 0.8) * K; }
+  // Honey's centre height when her paws are on the floor
+  function groundY() { return H - groundH - 27 * honey.scale; }
+  function updateJumpHud() {
+    var remaining = MAX_JUMPS - honey.jumps;
+    for (var i = 0; i < jumpPaws.length; i++) {
+      jumpPaws[i].classList.toggle("used", i >= remaining);
+    }
+  }
 
   function resize() {
     var dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -297,7 +345,7 @@
     K = clamp(Math.min(H / 640, W / 420 + 0.25), 0.78, 1.2);
     honey.scale = clamp(Math.min(W, H) / 330, 1.1, 1.6);
     honey.x = clamp(W * 0.3, 84, 320);
-    if (state === "ready") honey.y = H * 0.52;
+    if (state === "ready" || honey.grounded) honey.y = groundY();
     if (!clouds.length) {
       for (var i = 0; i < 7; i++) {
         clouds.push({
@@ -345,7 +393,11 @@
   }
   var sfx = {
     bark: function () { tone(520, 240, 0.11, "sawtooth", 0.1); tone(560, 260, 0.11, "sawtooth", 0.1, 0.14); },
-    flap: function () { noiseBurst(0.09, 0.1, 1400); tone(420, 720, 0.09, "sine", 0.05); },
+    flap: function (jumpNo) {
+      var base = 400 + (jumpNo || 1) * 95; // each extra jump chirps higher
+      noiseBurst(0.09, 0.1, 1400); tone(base, base + 320, 0.1, "sine", 0.06);
+    },
+    land: function () { noiseBurst(0.08, 0.12, 420); tone(150, 82, 0.1, "triangle", 0.1); },
     score: function () { tone(880, 880, 0.09, "sine", 0.14); tone(1318, 1318, 0.16, "sine", 0.14, 0.08); },
     token: function () { tone(1175, 1175, 0.08, "sine", 0.14); tone(1568, 1568, 0.18, "sine", 0.14, 0.07); },
     crash: function () { noiseBurst(0.28, 0.32, 500); tone(160, 45, 0.32, "triangle", 0.28); },
@@ -377,8 +429,9 @@
     c.restore();
   }
 
-  // mood: happy | falling | sad — leaping side profile, legs stretched
-  function drawHoney(x, y, scale, phase, rot, mood, leaping, earAngle) {
+  // mood: happy | falling | sad — leaping side profile, legs stretched;
+  // grounded switches to a running stride along the floor
+  function drawHoney(x, y, scale, phase, rot, mood, leaping, earAngle, grounded, scaleY) {
     var coat = "#cf8038", coatHi = "#e09a4e", coatLo = "#b96a24", farLeg = "#a55e22";
     var belly = "#f0bd84", outline = "#40200a";
     var wag = Math.sin(phase * 1.35) * 0.3;
@@ -388,11 +441,11 @@
     var droop = mood === "sad" ? 7 : 0;
     var c = ctx;
     c.save();
-    c.translate(x, y); c.rotate(rot); c.scale(scale, scale);
+    c.translate(x, y); c.rotate(rot); c.scale(scale, scale * (scaleY || 1));
     c.lineJoin = "round"; c.lineCap = "round";
 
     // white motion swooshes behind her
-    if (mood === "happy") {
+    if (mood === "happy" && !grounded) {
       c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3.2;
       for (var i = 0; i < 3; i++) {
         var sy = -10 + i * 11, wig = Math.sin(phase * 1.6 + i * 1.4) * 2.4;
@@ -418,6 +471,17 @@
     }
     var fSwing = Math.sin(phase * 1.5) * 4.5 * paddle;
     var bSwing = Math.sin(phase * 1.5 + Math.PI) * 4.5 * paddle;
+    // running stride: front pair and back pair gallop in opposition,
+    // far legs offset so all four paws read clearly
+    function stride(offset, front) {
+      var a = phase * 1.5 + offset + (front ? 0 : Math.PI);
+      return {
+        x: (front ? 29 : -29) + Math.sin(a) * 15,
+        y: 26.5 - Math.max(0, Math.cos(a)) * 8
+      };
+    }
+    var pawFF = stride(0.9, true), pawFB = stride(0.9, false);
+    var pawNF = stride(0, true), pawNB = stride(0, false);
 
     // curved tail, wagging
     c.strokeStyle = outline; c.lineWidth = 11;
@@ -427,9 +491,14 @@
     c.beginPath(); c.moveTo(-24, -5);
     c.quadraticCurveTo(-38, -11 + wag * 8, -45, -21 + wag * 11); c.stroke();
 
-    // far legs (darker), stretched in the leap
-    leg(12, 7, 27, 11 + droop, 42 + fSwing * 0.6, 15 + droop, farLeg, 6.6);
-    leg(-15, 7, -29, 15 + droop, -42 + bSwing * 0.6, 22 + droop, farLeg, 6.6);
+    // far legs (darker): running stride on the floor, stretched in the leap
+    if (grounded) {
+      leg(12, 7, (12 + pawFF.x) / 2 + 6, 17, pawFF.x, pawFF.y, farLeg, 6.6);
+      leg(-15, 7, (-15 + pawFB.x) / 2 - 6, 17, pawFB.x, pawFB.y, farLeg, 6.6);
+    } else {
+      leg(12, 7, 27, 11 + droop, 42 + fSwing * 0.6, 15 + droop, farLeg, 6.6);
+      leg(-15, 7, -29, 15 + droop, -42 + bSwing * 0.6, 22 + droop, farLeg, 6.6);
+    }
 
     // body: round chest, tucked belly, strong rear
     var g = c.createLinearGradient(0, -16, 0, 16);
@@ -451,8 +520,13 @@
     c.beginPath(); c.ellipse(-17, 5, 10.5, 8.6, 0.55, 0, Math.PI * 2); c.fill(); c.stroke();
 
     // near legs
-    leg(-19, 10, -32, 18 + droop, -46 + bSwing, 25 + droop, coat, 7.6);
-    leg(15, 9, 32, 13 + droop, 48 + fSwing, 19 + droop, coat, 7.6);
+    if (grounded) {
+      leg(-19, 10, (-19 + pawNB.x) / 2 - 7, 19, pawNB.x, pawNB.y, coat, 7.6);
+      leg(15, 9, (15 + pawNF.x) / 2 + 7, 18, pawNF.x, pawNF.y, coat, 7.6);
+    } else {
+      leg(-19, 10, -32, 18 + droop, -46 + bSwing, 25 + droop, coat, 7.6);
+      leg(15, 9, 32, 13 + droop, 48 + fSwing, 19 + droop, coat, 7.6);
+    }
 
     // Honey flies with her ears: long floppy ear-wings pivoting from the
     // top of her head. Positive angle = raised, negative = downstroke.
@@ -762,22 +836,37 @@
   function reset() {
     score = 0; newBest = false;
     pipes = []; particles = []; tokens = []; floaters = [];
-    honey.y = H * 0.52; honey.vy = 0; honey.rot = 0;
+    honey.y = groundY(); honey.vy = 0; honey.rot = 0;
+    honey.grounded = true; honey.jumps = 0; honey.landTimer = 0;
+    updateJumpHud();
     scoreEl.textContent = "0";
   }
-  function spawnPipe(x) {
+  function spawnPipe(x, first) {
     var gy = H - groundH, gap = gapSize();
-    var margin = 70 * K;
-    var minY = margin + gap / 2, maxY = gy - margin - gap / 2;
-    var prev = pipes.length ? pipes[pipes.length - 1].gapY : H * 0.45;
-    var y = clamp(prev + (Math.random() * 2 - 1) * 230 * K, minY, Math.max(minY, maxY));
+    // Gap heights are set by how much jumping they ask for, measured up
+    // from a low gap Honey can simply run through along the floor:
+    //   0 = run through · ~80 = one jump · ~170 = double jump ·
+    //   ~260 = triple jump (a perfect double can just scrape through)
+    var lowY = gy - gap / 2 + 6 * K;
+    var offsets = [0, 0, 80, 80, 170, 170, 260];
+    var offset = first
+      ? (Math.random() < 0.5 ? 0 : 80)
+      : offsets[Math.floor(Math.random() * offsets.length)];
+    var y = lowY - (offset + (Math.random() * 2 - 1) * 20) * K;
+    // never ask for a bigger climb between one pipe and the next than
+    // landing, refilling and triple-jumping can manage
+    var prev = pipes.length ? pipes[pipes.length - 1].gapY : lowY;
+    y = clamp(y, prev - 270 * K, prev + 330 * K);
+    y = clamp(y, gap / 2 + 54 * K, lowY);
     pipes.push({ x: x, gapY: y, gap: gap, scored: false });
-    // sometimes a golden paw print floats between this pipe and the next
-    if (Math.random() < 0.5) {
+    // golden paw prints: mostly in the gap itself, sometimes low
+    // between pipes for Honey to scoop up as she runs
+    var roll = Math.random();
+    if (roll < 0.42) {
+      tokens.push({ x: x + pipeWidth() / 2, y: y, seed: Math.random() * 10 });
+    } else if (roll < 0.62) {
       tokens.push({
-        x: x + pipeSpacing() / 2,
-        y: clamp(y + (Math.random() * 2 - 1) * 130 * K, 90 * K, gy - 90 * K),
-        seed: Math.random() * 10
+        x: x + pipeSpacing() / 2, y: gy - 52 * K, seed: Math.random() * 10
       });
     }
   }
@@ -787,39 +876,66 @@
     startScreen.classList.add("hide");
     overScreen.classList.remove("show");
     scoreEl.classList.add("show");
-    spawnPipe(W + 220 * K);
+    jumpHud.classList.add("show");
+    spawnPipe(W + 200 * K, true);
     sfx.bark();
-    flap();
-    $("announcer").textContent = "Go! Help Honey through the pipes.";
+    jump(); // the starting tap is her first jump, up from the floor
+    $("announcer").textContent =
+      "Go! Tap to jump, tap again in the air for up to 3 jumps, then land to refill.";
   }
-  function flap() {
-    honey.vy = -468 * K;
-    honey.leaping = 0.32;
-    honey.earTimer = 0.5; // ears sweep down to lift her
-    sfx.flap();
-    for (var i = 0; i < 5; i++) {
+  function burst(x, y, n, tint, spread) {
+    for (var i = 0; i < n; i++) {
       particles.push({
-        x: honey.x - 34 * honey.scale + (Math.random() - 0.5) * 16,
-        y: honey.y + 14 * honey.scale + (Math.random() - 0.5) * 14,
-        vx: -70 - Math.random() * 70, vy: 26 + Math.random() * 55,
+        x: x + (Math.random() - 0.5) * 18,
+        y: y + (Math.random() - 0.5) * 12,
+        vx: (-50 - Math.random() * 90) * (spread || 1),
+        vy: 20 + Math.random() * 60,
         size: 5 + Math.random() * 5, rot: (Math.random() - 0.5) * 1.2,
-        life: 0.55, maxLife: 0.55
+        life: 0.55, maxLife: 0.55, tint: tint
       });
     }
   }
-  function crash(onGround) {
+  function jump() {
+    if (honey.grounded) {
+      honey.grounded = false;
+      honey.jumps = 1;
+      honey.vy = -632 * K; // big leap up from the floor
+      burst(honey.x - 10 * honey.scale, groundY() + 24 * honey.scale, 6, "214,178,130");
+    } else if (honey.jumps < MAX_JUMPS) {
+      honey.jumps += 1;
+      honey.vy = -565 * K; // ear-flap jump in mid-air
+      burst(honey.x - 34 * honey.scale, honey.y + 14 * honey.scale, 5, "255,197,61");
+    } else {
+      // all 3 jumps used — nothing happens until she lands and refills
+      jumpHud.classList.remove("deny");
+      void jumpHud.offsetWidth;
+      jumpHud.classList.add("deny");
+      return;
+    }
+    honey.leaping = 0.32;
+    honey.earTimer = 0.5; // ears sweep down to lift her
+    sfx.flap(honey.jumps);
+    updateJumpHud();
+  }
+  function land() {
+    honey.y = groundY();
+    honey.vy = 0;
+    honey.grounded = true;
+    honey.jumps = 0; // landing refills all 3 jumps
+    honey.landTimer = 0.2;
+    updateJumpHud();
+    sfx.land();
+    burst(honey.x - 6 * honey.scale, groundY() + 25 * honey.scale, 5, "214,178,130");
+  }
+  function crash() {
+    // only pipes crash Honey now — the floor is safe to land and run on
     if (state !== "playing") return;
     sfx.crash();
     shake = reducedMotion.matches ? 0 : 13;
     flash = 0.55;
-    if (onGround) {
-      honey.y = H - groundH - 18 * honey.scale;
-      honey.rot = 0.15;
-      gameOver();
-    } else {
-      state = "falling";
-      honey.vy = Math.min(honey.vy, -140 * K);
-    }
+    state = "falling";
+    honey.grounded = false;
+    honey.vy = honey.y >= groundY() - 2 ? -270 * K : Math.min(honey.vy, -140 * K);
   }
   function medalFor(s) {
     if (s >= 40) return "Platinum medal";
@@ -845,6 +961,7 @@
       : "Oh Honey! Let's try again!";
     $("bestLine").textContent = best > 0 ? "Best flight: " + best : "";
     scoreEl.classList.remove("show");
+    jumpHud.classList.remove("show");
     overScreen.classList.add("show");
     if (newBest) sfx.fanfare();
     $("announcer").textContent = "Game over. Score " + score + ". Best " + best + ".";
@@ -853,16 +970,17 @@
   function press() {
     ensureAudio();
     if (state === "ready") start();
-    else if (state === "playing") flap();
+    else if (state === "playing") jump();
     else if (state === "over" && time - overAt > 0.45) start();
   }
 
   // ---------- update ----------
   function update(dt) {
     time += dt;
-    honey.phase += dt * (state === "playing" ? 11 : 6);
+    honey.phase += dt * (honey.grounded ? 12 : state === "playing" ? 11 : 7);
     if (honey.leaping > 0) honey.leaping -= dt;
     if (honey.earTimer > 0) honey.earTimer -= dt;
+    if (honey.landTimer > 0) honey.landTimer -= dt;
     shake = Math.max(0, shake - dt * 42);
     flash = Math.max(0, flash - dt * 1.7);
 
@@ -876,33 +994,41 @@
       return f.life > 0;
     });
 
-    var gy = H - groundH;
     if (state === "ready") {
-      scroll += 62 * K * dt;
-      honey.y = H * 0.52 + Math.sin(time * 2.6) * 11 * K;
-      honey.rot = Math.sin(time * 2.6 + 0.7) * 0.09;
+      // Honey runs along the floor, ready to jump
+      scroll += 110 * K * dt;
+      honey.grounded = true;
+      honey.y = groundY() - Math.abs(Math.sin(honey.phase * 1.5)) * 4 * K;
+      honey.rot = Math.sin(honey.phase * 1.5) * 0.04;
       return;
     }
     if (state === "over") return;
 
-    // gravity
-    honey.vy = Math.min(honey.vy + 1520 * K * dt, 760 * K);
-    honey.y += honey.vy * dt;
-    var targetRot = honey.vy < 0 ? -0.32 : clamp((honey.vy / (760 * K)) * 1.25, 0, 1.25);
-    honey.rot += (targetRot - honey.rot) * Math.min(1, dt * (honey.vy < 0 ? 14 : 6));
-
     if (state === "falling") {
-      if (honey.y >= gy - 18 * honey.scale) {
-        honey.y = gy - 18 * honey.scale;
-        honey.rot = 0.35;
+      honey.vy = Math.min(honey.vy + 1480 * K * dt, 820 * K);
+      honey.y += honey.vy * dt;
+      honey.rot += (0.45 - honey.rot) * Math.min(1, dt * 6);
+      if (honey.y >= groundY()) {
+        honey.y = groundY();
+        honey.rot = 0.2;
         gameOver();
       }
       return;
     }
 
-    // playing
+    // playing: the world scrolls whether Honey is running or jumping
     scroll += speed() * dt;
-    if (honey.y < 24 * honey.scale) { honey.y = 24 * honey.scale; honey.vy = Math.max(honey.vy, 0); }
+    if (honey.grounded) {
+      honey.vy = 0;
+      honey.y = groundY() - Math.abs(Math.sin(honey.phase * 1.5)) * 4 * K;
+      honey.rot += (0 - honey.rot) * Math.min(1, dt * 12);
+    } else {
+      honey.vy = Math.min(honey.vy + 1480 * K * dt, 820 * K);
+      honey.y += honey.vy * dt;
+      var targetRot = honey.vy < 0 ? -0.3 : clamp((honey.vy / (820 * K)) * 0.85, 0, 0.75);
+      honey.rot += (targetRot - honey.rot) * Math.min(1, dt * (honey.vy < 0 ? 14 : 6));
+      if (honey.y < 24 * honey.scale) { honey.y = 24 * honey.scale; honey.vy = Math.max(honey.vy, 0); }
+    }
 
     var pw = pipeWidth();
     pipes.forEach(function (p) { p.x -= speed() * dt; });
@@ -942,9 +1068,10 @@
       }
       var topH = p.gapY - p.gap / 2, botY = p.gapY + p.gap / 2;
       var hitX = cx + r > p.x && cx - r < p.x + pw;
-      if (hitX && (cy - r < topH || cy + r > botY)) { crash(false); return; }
+      if (hitX && (cy - r < topH || cy + r > botY)) { crash(); return; }
     }
-    if (cy + r >= gy) { crash(true); }
+    // landing on the floor is safe: she keeps running, jumps refilled
+    if (!honey.grounded && honey.vy >= 0 && honey.y >= groundY()) land();
   }
 
   function draw() {
@@ -954,7 +1081,8 @@
     }
     drawScene();
     particles.forEach(function (p) {
-      drawPaw(ctx, p.x, p.y, p.size, "rgba(255,197,61," + (0.9 * p.life / p.maxLife).toFixed(3) + ")", p.rot);
+      drawPaw(ctx, p.x, p.y, p.size,
+        "rgba(" + (p.tint || "255,197,61") + "," + (0.9 * p.life / p.maxLife).toFixed(3) + ")", p.rot);
     });
     floaters.forEach(function (f) {
       ctx.save();
@@ -968,9 +1096,9 @@
       ctx.restore();
     });
     var mood = state === "over" || state === "falling" ? "sad"
-      : state === "playing" && honey.vy > 430 * K ? "falling" : "happy";
-    // ear-wing choreography: a tap sweeps both ears down to lift her,
-    // falling streams them upward, idling flaps them gently to hover
+      : state === "playing" && !honey.grounded && honey.vy > 520 * K ? "falling" : "happy";
+    // ear-wing choreography: each jump sweeps both ears down to lift her,
+    // falling streams them upward, running bounces them along her back
     var earAngle;
     if (mood === "sad") {
       earAngle = -0.55;
@@ -983,14 +1111,19 @@
         t = (p - 0.45) / 0.55; t = t * t * (3 - 2 * t);
         earAngle = -0.92 + 0.62 * t;
       }
-    } else if (state === "ready") {
-      earAngle = 0.15 + Math.sin(time * 3.4) * 0.55;
+    } else if (honey.grounded) {
+      earAngle = -0.18 + Math.sin(honey.phase * 1.5 + 0.6) * 0.22;
     } else if (honey.vy > 220 * K) {
       earAngle = 0.88 + Math.sin(honey.phase * 2.2) * 0.13;
     } else {
       earAngle = -0.2 + Math.sin(honey.phase * 1.15) * 0.09;
     }
-    drawHoney(honey.x, honey.y, honey.scale, honey.phase, honey.rot, mood, honey.leaping > 0, earAngle);
+    // a little squash as she lands, paws staying planted on the floor
+    var squash = honey.landTimer > 0
+      ? 1 - 0.13 * Math.sin(Math.PI * (1 - honey.landTimer / 0.2)) : 1;
+    drawHoney(honey.x, honey.y + (1 - squash) * 27 * honey.scale, honey.scale,
+      honey.phase, honey.rot, mood, honey.leaping > 0, earAngle,
+      honey.grounded && mood !== "sad", squash);
     ctx.restore();
     if (flash > 0) {
       ctx.fillStyle = "rgba(255,255,255," + flash.toFixed(3) + ")";
