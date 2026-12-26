@@ -4,22 +4,22 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Flappy Bird arcade — 30 birds, six worlds, five modes, power-ups, achievements and daily challenges. Free static game, no account needed." />
+<meta name="description" content="HONEY – THE VIZSLADOR: fly Honey the russet Vizslador through six worlds and five modes, collect golden paw prints, bones and treats, unlock 30 outfits, achievements and daily challenges. Free static game, no account needed." />
 <link rel="icon" href="data:," />
-<title>Flappy Bird Arcade</title>
+<title>HONEY – THE VIZSLADOR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --ink:#f4f9ff; --muted:#b9cbe0; --panel:rgba(10,25,47,.9); --panel2:rgba(18,42,72,.92);
-    --line:rgba(160,205,255,.28); --yellow:#ffd93b; --green:#62d84e; --green2:#35a852;
-    --coral:#ff6b4a; --cyan:#43d9f2; --pink:#ff7ac8; --violet:#9b7bff;
+    --ink:#fff6e8; --muted:#ecca9f; --panel:rgba(58,32,18,.92); --panel2:rgba(84,46,24,.94);
+    --line:rgba(255,190,120,.38); --yellow:#ffc53d; --green:#ff9a2e; --green2:#e4572e;
+    --coral:#ff6b35; --cyan:#ffb03c; --pink:#ff9e7a; --violet:#c97a44;
     --shadow:0 18px 50px rgba(0,0,0,.42);
     --safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;overflow:hidden;background:#071426;color:var(--ink);
+  html,body{margin:0;height:100%;overflow:hidden;background:#2a160b;color:var(--ink);
     font-family:ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
   button,input{font:inherit}
   button{cursor:pointer}
@@ -55,10 +55,10 @@
     display:none;flex-direction:column;align-items:center;gap:7px;pointer-events:none;padding:0 76px}
   #hud.show{display:flex}
   .hudRow{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
-  .hudChip{background:rgba(8,22,42,.72);border:2px solid rgba(255,255,255,.28);border-radius:999px;
+  .hudChip{background:rgba(48,26,14,.72);border:2px solid rgba(255,255,255,.28);border-radius:999px;
     padding:5px 12px;font-size:12.5px;font-weight:900;letter-spacing:.03em;text-shadow:0 1px 2px rgba(0,0,0,.5)}
   .hudChip.target{background:rgba(122,45,18,.85);border-color:#ffb59d}
-  .powerChip{display:flex;align-items:center;gap:7px;background:rgba(8,22,42,.78);border:2px solid var(--cyan);
+  .powerChip{display:flex;align-items:center;gap:7px;background:rgba(48,26,14,.78);border:2px solid var(--cyan);
     border-radius:999px;padding:4px 11px 4px 5px;font-size:12px;font-weight:900}
   .powerChip .dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:11px;color:#08263a}
   .powerChip .bar{width:44px;height:6px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
@@ -70,12 +70,12 @@
   #mainMenu.hide{display:none}
   .menuInner{width:min(472px,100%);pointer-events:auto;max-height:100%;overflow-y:auto;scrollbar-width:none;padding:4px}
   .menuInner::-webkit-scrollbar{display:none}
-  .gameTitle{margin:0 0 4px;font-family:"Press Start 2P",monospace;font-size:clamp(30px,5.2vw,52px);line-height:1.18;
+  .gameTitle{margin:0 0 4px;font-family:"Press Start 2P",monospace;font-size:clamp(42px,7vw,72px);line-height:1.18;
     color:var(--yellow);letter-spacing:1px;
     text-shadow:3px 3px 0 #b3541e,-2px -2px 0 #7a2d12,2px -2px 0 #7a2d12,-2px 2px 0 #7a2d12,0 8px 22px rgba(0,0,0,.45)}
-  .gameTitle .arcade{display:block;font-size:.52em;color:#fff;margin-top:8px;letter-spacing:4px;
-    text-shadow:2px 2px 0 #1d5c7a,-1px -1px 0 #1d5c7a,1px -1px 0 #1d5c7a,-1px 1px 0 #1d5c7a,0 6px 18px rgba(0,0,0,.45)}
-  .tagline{margin:8px 2px 14px;font-weight:800;color:#eaf6ff;text-shadow:0 2px 8px rgba(0,0,0,.55);font-size:15px}
+  .gameTitle .arcade{display:block;font-size:.34em;color:#fff3d6;margin-top:10px;letter-spacing:5px;
+    text-shadow:2px 2px 0 #7a3d1a,-1px -1px 0 #7a3d1a,1px -1px 0 #7a3d1a,-1px 1px 0 #7a3d1a,0 6px 18px rgba(0,0,0,.45)}
+  .tagline{margin:10px 2px 14px;font-weight:800;color:#fff3d6;text-shadow:0 2px 8px rgba(0,0,0,.55);font-size:15px}
   .menuPanel{background:var(--panel);border:2px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
     padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .selectedRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
@@ -85,12 +85,12 @@
   .selChip strong{display:block;font-size:13.5px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .selChip:hover{border-color:var(--cyan)}
   .btn{border:3px solid rgba(0,0,0,.35);border-radius:16px;padding:13px 18px;min-height:52px;font-weight:900;
-    color:#fff;background:linear-gradient(#3d6ea5,#2a4f7d);box-shadow:0 5px 0 rgba(0,0,0,.4);letter-spacing:.02em}
+    color:#fff;background:linear-gradient(#a85a2a,#7a3d1a);box-shadow:0 5px 0 rgba(0,0,0,.4);letter-spacing:.02em}
   .btn:hover{filter:brightness(1.08)}
   .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
-  .btn.primary{background:linear-gradient(#8ede4e,#45b02e);border-color:#21551a;box-shadow:0 6px 0 #21551a;
-    text-shadow:1px 2px 0 rgba(33,85,26,.75)}
-  .btn.primary:active{box-shadow:0 2px 0 #21551a}
+  .btn.primary{background:linear-gradient(#ffb03c,#f06414);border-color:#7a2d12;box-shadow:0 6px 0 #7a2d12;
+    text-shadow:1px 2px 0 rgba(122,45,18,.75)}
+  .btn.primary:active{box-shadow:0 2px 0 #7a2d12}
   .btn.coral{background:linear-gradient(#ff8a5c,#e4572e);border-color:#7a2d12;box-shadow:0 5px 0 #7a2d12}
   .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);box-shadow:0 4px 0 rgba(0,0,0,.35)}
   .btn.danger{background:linear-gradient(#e05252,#b02a2a);border-color:#641414;box-shadow:0 5px 0 #641414}
@@ -98,12 +98,12 @@
   .btn:disabled{opacity:.5;cursor:not-allowed}
   #playBtn{width:100%;font-family:"Press Start 2P",monospace;font-size:19px;padding:19px 16px;border-radius:18px;letter-spacing:1px}
   .dailyStrip{width:100%;display:flex;align-items:center;gap:11px;text-align:left;margin-top:12px;color:var(--ink);
-    background:linear-gradient(120deg,rgba(255,122,200,.22),rgba(155,123,255,.22));border:2px solid rgba(255,183,226,.5);
+    background:linear-gradient(120deg,rgba(255,176,60,.26),rgba(240,100,20,.26));border:2px solid rgba(255,201,120,.55);
     border-radius:16px;padding:11px 13px;min-height:58px}
-  .dailyStrip .cal{width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:#fff;color:#8a2d6b;display:grid;place-items:center;
+  .dailyStrip .cal{width:38px;height:38px;flex:0 0 auto;border-radius:11px;background:#fff3d6;color:#a84a12;display:grid;place-items:center;
     font-weight:900;font-size:15px;border:2px solid rgba(138,45,107,.4)}
   .dailyStrip strong{display:block;font-size:14px}
-  .dailyStrip span{display:block;font-size:12.5px;color:#f3d9ec;font-weight:700;margin-top:1px}
+  .dailyStrip span{display:block;font-size:12.5px;color:#ffe3c2;font-weight:700;margin-top:1px}
   .dailyStrip .go{margin-left:auto;font-weight:900;color:#fff;font-size:18px}
   .navGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
   .navBtn{background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.18);border-radius:16px;color:var(--ink);
@@ -117,7 +117,7 @@
   .challengeBanner p{margin:6px 0 0;font-size:13.5px;font-weight:700;color:#fff}
   .menuFoot{margin:12px 2px 0;font-size:12.5px;color:#d7e9f7;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6);text-align:center}
   .overlay{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;
-    padding:12px 12px calc(12px + var(--safe-b));background:rgba(4,12,26,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+    padding:12px 12px calc(12px + var(--safe-b));background:rgba(42,20,8,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
   .overlay.show{display:flex}
   .sheet{width:min(920px,100%);height:min(92dvh,900px);background:var(--panel);border:2px solid var(--line);
     border-radius:26px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;
@@ -149,7 +149,7 @@
   .rarityTag.secret{background:#2b2b3d;color:#ff7ac8;border:1px solid #ff7ac8}
   .selTag{position:absolute;top:15px;right:15px;background:var(--green);color:#123d0d;font-size:8.5px;font-weight:900;
     padding:3px 6px;border-radius:999px;letter-spacing:.04em}
-  .lockTag{position:absolute;top:15px;right:15px;background:rgba(8,22,42,.85);color:#fff;font-size:8.5px;font-weight:900;
+  .lockTag{position:absolute;top:15px;right:15px;background:rgba(48,26,14,.85);color:#fff;font-size:8.5px;font-weight:900;
     padding:3px 6px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);letter-spacing:.04em}
   .bestLine{margin-top:7px;font-size:12.5px;font-weight:900;color:var(--yellow)}
   .progressTrack{height:9px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
@@ -254,7 +254,7 @@
   #gameOverOverlay{z-index:35}
   #toasts{position:absolute;top:max(76px,calc(env(safe-area-inset-top,0px) + 68px));left:50%;transform:translateX(-50%);
     z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(430px,calc(100% - 24px))}
-  .toast{background:rgba(10,25,47,.94);border:2.5px solid var(--yellow);border-radius:16px;padding:11px 16px;text-align:center;
+  .toast{background:rgba(58,32,18,.94);border:2.5px solid var(--yellow);border-radius:16px;padding:11px 16px;text-align:center;
     box-shadow:var(--shadow);animation:toastIn .3s cubic-bezier(.2,1.5,.4,1);max-width:100%}
   .toast strong{font-family:"Press Start 2P",monospace;font-size:11.5px;color:var(--yellow);display:block;line-height:1.6}
   .toast span{font-size:13.5px;font-weight:800;color:#fff;display:block;margin-top:2px}
@@ -292,6 +292,17 @@
     .selChip strong{font-size:12px}
     .navGrid{gap:7px}
   }
+  .pawTrail{display:flex;gap:14px;align-items:center;margin:0 2px 8px;color:rgba(255,213,140,.9)}
+  .pawTrail svg{width:22px;height:22px;fill:currentColor;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+  .pawTrail svg:nth-child(2){transform:translateY(-7px) rotate(14deg);width:26px;height:26px}
+  .pawTrail svg:nth-child(3){transform:rotate(-10deg)}
+  .pawTrail svg:nth-child(4){transform:translateY(-6px) rotate(18deg)}
+  .navBtn .navIcon svg{width:21px;height:21px;fill:currentColor;vertical-align:top}
+  .coin svg{width:12px;height:12px;fill:#7a5200}
+  .overHoney{display:block;width:min(228px,68vw);height:auto;margin:0 auto}
+  .honeyMessage{margin:2px 0 4px;font-weight:900;font-size:16px;color:#8a4a16;line-height:1.4}
+  @media (max-height:960px){.menuFoot{display:none}}
+  @media (max-width:720px){.pawTrail{justify-content:center}.gameTitle{font-size:clamp(38px,12vw,54px)}}
   @media (prefers-reduced-motion:reduce){
     .sheet,.panel,.toast{animation:none}
     .itemCard{transition:none}
@@ -300,21 +311,21 @@
 </head>
 <body>
 <div id="wrap">
-  <h1 class="sr-only">Flappy Bird Arcade</h1>
-  <p class="sr-only">Tap, click, or press space to flap. Fly through the gaps between the pipes. Press P to pause and M to mute.</p>
-  <canvas id="game" aria-label="Flappy Bird game canvas. Tap, click, or press space to flap."></canvas>
+  <h1 class="sr-only">HONEY – THE VIZSLADOR</h1>
+  <p class="sr-only">Tap, click, or press space to help Honey the Vizslador fly through the gaps between the pipes. Collect golden paw prints, bones and treats. Press P to pause and M to mute.</p>
+  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to help Honey fly."></canvas>
   <button id="backBtn" class="iconBtn" type="button" aria-label="Back to menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
   </button>
   <div id="topBar">
-    <button id="profileBtn" class="profile" type="button" aria-label="Your level, XP and tokens. Open statistics.">
+    <button id="profileBtn" class="profile" type="button" aria-label="Your level, XP and paw tokens. Open statistics.">
       <span class="levelBadge" id="levelBadge">1</span>
       <span class="profileMeta">
         <span class="lvl" id="levelText">Level 1</span>
         <span class="xpTrack" style="display:block"><span class="xpFill" id="xpFill" style="display:block"></span></span>
         <span class="xpText" id="xpText">0 XP</span>
       </span>
-      <span class="tokenPill"><span class="coin">★</span><span id="tokenCount">0</span></span>
+      <span class="tokenPill"><span class="coin"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></span><span id="tokenCount">0</span></span>
     </button>
     <div class="topActions">
       <button id="musicBtn" class="iconBtn" type="button" aria-label="Toggle music" aria-pressed="false">
@@ -344,15 +355,16 @@
   </div>
   <main id="mainMenu">
     <div class="menuInner">
-      <h2 class="gameTitle">FLAPPY BIRD<span class="arcade">ARCADE</span></h2>
-      <p class="tagline">30 birds · 6 worlds · 5 modes · daily challenges</p>
+      <div class="pawTrail" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></div>
+      <h2 class="gameTitle">HONEY<span class="arcade">THE VIZSLADOR</span></h2>
+      <p class="tagline">One very good dog · 30 outfits · 6 worlds · 5 modes</p>
       <div class="menuPanel">
         <div class="selectedRow">
-          <button class="selChip" type="button" data-open="birds"><small>Bird</small><strong id="selBird">Sunny</strong></button>
+          <button class="selChip" type="button" data-open="outfits"><small>Outfit</small><strong id="selOutfit">Classic Honey</strong></button>
           <button class="selChip" type="button" data-open="worlds"><small>World</small><strong id="selWorld">Jungle</strong></button>
           <button class="selChip" type="button" data-open="modes"><small>Mode</small><strong id="selMode">Classic</strong></button>
         </div>
-        <button id="playBtn" class="btn primary" type="button">▶ PLAY</button>
+        <button id="playBtn" class="btn primary" type="button">TAP TO PLAY</button>
         <div class="challengeBanner" id="challengeBanner">
           <strong id="challengeTitle">CHALLENGE</strong>
           <p id="challengeText"></p>
@@ -363,7 +375,7 @@
           <span class="go">›</span>
         </button>
         <nav class="navGrid" aria-label="Game menus">
-          <button class="navBtn" type="button" data-open="birds"><span class="navIcon">✿</span>Birds<small id="birdCount">3 / 30</small></button>
+          <button class="navBtn" type="button" data-open="outfits"><span class="navIcon"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg></span>Outfits<small id="outfitCount">1 / 30</small></button>
           <button class="navBtn" type="button" data-open="worlds"><span class="navIcon">◎</span>Worlds<small id="worldCount">1 / 6</small></button>
           <button class="navBtn" type="button" data-open="modes"><span class="navIcon">▶</span>Modes<small>5 to play</small></button>
           <button class="navBtn" type="button" data-open="achievements"><span class="navIcon">★</span>Awards<small id="achCount">0 earned</small></button>
@@ -371,7 +383,7 @@
           <button class="navBtn" type="button" data-open="settings"><span class="navIcon">⚙</span>Settings<small>Sound &amp; save</small></button>
         </nav>
       </div>
-      <p class="menuFoot">Tap, click or press Space to flap · P pauses · M mutes</p>
+      <p class="menuFoot">Tap, click or press Space to fly · P pauses · M mutes</p>
     </div>
   </main>
   <div class="overlay" id="sheetOverlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
@@ -395,7 +407,7 @@
   <div class="overlay" id="pauseOverlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
     <div class="panel darkPanel">
       <h2 id="pauseTitle">PAUSED</h2>
-      <p id="pauseInfo">Take a breath. The pipes can wait.</p>
+      <p id="pauseInfo">Honey is catching her breath. The pipes can wait.</p>
       <button class="btn primary" id="resumeBtn" type="button">RESUME</button>
       <div class="btnRow">
         <button class="btn ghost" id="restartBtn" type="button">Restart</button>
@@ -416,9 +428,10 @@
   "use strict";
 
   /* ================================================================
-     Flappy Bird Arcade — a single-file static game.
+     HONEY – THE VIZSLADOR — a single-file static game.
      No backend, no account, no paid services. All artwork is drawn
      on canvas and all sounds are synthesised with Web Audio.
+     Honey is drawn entirely on canvas (transparent, animated, no image files).
      Progress lives in a validated save object that can be exported
      and imported as JSON. This hosted page has no browser storage
      of its own, so export a save file to keep progress between
@@ -461,42 +474,41 @@
   var reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // ---------- catalogue data ----------
-  var BIRDS = [
-    { id:"sunny",   name:"Sunny",        rarity:"common",    body:"#ffd93b", body2:"#f5a623", belly:"#fff3b0", wing:"#f5a623", beak:"#fb6f3c", crest:"tuft",   pattern:"plain",   unlock:{type:"default", text:"Your first bird"} },
-    { id:"sky",     name:"Sky",          rarity:"common",    body:"#5ec8f2", body2:"#2b8fd9", belly:"#e3f6ff", wing:"#2b8fd9", beak:"#f5a623", crest:"tuft",   pattern:"plain",   unlock:{type:"default", text:"Ready from the start"} },
-    { id:"coral",   name:"Coral",        rarity:"common",    body:"#ff8a7a", body2:"#e4572e", belly:"#ffe3d9", wing:"#e4572e", beak:"#ffd93b", crest:"tuft",   pattern:"spots",   unlock:{type:"default", text:"Ready from the start"} },
-    { id:"mint",    name:"Mint",         rarity:"common",    body:"#7fe8b0", body2:"#35b56b", belly:"#eafff1", wing:"#35b56b", beak:"#fb6f3c", crest:"leaf",   pattern:"plain",   unlock:{type:"games", value:3, text:"Play 3 games"} },
-    { id:"lavender",name:"Lavender",     rarity:"common",    body:"#c9a7ff", body2:"#8a5fd9", belly:"#f1e8ff", wing:"#8a5fd9", beak:"#ff7ac8", crest:"tuft",   pattern:"spots",   unlock:{type:"pipes", value:25, text:"Pass 25 pipes in total"} },
-    { id:"peach",   name:"Peach",        rarity:"common",    body:"#ffc49b", body2:"#f08a4b", belly:"#fff0e0", wing:"#f08a4b", beak:"#e4572e", crest:"bow",    pattern:"plain",   unlock:{type:"tokens", value:10, text:"Collect 10 bonus tokens"} },
-    { id:"cocoa",   name:"Cocoa",        rarity:"common",    body:"#b07a4f", body2:"#7a4a26", belly:"#f3e2cc", wing:"#7a4a26", beak:"#ffd93b", crest:"tuft",   pattern:"stripes", unlock:{type:"best", value:10, text:"Reach a best score of 10"} },
-    { id:"snowcap", name:"Snowcap",      rarity:"common",    body:"#f4f9ff", body2:"#b9cbe0", belly:"#ffffff", wing:"#9fb8cc", beak:"#fb6f3c", crest:"cap",    pattern:"plain",   unlock:{type:"level", value:3, text:"Reach player level 3"} },
-    { id:"robin",   name:"Robin",        rarity:"rare",      body:"#8a6a4f", body2:"#5f4630", belly:"#ff7a4d", wing:"#5f4630", beak:"#3d2c1c", crest:"plain",  pattern:"plain",   unlock:{type:"pipes", value:75, text:"Pass 75 pipes in total"} },
-    { id:"bluejay", name:"Blue Jay",     rarity:"rare",      body:"#3d8fe0", body2:"#1d5ca8", belly:"#eaf4ff", wing:"#1d5ca8", beak:"#22303f", crest:"mohawk", pattern:"stripes", unlock:{type:"best", value:15, text:"Reach a best score of 15"} },
-    { id:"cardinal",name:"Cardinal",     rarity:"rare",      body:"#e03a3a", body2:"#a81d1d", belly:"#ffb59d", wing:"#a81d1d", beak:"#fb8c3c", crest:"mohawk", pattern:"plain",   unlock:{type:"near", value:10, text:"Score 10 near misses"} },
-    { id:"toucan",  name:"Toucan",       rarity:"rare",      body:"#2b2b3d", body2:"#14141f", belly:"#fff8e6", wing:"#3d3d55", beak:"#f5a623", crest:"plain",  pattern:"plain",   beakStyle:"long", unlock:{type:"tokens", value:40, text:"Collect 40 bonus tokens"} },
-    { id:"penguin", name:"Penguin",      rarity:"rare",      body:"#33475c", body2:"#1c2b3a", belly:"#ffffff", wing:"#1c2b3a", beak:"#f5a623", crest:"plain",  pattern:"plain",   unlock:{type:"duration", value:45, text:"Survive 45 seconds in one run"} },
-    { id:"owl",     name:"Owl",          rarity:"rare",      body:"#a87a52", body2:"#6f4c2c", belly:"#f3e2cc", wing:"#6f4c2c", beak:"#f5a623", crest:"ears",   pattern:"spots",   eyeStyle:"owl", unlock:{type:"games", value:15, text:"Play 15 games"} },
-    { id:"parrot",  name:"Parrot",       rarity:"rare",      body:"#35c759", body2:"#1d8a3d", belly:"#ffe873", wing:"#2b8fd9", beak:"#e8e0cc", crest:"mohawk", pattern:"stripes", unlock:{type:"best", value:20, text:"Reach a best score of 20"} },
-    { id:"flamingo",name:"Flamingo",     rarity:"rare",      body:"#ff9ecb", body2:"#e85a9e", belly:"#ffe3f1", wing:"#e85a9e", beak:"#2b2b3d", crest:"bow",    pattern:"plain",   unlock:{type:"daily", value:1, text:"Complete 1 daily challenge"} },
-    { id:"phoenix", name:"Phoenix",      rarity:"epic",      body:"#ff8a3c", body2:"#d93a1d", belly:"#ffe873", wing:"#e4572e", beak:"#ffd93b", crest:"flame",  pattern:"stripes", trail:"#ffb03c", unlock:{type:"best", value:30, text:"Reach a best score of 30"} },
-    { id:"peacock", name:"Peacock",      rarity:"epic",      body:"#1db8a8", body2:"#0f7a8a", belly:"#b8f2e8", wing:"#2b5fd9", beak:"#33475c", crest:"crown",  pattern:"spots",   tailStyle:"fan", unlock:{type:"level", value:6, text:"Reach player level 6"} },
-    { id:"aurora",  name:"Aurora",       rarity:"epic",      body:"#7fe8d8", body2:"#35a8c7", belly:"#eafffb", wing:"#9b7bff", beak:"#33475c", crest:"tuft",   pattern:"stars",   trail:"#7fe8d8", unlock:{type:"tokens", value:100, text:"Collect 100 bonus tokens"} },
-    { id:"storm",   name:"Storm",        rarity:"epic",      body:"#6b7f99", body2:"#3d4f66", belly:"#dbe7f3", wing:"#2b3a4d", beak:"#ffd93b", crest:"mohawk", pattern:"stripes", trail:"#a8c8e8", unlock:{type:"modeBest", mode:"speed", value:15, text:"Score 15 in Speed Run"} },
-    { id:"sakura",  name:"Sakura",       rarity:"epic",      body:"#ffb7d9", body2:"#e87ab0", belly:"#fff0f7", wing:"#e87ab0", beak:"#8a2d5c", crest:"flower", pattern:"spots",   trail:"#ffb7d9", unlock:{type:"daily", value:3, text:"Complete 3 daily challenges"} },
-    { id:"galaxy",  name:"Galaxy",       rarity:"epic",      body:"#4a3d8a", body2:"#241a4d", belly:"#c9b8ff", wing:"#6b4fd9", beak:"#ffd93b", crest:"antenna",pattern:"stars",   trail:"#9b7bff", unlock:{type:"pipes", value:500, text:"Pass 500 pipes in total"} },
-    { id:"dragon",  name:"Dragonbird",   rarity:"epic",      body:"#4fae4f", body2:"#2b6b2b", belly:"#ffe8b0", wing:"#c73a3a", beak:"#f3e2cc", crest:"horns",  pattern:"scales",  trail:"#8ede4e", unlock:{type:"modeBest", mode:"impossible", value:8, text:"Score 8 in Impossible"} },
-    { id:"golden",  name:"Golden Phoenix",rarity:"legendary",body:"#ffe873", body2:"#e0a81c", belly:"#fff8d9", wing:"#f5b921", beak:"#e4572e", crest:"flame",  pattern:"stripes", trail:"#ffd93b", glow:"#ffd93b", unlock:{type:"best", value:50, text:"Reach a best score of 50"} },
-    { id:"rainbow", name:"Rainbow Macaw",rarity:"legendary", body:"#ff5c5c", body2:"#2b8fd9", belly:"#ffe873", wing:"#35c759", beak:"#e8e0cc", crest:"mohawk", pattern:"stripes", trail:"#ff7ac8", glow:"#ff7ac8", unlock:{type:"level", value:10, text:"Reach player level 10"} },
-    { id:"crystal", name:"Crystal",      rarity:"legendary", body:"#c9f2ff", body2:"#6fc3d8", belly:"#ffffff", wing:"#a8e6f5", beak:"#2b6b8a", crest:"crown",  pattern:"stars",   trail:"#c9f2ff", glow:"#a8e6f5", unlock:{type:"modeBest", mode:"survival", value:25, text:"Score 25 in Survival"} },
-    { id:"cosmic",  name:"Cosmic Owl",   rarity:"legendary", body:"#2b1d5c", body2:"#120a2e", belly:"#9b7bff", wing:"#4a2d8a", beak:"#ffd93b", crest:"ears",   pattern:"stars",   eyeStyle:"owl", trail:"#c9a7ff", glow:"#9b7bff", unlock:{type:"pipes", value:1000, text:"Pass 1000 pipes in total"} },
-    { id:"king",    name:"Kingfisher Rex",rarity:"legendary",body:"#1d9ec7", body2:"#0f5c8a", belly:"#ff8a3c", wing:"#0f7a6b", beak:"#22303f", crest:"crown",  pattern:"plain",   beakStyle:"long", trail:"#43d9f2", glow:"#43d9f2", unlock:{type:"best", value:75, text:"Reach a best score of 75"} },
-    { id:"shadow",  name:"Shadow",       rarity:"secret",    body:"#23232e", body2:"#0c0c12", belly:"#3d3d4d", wing:"#14141c", beak:"#8a8a99", crest:"horns",  pattern:"plain",   eyeStyle:"glow", trail:"#5c5c72", unlock:{type:"exact13", text:"???"} },
-    { id:"voidling",name:"Voidling",     rarity:"secret",    body:"#3d1d5c", body2:"#1a0a2e", belly:"#ff7ac8", wing:"#5c2d8a", beak:"#ffd93b", crest:"antenna",pattern:"stars",   eyeStyle:"glow", trail:"#ff7ac8", glow:"#ff7ac8", unlock:{type:"shieldSaves", value:5, text:"???"} }
+  var OUTFITS = [
+    { id:"sunny", name:"Classic Honey", rarity:"common", outfit:"classic", accent:"#f06414", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"default", text:"Honey just as she is"} },
+    { id:"sky", name:"Superhero Honey", rarity:"rare", outfit:"superhero", accent:"#d93a2e", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"games", value:3, text:"Play 3 games"} },
+    { id:"coral", name:"Space Honey", rarity:"epic", outfit:"space", accent:"#43d9f2", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"pipes", value:25, text:"Pass 25 pipes in total"} },
+    { id:"mint", name:"Pirate Honey", rarity:"rare", outfit:"pirate", accent:"#2b2b3d", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"tokens", value:10, text:"Collect 10 paw tokens"} },
+    { id:"lavender", name:"Christmas Honey", rarity:"rare", outfit:"christmas", accent:"#c73a3a", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"best", value:10, text:"Reach a best flight of 10"} },
+    { id:"peach", name:"Golden Honey", rarity:"legendary", outfit:"golden", accent:"#ffd93b", collar:"#f06414", coat:"#e8a91c", coat2:"#b97a0e", ear:"#c98a16", belly:"#ffe8a8", glow:"#ffd93b", trail:"#ffd93b", unlock:{type:"best", value:50, text:"Reach a best flight of 50"} },
+    { id:"cocoa", name:"Royal Honey", rarity:"epic", outfit:"royal", accent:"#7a2d8a", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"level", value:6, text:"Reach player level 6"} },
+    { id:"snowcap", name:"Sky Bandana Honey", rarity:"common", outfit:"bandana", accent:"#5ec8f2", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"games", value:1, text:"Finish your first run"} },
+    { id:"robin", name:"Coral Bow Honey", rarity:"common", outfit:"bow", accent:"#ff8a7a", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"pipes", value:10, text:"Pass 10 pipes in total"} },
+    { id:"bluejay", name:"Mint Scarf Honey", rarity:"common", outfit:"scarf", accent:"#35b56b", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"tokens", value:5, text:"Collect 5 paw tokens"} },
+    { id:"cardinal", name:"Lavender Flower Honey", rarity:"common", outfit:"flower", accent:"#c9a7ff", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"games", value:5, text:"Play 5 games"} },
+    { id:"toucan", name:"Peach Party Honey", rarity:"common", outfit:"party", accent:"#ff9e5c", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"duration", value:30, text:"Survive 30 seconds in one run"} },
+    { id:"penguin", name:"Explorer Honey", rarity:"rare", outfit:"explorer", accent:"#c9a35c", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"pipes", value:75, text:"Pass 75 pipes in total"} },
+    { id:"owl", name:"Snowcap Honey", rarity:"rare", outfit:"winter", accent:"#e4572e", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"best", value:15, text:"Reach a best flight of 15"} },
+    { id:"parrot", name:"Sailor Honey", rarity:"rare", outfit:"sailor", accent:"#2b6ea8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"daily", value:1, text:"Complete 1 daily challenge"} },
+    { id:"flamingo", name:"Sleepy Honey", rarity:"rare", outfit:"sleepy", accent:"#5c7ab8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"games", value:15, text:"Play 15 games"} },
+    { id:"phoenix", name:"Rainbow Bandana Honey", rarity:"epic", outfit:"rainbow", accent:"#ff7ac8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"tokens", value:40, text:"Collect 40 paw tokens"} },
+    { id:"peacock", name:"Flamingo Pink Honey", rarity:"epic", outfit:"pink", accent:"#ff7ac8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"best", value:20, text:"Reach a best flight of 20"} },
+    { id:"aurora", name:"Phoenix Flame Honey", rarity:"epic", outfit:"flame", accent:"#ff8a3c", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#ffb03c", unlock:{type:"best", value:30, text:"Reach a best flight of 30"} },
+    { id:"storm", name:"Peacock Pride Honey", rarity:"epic", outfit:"peacock", accent:"#1db8a8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", unlock:{type:"level", value:8, text:"Reach player level 8"} },
+    { id:"sakura", name:"Aurora Glow Honey", rarity:"epic", outfit:"aurora", accent:"#7fe8d8", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#7fe8d8", unlock:{type:"tokens", value:100, text:"Collect 100 paw tokens"} },
+    { id:"galaxy", name:"Storm Pilot Honey", rarity:"epic", outfit:"pilot", accent:"#8a5a2b", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#a8c8e8", unlock:{type:"modeBest", mode:"speed", value:15, text:"Score 15 in Speed Run"} },
+    { id:"dragon", name:"Sakura Bloom Honey", rarity:"epic", outfit:"sakura", accent:"#ffb7d9", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#ffb7d9", unlock:{type:"daily", value:3, text:"Complete 3 daily challenges"} },
+    { id:"golden", name:"Galaxy Star Honey", rarity:"legendary", outfit:"galaxy", accent:"#9b7bff", collar:"#f06414", coat:"#6b4a8a", coat2:"#45305e", ear:"#3d2a52", belly:"#c9b8ff", trail:"#9b7bff", glow:"#9b7bff", unlock:{type:"pipes", value:500, text:"Pass 500 pipes in total"} },
+    { id:"rainbow", name:"Dragon Honey", rarity:"legendary", outfit:"dragon", accent:"#35b56b", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#8ede4e", unlock:{type:"modeBest", mode:"impossible", value:8, text:"Score 8 in Impossible"} },
+    { id:"crystal", name:"Crystal Honey", rarity:"legendary", outfit:"crystal", accent:"#a8e6f5", collar:"#f06414", coat:"#d9b48a", coat2:"#b98a5c", ear:"#a87a4f", belly:"#fff3e0", trail:"#c9f2ff", glow:"#a8e6f5", unlock:{type:"modeBest", mode:"survival", value:25, text:"Score 25 in Survival"} },
+    { id:"cosmic", name:"Cosmic Honey", rarity:"legendary", outfit:"cosmic", accent:"#ff7ac8", collar:"#f06414", coat:"#4a3566", coat2:"#2e1f45", ear:"#241838", belly:"#9b7bff", trail:"#c9a7ff", glow:"#9b7bff", unlock:{type:"pipes", value:1000, text:"Pass 1000 pipes in total"} },
+    { id:"king", name:"Champion Honey", rarity:"legendary", outfit:"champion", accent:"#ffd93b", coat:"#b45a28", coat2:"#8f421c", ear:"#8a3c1a", belly:"#e0a266", collar:"#f06414", trail:"#ffd93b", glow:"#ffd93b", unlock:{type:"best", value:75, text:"Reach a best flight of 75"} },
+    { id:"shadow", name:"Shadow Honey", rarity:"secret", outfit:"shadow", accent:"#8a8a99", collar:"#f06414", coat:"#3d3230", coat2:"#241c1a", ear:"#1c1514", belly:"#5c4a44", trail:"#8a7a72", unlock:{type:"exact13", text:"???"} },
+    { id:"voidling", name:"Void Honey", rarity:"secret", outfit:"void", accent:"#ff7ac8", collar:"#f06414", coat:"#4a2a5e", coat2:"#2e1840", ear:"#241233", belly:"#ff7ac8", trail:"#ff7ac8", glow:"#ff7ac8", unlock:{type:"shieldSaves", value:5, text:"???"} }
   ];
-
   var WORLDS = [
-    { id:"jungle", name:"Jungle", desc:"Sunny canopy, bamboo pipes and drifting leaves.",
-      sky:["#3fb8d9","#7fdcc8","#d9f7c9"], pipe:["#4e9a26","#7ed321","#a8e063","#3d7a1e"], pipeLine:"#274d16",
+    { id:"jungle", name:"Jungle", desc:"Golden-hour canopy, bamboo pipes and drifting leaves.",
+      sky:["#f2a65a","#f7c873","#fdf0d0"], pipe:["#4e9a26","#7ed321","#a8e063","#3d7a1e"], pipeLine:"#274d16",
       ground:"#e7da9b", groundStripe:"#dcc987", grass:["#8ede4e","#5cb531"], ambient:"leaves",
       unlock:{type:"default", text:"Your first world"} },
     { id:"space", name:"Space", desc:"Stars, a ringed planet and riveted metal pipes.",
@@ -515,14 +527,14 @@
       sky:["#33140d","#6e2a14","#c75a24"], pipe:["#3d3330","#5c4a42","#7a6358","#241c19"], pipeLine:"#ff8a3c",
       ground:"#4a3a33", groundStripe:"#3d2f29", grass:["#ff8a3c","#d95c1d"], ambient:"embers",
       unlock:{type:"best", value:35, text:"Reach a best score of 35"} },
-    { id:"sunset", name:"Sunset", desc:"Golden hour over mesas, with birds heading home.",
+    { id:"sunset", name:"Sunset", desc:"Golden hour over mesas, with Honey heading home.",
       sky:["#5c2a6e","#c73a6e","#ffb03c"], pipe:["#8a5a2b","#b87a3d","#e0a85c","#66401d"], pipeLine:"#4d2c0d",
       ground:"#e8b87a", groundStripe:"#d9a35c", grass:["#c75a7a","#9e3d5c"], ambient:"dust",
       unlock:{type:"best", value:10, text:"Reach a best score of 10"} }
   ];
 
   var MODES = [
-    { id:"classic", name:"Classic", tag:"The original", desc:"Faithful Flappy gameplay. Power-ups stay off unless you switch them on in Settings." },
+    { id:"classic", name:"Classic", tag:"The original", desc:"The classic flying gameplay. Power-ups stay off unless you switch them on in Settings." },
     { id:"impossible", name:"Impossible", tag:"For the brave", desc:"Tighter gaps, faster pipes, bigger jumps between gaps. Good luck." },
     { id:"speed", name:"Speed Run", tag:"Faster every second", desc:"The world keeps accelerating. How long can you hang on?" },
     { id:"daily", name:"Daily Challenge", tag:"New every day", desc:"One seeded course and one objective, the same for everyone today." },
@@ -533,7 +545,7 @@
     shield:     { name:"Shield",     color:"#43d9f2", icon:"⛨", desc:"Survive one collision" },
     slow:       { name:"Slow Motion",color:"#9b7bff", icon:"◷", desc:"Slows the game for 6s", duration:6 },
     multiplier: { name:"2× Score",   color:"#ffd93b", icon:"×2", desc:"Double points for 10s", duration:10 },
-    magnet:     { name:"Magnet",     color:"#ff7ac8", icon:"U", desc:"Pulls in tokens for 10s", duration:10 }
+    magnet:     { name:"Treat Magnet", color:"#ff7ac8", icon:"U", desc:"Pulls in paw tokens, bones and treats for 10s", duration:10 }
   };
 
   var ACHIEVEMENTS = [
@@ -546,8 +558,8 @@
     { id:"pipes500", name:"Pipe Veteran",    icon:"◎", desc:"Pass 500 pipes in total",          type:"pipes", value:500,  xp:120 },
     { id:"games10",  name:"Regular",         icon:"▶", desc:"Play 10 games",                    type:"games", value:10,   xp:40 },
     { id:"games50",  name:"Addicted",        icon:"▶", desc:"Play 50 games",                    type:"games", value:50,   xp:100 },
-    { id:"tokens25", name:"Token Hunter",    icon:"●", desc:"Collect 25 bonus tokens",          type:"tokens", value:25,  xp:40 },
-    { id:"tokens100",name:"Treasure Bird",   icon:"●", desc:"Collect 100 bonus tokens",         type:"tokens", value:100, xp:100 },
+    { id:"tokens25", name:"Paw Collector",   icon:"●", desc:"Collect 25 paw tokens",          type:"tokens", value:25,  xp:40 },
+    { id:"tokens100",name:"Treat Treasure",  icon:"●", desc:"Collect 100 paw tokens",         type:"tokens", value:100, xp:100 },
     { id:"near10",   name:"Close Shave",     icon:"≋", desc:"Score 10 near misses",             type:"near", value:10,    xp:50 },
     { id:"power10",  name:"Power Trip",      icon:"⚡", desc:"Collect 10 power-ups",             type:"powerups", value:10,xp:50 },
     { id:"shield1",  name:"Saved!",          icon:"⛨", desc:"Let a shield save you once",       type:"shieldSaves", value:1, xp:40 },
@@ -555,14 +567,14 @@
     { id:"daily5",   name:"Creature of Habit",icon:"☀",desc:"Complete 5 daily challenges",      type:"daily", value:5,    xp:150 },
     { id:"imp10",    name:"Impossible? Done",icon:"◆", desc:"Score 10 in Impossible",           type:"modeBest", mode:"impossible", value:10, xp:100 },
     { id:"speed20",  name:"Speed Demon",     icon:"»", desc:"Score 20 in Speed Run",            type:"modeBest", mode:"speed", value:20, xp:80 },
-    { id:"surv20",   name:"Last Bird Standing",icon:"♥",desc:"Score 20 in Survival",             type:"modeBest", mode:"survival", value:20, xp:80 },
+    { id:"surv20",   name:"Last Dog Standing",icon:"♥",desc:"Score 20 in Survival",             type:"modeBest", mode:"survival", value:20, xp:80 },
     { id:"level5",   name:"Rising Star",     icon:"▲", desc:"Reach player level 5",             type:"level", value:5,    xp:60 },
     { id:"level10",  name:"Grand Master",    icon:"▲", desc:"Reach player level 10",            type:"level", value:10,   xp:150 },
-    { id:"birds10",  name:"Collector",       icon:"✿", desc:"Unlock 10 birds",                  type:"birds", value:10,   xp:80 },
+    { id:"birds10",  name:"Wardrobe Star",   icon:"✿", desc:"Unlock 10 Honey outfits",          type:"outfits", value:10, xp:80 },
     { id:"worlds6",  name:"World Traveller", icon:"◎", desc:"Unlock all 6 worlds",              type:"worlds", value:6,   xp:120 }
   ];
 
-  function birdById(id) { return BIRDS.filter(function (b) { return b.id === id; })[0] || BIRDS[0]; }
+  function outfitById(id) { return OUTFITS.filter(function (b) { return b.id === id; })[0] || OUTFITS[0]; }
   function worldById(id) { return WORLDS.filter(function (w) { return w.id === id; })[0] || WORLDS[0]; }
   function modeById(id) { return MODES.filter(function (m) { return m.id === id; })[0] || MODES[0]; }
 
@@ -571,14 +583,14 @@
     return {
       version: 1,
       xp: 0, tokens: 0,
-      selectedBird: "sunny", selectedWorld: "jungle", selectedMode: "classic",
-      unlockedBirds: ["sunny", "sky", "coral"],
+      selectedOutfit: "sunny", selectedWorld: "jungle", selectedMode: "classic",
+      unlockedOutfits: ["sunny"],
       unlockedWorlds: ["jungle"],
       achievements: {},
       bestByMode: { classic: 0, impossible: 0, speed: 0, daily: 0, survival: 0 },
       lastByMode: {},
       history: [],
-      stats: { games: 0, pipes: 0, totalScore: 0, flaps: 0, tokens: 0, powerups: 0, nearMisses: 0,
+      stats: { games: 0, pipes: 0, totalScore: 0, leaps: 0, tokens: 0, powerups: 0, nearMisses: 0,
                playSeconds: 0, bestDuration: 0, dailyCompleted: 0, shieldSaves: 0,
                deathsByPipe: 0, deathsByGround: 0 },
       flags: { exact13: false },
@@ -596,7 +608,7 @@
     if (!raw || typeof raw !== "object") return d;
     d.xp = Math.floor(num(raw.xp, 0, 10000000));
     d.tokens = Math.floor(num(raw.tokens, 0, 10000000));
-    var birdIds = BIRDS.map(function (b) { return b.id; });
+    var outfitIds = OUTFITS.map(function (b) { return b.id; });
     var worldIds = WORLDS.map(function (w) { return w.id; });
     var modeIds = MODES.map(function (m) { return m.id; });
     function idList(v, allowed, fallback) {
@@ -605,9 +617,10 @@
       fallback.forEach(function (f) { if (out.indexOf(f) < 0) out.push(f); });
       return out;
     }
-    d.unlockedBirds = idList(raw.unlockedBirds, birdIds, ["sunny", "sky", "coral"]);
+    d.unlockedOutfits = idList(raw.unlockedOutfits || raw.unlockedBirds, outfitIds, ["sunny"]);
     d.unlockedWorlds = idList(raw.unlockedWorlds, worldIds, ["jungle"]);
-    d.selectedBird = d.unlockedBirds.indexOf(raw.selectedBird) >= 0 ? raw.selectedBird : "sunny";
+    var rawSelected = raw.selectedOutfit || raw.selectedBird;
+    d.selectedOutfit = d.unlockedOutfits.indexOf(rawSelected) >= 0 ? rawSelected : "sunny";
     d.selectedWorld = d.unlockedWorlds.indexOf(raw.selectedWorld) >= 0 ? raw.selectedWorld : "jungle";
     d.selectedMode = modeIds.indexOf(raw.selectedMode) >= 0 ? raw.selectedMode : "classic";
     if (raw.achievements && typeof raw.achievements === "object") {
@@ -620,12 +633,13 @@
     if (Array.isArray(raw.history)) {
       d.history = raw.history.slice(0, 50).filter(function (h) { return h && modeIds.indexOf(h.mode) >= 0; }).map(function (h) {
         return { mode: h.mode, score: Math.floor(num(h.score, 0, 100000)), pipes: Math.floor(num(h.pipes, 0, 100000)),
-                 seconds: Math.round(num(h.seconds, 0, 86400)), bird: birdIds.indexOf(h.bird) >= 0 ? h.bird : "sunny",
+                 seconds: Math.round(num(h.seconds, 0, 86400)), outfit: outfitIds.indexOf(h.outfit || h.bird) >= 0 ? (h.outfit || h.bird) : "sunny",
                  world: worldIds.indexOf(h.world) >= 0 ? h.world : "jungle",
                  when: typeof h.when === "string" ? h.when.slice(0, 40) : "" };
       });
     }
     if (raw.stats && typeof raw.stats === "object") {
+      if (raw.stats.leaps == null && raw.stats.flaps != null) raw.stats.leaps = raw.stats.flaps;
       Object.keys(d.stats).forEach(function (k) { d.stats[k] = Math.floor(num(raw.stats[k], 0, 100000000)); });
     }
     if (raw.flags && raw.flags.exact13) d.flags.exact13 = true;
@@ -673,7 +687,7 @@
       case "powerups": return s.powerups;
       case "shieldSaves": return s.shieldSaves;
       case "modeBest": return save.bestByMode[cond.mode] || 0;
-      case "birds": return save.unlockedBirds.length;
+      case "outfits": return save.unlockedOutfits.length;
       case "worlds": return save.unlockedWorlds.length;
       case "exact13": return save.flags.exact13 ? 1 : 0;
       default: return 0;
@@ -687,10 +701,10 @@
   var pendingUnlocks = [];
   function checkUnlocks(announceNow) {
     var fresh = [];
-    BIRDS.forEach(function (b) {
-      if (save.unlockedBirds.indexOf(b.id) < 0 && conditionMet(b.unlock)) {
-        save.unlockedBirds.push(b.id);
-        fresh.push({ kind: "Bird unlocked", name: b.name + " (" + b.rarity + ")" });
+    OUTFITS.forEach(function (b) {
+      if (save.unlockedOutfits.indexOf(b.id) < 0 && conditionMet(b.unlock)) {
+        save.unlockedOutfits.push(b.id);
+        fresh.push({ kind: "Outfit unlocked", name: b.name + " (" + b.rarity + ")" });
       }
     });
     WORLDS.forEach(function (w) {
@@ -719,7 +733,7 @@
     if (after > before) {
       var bonus = 25 * (after - before);
       save.tokens += bonus;
-      pendingUnlocks.push({ kind: "Level up!", name: "You reached level " + after + " · +" + bonus + " tokens" });
+      pendingUnlocks.push({ kind: "Level up!", name: "You reached level " + after + " · +" + bonus + " paw tokens" });
       sfx.levelup();
     }
     checkUnlocks(announceNow);
@@ -731,7 +745,7 @@
       setTimeout(function () { toast(u.kind, u.name); sfx.achievement(); }, i * 650);
     });
     if (items.length > 4) {
-      setTimeout(function () { toast("More unlocked", "+" + (items.length - 4) + " more — check Birds & Awards"); }, 4 * 650);
+      setTimeout(function () { toast("More unlocked", "+" + (items.length - 4) + " more — check Outfits & Awards"); }, 4 * 650);
     }
     persist();
   }
@@ -745,7 +759,7 @@
       { type: "survive", target: 25 + Math.floor(rng() * 26), label: function (t) { return "Survive for " + t + " seconds"; } },
       { type: "pipes", target: 10 + Math.floor(rng() * 16), label: function (t) { return "Pass " + t + " pipes"; } },
       { type: "clean", target: 8 + Math.floor(rng() * 10), label: function (t) { return "Score " + t + " without collecting a power-up"; } },
-      { type: "tokens", target: 5 + Math.floor(rng() * 8), label: function (t) { return "Collect " + t + " bonus tokens in one run"; } },
+      { type: "tokens", target: 5 + Math.floor(rng() * 8), label: function (t) { return "Collect " + t + " paw tokens in one run"; } },
       { type: "near", target: 3 + Math.floor(rng() * 5), label: function (t) { return "Score " + t + " near misses in one run"; } }
     ];
     var pick = pool[Math.floor(rng() * pool.length)];
@@ -758,10 +772,10 @@
     var pool = [
       { id: "m-pipes", stat: "pipes", target: 30, label: "Pass 30 pipes today", xp: 40 },
       { id: "m-games", stat: "games", target: 5, label: "Play 5 games today", xp: 30 },
-      { id: "m-tokens", stat: "tokens", target: 15, label: "Collect 15 tokens today", xp: 40 },
+      { id: "m-tokens", stat: "tokens", target: 15, label: "Collect 15 paw tokens today", xp: 40 },
       { id: "m-near", stat: "nearMisses", target: 5, label: "Score 5 near misses today", xp: 50 },
       { id: "m-power", stat: "powerups", target: 3, label: "Collect 3 power-ups today", xp: 40 },
-      { id: "m-seconds", stat: "seconds", target: 180, label: "Fly for 3 minutes today", xp: 40 },
+      { id: "m-seconds", stat: "seconds", target: 180, label: "Fly with Honey for 3 minutes today", xp: 40 },
       { id: "m-best", stat: "bestScore", target: 15, label: "Score 15 in a single run today", xp: 60 }
     ];
     var picks = [];
@@ -854,15 +868,25 @@
     return {
       unlock: function () { ensure(); if (save.settings.music) this.startMusic(); },
       click: function () { tone(700, 500, 0.06, "triangle", 0.12); },
-      flap: function () { tone(560, 190, 0.13, "triangle", 0.3); noise(0.08, 1400, 0.09); },
-      score: function () { tone(988, 988, 0.09, "sine", 0.28); tone(1319, 1319, 0.16, "sine", 0.28, 0.08); },
-      token: function () { tone(1568, 2093, 0.12, "sine", 0.2); },
+      bark: function () {
+        tone(520, 240, 0.11, "sawtooth", 0.16); noise(0.07, 1800, 0.1);
+        tone(610, 280, 0.12, "sawtooth", 0.15, 0.13); noise(0.07, 1900, 0.09, 0.13);
+      },
+      leap: function () { tone(430, 760, 0.12, "triangle", 0.2); noise(0.07, 1500, 0.07); },
+      score: function () { tone(880, 1320, 0.1, "triangle", 0.24); tone(1319, 1568, 0.15, "sine", 0.24, 0.08); },
+      token: function () { tone(660, 990, 0.09, "sine", 0.22); noise(0.045, 2400, 0.08); },
+      bone: function () { noise(0.09, 900, 0.3); tone(240, 140, 0.1, "square", 0.14, 0.03); noise(0.08, 700, 0.26, 0.11); },
+      treat: function () { [784, 1046, 1319].forEach(function (f, i) { tone(f, f * 1.25, 0.13, "triangle", 0.22, i * 0.07); }); },
+      record: function () {
+        [523, 659, 784, 1046, 1319, 1568].forEach(function (f, i) { tone(f, f, 0.2, "triangle", 0.22, i * 0.1); });
+        tone(620, 300, 0.12, "sawtooth", 0.13, 0.62); tone(700, 340, 0.13, "sawtooth", 0.13, 0.78);
+      },
       powerup: function () { [659, 880, 1175].forEach(function (f, i) { tone(f, f, 0.13, "triangle", 0.22, i * 0.07); }); },
       shield: function () { tone(320, 90, 0.25, "sawtooth", 0.25); tone(1046, 1568, 0.2, "sine", 0.2, 0.05); noise(0.18, 900, 0.25); },
       near: function () { tone(1175, 1760, 0.11, "sine", 0.16); },
-      hit: function () { tone(200, 45, 0.28, "sawtooth", 0.38); noise(0.22, 700, 0.38); },
+      hit: function () { tone(620, 110, 0.34, "sine", 0.34); tone(310, 70, 0.3, "triangle", 0.3, 0.03); noise(0.18, 650, 0.3); },
       thud: function () { tone(120, 40, 0.2, "sine", 0.42); noise(0.14, 400, 0.28); },
-      fall: function () { tone(900, 220, 0.55, "sine", 0.13, 0.05); },
+      fall: function () { tone(980, 260, 0.55, "sine", 0.14, 0.05); tone(740, 420, 0.3, "triangle", 0.08, 0.12); },
       swoosh: function () { noise(0.22, 1100, 0.15); },
       achievement: function () { [784, 988, 1175, 1568].forEach(function (f, i) { tone(f, f, 0.16, "triangle", 0.2, i * 0.08); }); },
       levelup: function () { [523, 659, 784, 1046, 1319].forEach(function (f, i) { tone(f, f, 0.18, "triangle", 0.2, i * 0.09); }); },
@@ -881,19 +905,19 @@
   var state = "menu"; // menu | ready | playing | falling | over
   var paused = false;
   var time = 0;
-  var bird = { x: 120, y: 300, vy: 0, r: 16, rot: 0, wing: 0, flapTimer: 0 };
+  var honey = { x: 120, y: 300, vy: 0, r: 16, rot: 0, pawPhase: 0, leapTimer: 0 };
   var pipes = [], tokenItems = [], powerItems = [], particles = [], floaters = [], ambient = [];
   var clouds = [], stars = [], buildings = [], decor = [], hillsBack = [], hillsFront = [];
   var groundScroll = 0, scrollDist = 0, spawnAcc = 0, lastGapCenter = 0;
   var shake = 0, flash = 0, scorePop = 0, overAt = 0, ambientAcc = 0, trailAcc = 0;
   var run = null;
   var effects = { shield: false, slow: 0, multiplier: 0, magnet: 0, invuln: 0 };
-  var pendingChallenge = null;   // {score, mode, seed, world, bird}
+  var pendingChallenge = null;   // {score, mode, seed, world, outfit}
   var activeChallenge = null;
   var lastChallengeCode = "";
   var openSheetName = null;
 
-  function currentBird() { return birdById(save.selectedBird); }
+  function currentOutfit() { return outfitById(save.selectedOutfit); }
   function currentWorld() { return worldById(save.selectedWorld); }
   function currentMode() { return modeById(save.selectedMode); }
   function reducedMotion() { return save.settings.reducedMotion; }
@@ -908,13 +932,13 @@
     groundH = Math.round(92 * S);
     groundY = H - groundH;
     playX = Math.max(78 * S, Math.min(W * 0.32, 460));
-    bird.r = 16 * S;
-    if (bird.y > groundY - bird.r) bird.y = groundY - bird.r;
+    honey.r = 16 * S;
+    if (honey.y > groundY - honey.r) honey.y = groundY - honey.r;
     buildScenery();
   }
-  function menuBirdPos() {
-    if (W > 720) return { x: W * 0.7, y: H * 0.42 };
-    return { x: W - 56, y: Math.max(168, H * 0.24) };
+  function menuHoneyPos() {
+    if (W > 720) return { x: W * 0.71, y: H * 0.44 };
+    return { x: W * 0.72, y: Math.max(158, H * 0.21) };
   }
   function buildScenery() {
     var rng = mulberry32(1234567);
@@ -967,7 +991,7 @@
     ctx.textAlign = align || "center";
     ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "rgba(10,25,47,.9)";
+    ctx.strokeStyle = "rgba(58,32,18,.9)";
     ctx.lineWidth = Math.max(3, size / 7);
     ctx.strokeText(text, x, y);
     ctx.fillStyle = fill || "#ffffff";
@@ -979,221 +1003,459 @@
     return (v < 0 ? v + total : v) - 120;
   }
 
-  // ---------- bird artwork (parameterised, original) ----------
-  function drawBirdShape(c, def, x, y, scale, wing, rot, opts) {
+  // ---------- Honey artwork (original, drawn on canvas) ----------
+  // Honey the Vizslador: rich russet coat, long darker floppy ears,
+  // warm brown eyes, dark nose, tongue lolling out, and her signature
+  // orange collar with a dark buckle, metal ring and golden tag.
+  // `phase` drives ears, paws and tail; opts.mood is happy | falling |
+  // sad | celebrate, so every animation frame keeps her proportions.
+  function drawPawPrintShape(c, x, y, size, color, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot || 0);
+    c.fillStyle = color;
+    c.beginPath(); c.ellipse(0, size * 0.32, size * 0.52, size * 0.4, 0, 0, Math.PI * 2); c.fill();
+    [[-0.62, -0.18, -0.35], [-0.22, -0.42, -0.1], [0.22, -0.42, 0.1], [0.62, -0.18, 0.35]].forEach(function (t) {
+      c.save();
+      c.translate(t[0] * size, t[1] * size);
+      c.rotate(t[2]);
+      c.beginPath(); c.ellipse(0, 0, size * 0.21, size * 0.3, 0, 0, Math.PI * 2); c.fill();
+      c.restore();
+    });
+    c.restore();
+  }
+  function drawBoneShape(c, x, y, size, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot || 0);
+    c.fillStyle = "#fff6e0";
+    c.strokeStyle = "rgba(122,74,32,.85)";
+    c.lineWidth = Math.max(1.6, size * 0.09);
+    c.beginPath();
+    c.moveTo(-size * 0.62, -size * 0.2);
+    c.lineTo(size * 0.62, -size * 0.2);
+    c.lineTo(size * 0.62, size * 0.2);
+    c.lineTo(-size * 0.62, size * 0.2);
+    c.closePath(); c.fill(); c.stroke();
+    [[-0.72, -0.3], [-0.72, 0.3], [0.72, -0.3], [0.72, 0.3]].forEach(function (k) {
+      c.beginPath(); c.arc(k[0] * size, k[1] * size, size * 0.34, 0, Math.PI * 2); c.fill(); c.stroke();
+    });
+    c.restore();
+  }
+  function drawTreatShape(c, x, y, size, rot) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rot || 0);
+    var g = c.createRadialGradient(-size * 0.3, -size * 0.3, size * 0.15, 0, 0, size);
+    g.addColorStop(0, "#ffe8a8"); g.addColorStop(0.65, "#f5b921"); g.addColorStop(1, "#c9820e");
+    c.fillStyle = g;
+    c.strokeStyle = "rgba(122,74,32,.9)";
+    c.lineWidth = Math.max(1.6, size * 0.1);
+    c.beginPath(); c.arc(0, 0, size, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.setLineDash([size * 0.16, size * 0.13]);
+    c.strokeStyle = "rgba(154,107,18,.75)";
+    c.beginPath(); c.arc(0, 0, size * 0.78, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([]);
+    drawPawPrintShape(c, 0, size * 0.05, size * 0.52, "rgba(154,107,18,.9)", 0);
+    c.restore();
+  }
+  function drawHoneyShape(c, def, x, y, scale, phase, rot, opts) {
     opts = opts || {};
     var sil = opts.silhouette;
-    var body = sil ? "#23232e" : def.body, body2 = sil ? "#14141c" : def.body2;
-    var belly = sil ? "#2e2e3d" : def.belly, wingC = sil ? "#191922" : def.wing;
-    var beak = sil ? "#2e2e3d" : def.beak;
-    var outline = sil ? "rgba(255,255,255,.25)" : "rgba(43,32,18,.85)";
+    var mood = opts.mood || (opts.dead ? "sad" : "happy");
+    var coat = sil ? "#2a2126" : (def.coat || "#b45a28");
+    var coat2 = sil ? "#1a1418" : (def.coat2 || "#8f421c");
+    var earC = sil ? "#171114" : (def.ear || "#8a3c1a");
+    var belly = sil ? "#352a30" : (def.belly || "#e0a266");
+    var accent = sil ? "#241a20" : (def.accent || "#f06414");
+    var collar = sil ? "#241a20" : (def.collar || "#f06414");
+    var outline = sil ? "rgba(255,243,214,.28)" : "rgba(66,32,14,.88)";
+    var wag = Math.sin(phase * 1.35) * (mood === "celebrate" ? 0.55 : 0.34);
+    var earBounce = Math.sin(phase * 1.15) * (opts.leaping ? 4.6 : 2.4) + (mood === "sad" ? 4.5 : mood === "falling" ? -3.5 : 0);
+    var paddle = mood === "sad" ? 0.25 : 1;
     c.save();
     c.translate(x, y);
     c.rotate(rot || 0);
     c.scale(scale, scale);
-    if (def.glow && !sil) { c.shadowColor = def.glow; c.shadowBlur = 16; }
-    c.lineWidth = 2.4; c.strokeStyle = outline; c.lineJoin = "round";
+    if (def.glow && !sil) { c.shadowColor = def.glow; c.shadowBlur = 15; }
+    c.lineJoin = "round";
+    c.lineCap = "round";
 
-    // tail
-    c.fillStyle = wingC;
-    if (def.tailStyle === "fan") {
-      for (var f = -2; f <= 2; f++) {
-        c.save(); c.translate(-12, 2); c.rotate(f * 0.34);
-        c.beginPath(); c.ellipse(-9, 0, 11, 4.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-        if (!sil) { c.fillStyle = "#43d9f2"; c.beginPath(); c.arc(-17, 0, 2.6, 0, Math.PI * 2); c.fill(); c.fillStyle = wingC; }
-        c.restore();
-      }
-    } else {
+    function leg(hx, hy, ph, far, front) {
+      var swing = Math.sin(phase * 1.5 + ph) * 6.5 * paddle;
+      var lift = Math.cos(phase * 1.5 + ph) * 3.4 * paddle;
+      var pawX = hx + (front ? 7 : 5) + swing;
+      var pawY = hy + 13 + lift + (mood === "celebrate" && front ? -5 : 0);
+      c.strokeStyle = far ? coat2 : coat;
+      c.lineWidth = far ? 6.4 : 7.4;
       c.beginPath();
-      c.moveTo(-13, -2); c.lineTo(-22, -8); c.lineTo(-19.5, 0); c.lineTo(-22, 6); c.lineTo(-12, 5);
-      c.closePath(); c.fill(); c.stroke();
-    }
-
-    // body
-    var g = c.createRadialGradient(-4, -7, 4, 0, 0, 19);
-    g.addColorStop(0, body); g.addColorStop(1, body2);
-    c.fillStyle = g;
-    c.beginPath(); c.ellipse(0, 0, 17.5, 13.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.shadowBlur = 0;
-
-    // pattern (clipped to body)
-    if (!sil && def.pattern !== "plain") {
-      c.save();
-      c.beginPath(); c.ellipse(0, 0, 17.5, 13.5, 0, 0, Math.PI * 2); c.clip();
-      c.globalAlpha = 0.4; c.fillStyle = body2; c.strokeStyle = body2;
-      if (def.pattern === "stripes") {
-        c.lineWidth = 3.4;
-        for (var sx = -14; sx < 8; sx += 7) {
-          c.beginPath(); c.moveTo(sx, -14); c.quadraticCurveTo(sx + 4, 0, sx, 14); c.stroke();
-        }
-      } else if (def.pattern === "spots") {
-        [[-9,-6],[-2,-10],[4,-7],[-12,2],[-5,4],[7,1]].forEach(function (p) {
-          c.beginPath(); c.arc(p[0], p[1], 2.6, 0, Math.PI * 2); c.fill();
+      c.moveTo(hx, hy);
+      c.quadraticCurveTo(hx + 2 + swing * 0.4, hy + 8, pawX, pawY);
+      c.stroke();
+      c.strokeStyle = outline; c.lineWidth = 1.1;
+      c.beginPath(); c.moveTo(hx - 3.4, hy + 2); c.quadraticCurveTo(hx - 1 + swing * 0.4, hy + 9, pawX - 3.4, pawY); c.stroke();
+      c.fillStyle = far ? coat2 : coat;
+      c.strokeStyle = outline; c.lineWidth = 1.7;
+      c.beginPath(); c.ellipse(pawX + 2.4, pawY + 0.6, 5.2, 3.6, 0.12, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!sil) {
+        c.strokeStyle = "rgba(66,32,14,.55)"; c.lineWidth = 1.1;
+        [-1.6, 1.4].forEach(function (o) {
+          c.beginPath(); c.moveTo(pawX + 2.4 + o, pawY - 1.6); c.lineTo(pawX + 2.4 + o, pawY + 2.6); c.stroke();
         });
-      } else if (def.pattern === "stars") {
-        c.fillStyle = "#ffffff"; c.globalAlpha = 0.85;
-        [[-10,-5],[-3,-9],[5,-6],[-7,5],[2,2],[10,-1]].forEach(function (p) {
-          c.beginPath();
-          c.moveTo(p[0], p[1] - 3); c.quadraticCurveTo(p[0], p[1], p[0] + 3, p[1]);
-          c.quadraticCurveTo(p[0], p[1], p[0], p[1] + 3); c.quadraticCurveTo(p[0], p[1], p[0] - 3, p[1]);
-          c.quadraticCurveTo(p[0], p[1], p[0], p[1] - 3); c.fill();
-        });
-      } else if (def.pattern === "scales") {
-        c.lineWidth = 1.8;
-        for (var ry = -9; ry <= 9; ry += 6) {
-          for (var rx = -14; rx <= 10; rx += 7) {
-            c.beginPath(); c.arc(rx + (ry % 12 === 0 ? 3 : 0), ry, 3.6, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
-          }
-        }
       }
-      c.restore();
     }
-
-    // belly
-    c.fillStyle = belly;
-    c.beginPath(); c.ellipse(3, 6.5, 10, 6, 0, 0, Math.PI * 2); c.fill();
-
-    // wing
-    var wingLift = Math.sin(wing) * 6;
-    c.save();
-    c.translate(-4, 1);
-    c.rotate(-0.25 - Math.sin(wing) * 0.55);
-    c.fillStyle = wingC; c.strokeStyle = outline; c.lineWidth = 2.2;
-    c.beginPath(); c.ellipse(-4, wingLift * 0.35, 10.5, 6.5, -0.35, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.strokeStyle = "rgba(43,32,18,.45)"; c.lineWidth = 1.6;
-    c.beginPath(); c.moveTo(-11, 2.5 + wingLift * 0.35);
-    c.quadraticCurveTo(-4, 5.5 + wingLift * 0.35, 3, 2); c.stroke();
-    c.restore();
-
-    // crest / accessory
-    c.fillStyle = wingC; c.strokeStyle = outline; c.lineWidth = 2;
-    var crest = def.crest;
-    if (crest === "tuft" || crest === "mohawk") {
-      var tall = crest === "mohawk" ? 1.5 : 1;
-      c.beginPath();
-      c.moveTo(-3, -12); c.quadraticCurveTo(-6, -12 - 9 * tall, -11, -13 - 6 * tall);
-      c.quadraticCurveTo(-4, -15 - 3 * tall, -1, -13);
-      c.quadraticCurveTo(1, -13 - 10 * tall, 5, -14 - 7 * tall);
-      c.quadraticCurveTo(6, -14, 7, -11.5);
-      c.closePath(); c.fill(); c.stroke();
-    } else if (crest === "flame") {
-      c.fillStyle = sil ? wingC : "#ff8a3c";
-      c.beginPath();
-      c.moveTo(-6, -11); c.quadraticCurveTo(-9, -20, -3, -24);
-      c.quadraticCurveTo(-2, -18, 2, -21); c.quadraticCurveTo(3, -15, 7, -18);
-      c.quadraticCurveTo(8, -13, 6, -10.5); c.closePath(); c.fill(); c.stroke();
-      if (!sil) { c.fillStyle = "#ffd93b"; c.beginPath();
-        c.moveTo(-2, -12); c.quadraticCurveTo(-3, -18, 1, -19); c.quadraticCurveTo(3, -15, 4, -12);
-        c.closePath(); c.fill(); }
-    } else if (crest === "crown") {
-      c.fillStyle = sil ? wingC : "#ffd93b";
-      c.beginPath();
-      c.moveTo(-6, -11); c.lineTo(-6, -19); c.lineTo(-1.5, -14.5); c.lineTo(1.5, -21);
-      c.lineTo(4.5, -14.5); c.lineTo(8, -19); c.lineTo(8, -11); c.closePath(); c.fill(); c.stroke();
-      if (!sil) { c.fillStyle = "#e4572e"; c.beginPath(); c.arc(1, -13.5, 1.8, 0, Math.PI * 2); c.fill(); }
-    } else if (crest === "horns") {
-      c.fillStyle = sil ? wingC : "#e8e0cc";
-      [[-7, -1], [6, 1]].forEach(function (h) {
-        c.beginPath();
-        c.moveTo(h[0] - 3, -10.5);
-        c.quadraticCurveTo(h[0] + 5 * h[1], -17, h[0] + 7 * h[1], -22);
-        c.quadraticCurveTo(h[0] + 1, -15, h[0] + 3, -11);
-        c.closePath(); c.fill(); c.stroke();
-      });
-    } else if (crest === "ears") {
-      [[-9], [9]].forEach(function (e) {
-        c.beginPath();
-        c.moveTo(e[0] - 4, -9); c.lineTo(e[0], -19); c.lineTo(e[0] + 4.5, -9.5);
-        c.closePath(); c.fill(); c.stroke();
-      });
-    } else if (crest === "antenna") {
+    function ear(ex, ey, far) {
+      var sway = earBounce * (far ? 0.7 : 1);
+      c.fillStyle = far ? coat2 : earC;
       c.strokeStyle = outline; c.lineWidth = 2;
-      c.beginPath(); c.moveTo(0, -12); c.quadraticCurveTo(2, -20, 7, -22); c.stroke();
-      c.fillStyle = sil ? wingC : "#ff7ac8";
-      c.beginPath(); c.arc(8, -22.5, 3.6, 0, Math.PI * 2); c.fill(); c.stroke();
-    } else if (crest === "leaf") {
-      c.fillStyle = sil ? wingC : "#35b56b";
-      c.save(); c.translate(0, -13); c.rotate(-0.5);
-      c.beginPath(); c.ellipse(0, -5, 4, 8, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      c.restore();
-    } else if (crest === "bow") {
-      c.fillStyle = sil ? wingC : "#ff5c8a";
-      [[-5, -0.6], [5, 0.6]].forEach(function (b) {
-        c.save(); c.translate(b[0], -13); c.rotate(b[1]);
-        c.beginPath(); c.ellipse(0, 0, 6, 3.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-        c.restore();
-      });
-      c.beginPath(); c.arc(0, -13, 2.6, 0, Math.PI * 2); c.fill(); c.stroke();
-    } else if (crest === "cap") {
-      c.fillStyle = sil ? wingC : "#e4572e";
-      c.beginPath(); c.ellipse(0, -10.5, 12, 6, 0, Math.PI, Math.PI * 2); c.closePath(); c.fill(); c.stroke();
-      c.beginPath(); c.ellipse(11, -10, 7, 2.6, 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
-    } else if (crest === "flower") {
-      c.fillStyle = sil ? wingC : "#ff9ecb";
-      for (var p = 0; p < 5; p++) {
-        var a = (p / 5) * Math.PI * 2;
-        c.beginPath(); c.arc(4 + Math.cos(a) * 4.4, -14 + Math.sin(a) * 4.4, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
-      }
-      c.fillStyle = sil ? wingC : "#ffd93b";
-      c.beginPath(); c.arc(4, -14, 3, 0, Math.PI * 2); c.fill(); c.stroke();
-    }
-
-    // cheek
-    if (!sil) {
-      c.fillStyle = "rgba(255,138,101,.55)";
-      c.beginPath(); c.ellipse(8, 3.5, 4.2, 3, 0, 0, Math.PI * 2); c.fill();
-    }
-
-    // eye(s)
-    if (def.eyeStyle === "owl" && !sil) {
-      [[3.5], [11.5]].forEach(function (e) {
-        c.fillStyle = "#fff";
-        c.beginPath(); c.ellipse(e[0], -4.5, 4.6, 5.2, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = outline; c.lineWidth = 1.7; c.stroke();
-        c.fillStyle = "#222";
-        c.beginPath(); c.arc(e[0] + 1, -4.5, 2.3, 0, Math.PI * 2); c.fill();
-        c.fillStyle = "#fff";
-        c.beginPath(); c.arc(e[0] + 1.8, -5.4, 0.9, 0, Math.PI * 2); c.fill();
-      });
-    } else {
-      c.fillStyle = sil ? "#3d3d4d" : "#ffffff";
-      c.beginPath(); c.ellipse(8.5, -5, 5.6, 6.4, 0, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = outline; c.lineWidth = 1.8; c.stroke();
-      if (opts.dead) {
-        c.strokeStyle = "#333"; c.lineWidth = 2.2;
+      c.beginPath();
+      c.moveTo(ex - 5, ey);
+      c.bezierCurveTo(ex - 9, ey + 7, ex - 8 + sway * 0.5, ey + 19, ex - 2 + sway, ey + 25);
+      c.bezierCurveTo(ex + 4 + sway, ey + 27, ex + 7, ey + 18, ex + 6, ey + 6);
+      c.bezierCurveTo(ex + 5, ey - 1, ex + 1, ey - 3, ex - 5, ey);
+      c.closePath(); c.fill(); c.stroke();
+      if (!sil) {
+        c.strokeStyle = "rgba(66,32,14,.4)"; c.lineWidth = 1.4;
         c.beginPath();
-        c.moveTo(6, -8); c.lineTo(11, -2); c.moveTo(11, -8); c.lineTo(6, -2);
+        c.moveTo(ex - 1, ey + 4);
+        c.quadraticCurveTo(ex - 3 + sway * 0.6, ey + 14, ex + sway, ey + 21);
         c.stroke();
-      } else if (def.eyeStyle === "glow" && !sil) {
-        c.fillStyle = "#ff7ac8";
-        c.shadowColor = "#ff7ac8"; c.shadowBlur = 8;
-        c.beginPath(); c.arc(10.2, -5, 2.9, 0, Math.PI * 2); c.fill();
-        c.shadowBlur = 0;
-      } else {
-        c.fillStyle = sil ? "#14141c" : "#222";
-        c.beginPath(); c.arc(10.2, -5, 2.9, 0, Math.PI * 2); c.fill();
-        if (!sil) { c.fillStyle = "#fff"; c.beginPath(); c.arc(11.2, -6.2, 1.1, 0, Math.PI * 2); c.fill(); }
       }
     }
 
-    // beak
-    c.fillStyle = beak; c.strokeStyle = outline; c.lineWidth = 2;
-    if (def.beakStyle === "long") {
-      c.beginPath();
-      c.moveTo(12, -3.5); c.quadraticCurveTo(26, -4, 30, 1); c.quadraticCurveTo(22, 3.5, 12, 3);
-      c.closePath(); c.fill(); c.stroke();
-      if (!sil) { c.fillStyle = "#e4572e"; c.beginPath();
-        c.moveTo(24, -1.6); c.quadraticCurveTo(29, -0.5, 30, 1); c.quadraticCurveTo(26, 2.6, 23, 2.4);
-        c.closePath(); c.fill(); }
+    // long wagging tail (peacock outfit fans it out)
+    if (def.outfit === "peacock" && !sil) {
+      for (var f = -2; f <= 2; f++) {
+        c.save(); c.translate(-17, 0); c.rotate(f * 0.36 + wag * 0.4);
+        c.fillStyle = "#1db8a8"; c.strokeStyle = outline; c.lineWidth = 1.8;
+        c.beginPath(); c.ellipse(-11, 0, 12, 4.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#2b5fd9"; c.beginPath(); c.arc(-19, 0, 2.8, 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
     } else {
+      c.strokeStyle = coat; c.lineWidth = 6.6;
       c.beginPath();
-      c.moveTo(13, -1.5); c.lineTo(22.5, 0.8); c.lineTo(13, 3.2);
-      c.closePath(); c.fill(); c.stroke();
-      c.globalAlpha = 0.75;
+      c.moveTo(-17, -1);
+      c.quadraticCurveTo(-27, -5 + wag * 7, -33, -12 + wag * 11);
+      c.stroke();
+      c.strokeStyle = outline; c.lineWidth = 1.1;
       c.beginPath();
-      c.moveTo(13, 3.2); c.lineTo(20, 4.4); c.lineTo(13, 6.4);
+      c.moveTo(-17, -4.2);
+      c.quadraticCurveTo(-27, -8 + wag * 7, -33, -14.6 + wag * 11);
+      c.stroke();
+    }
+
+    // cape behind the body for hero / royal / flame outfits
+    if ((def.outfit === "superhero" || def.outfit === "royal" || def.outfit === "flame") && !sil) {
+      var capeWave = Math.sin(phase * 1.2) * 3;
+      c.fillStyle = def.outfit === "royal" ? "#7a2d8a" : def.outfit === "flame" ? "#ff8a3c" : "#d93a2e";
+      c.strokeStyle = outline; c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(4, -9);
+      c.quadraticCurveTo(-14, -13 + capeWave, -30, -4 + capeWave);
+      c.quadraticCurveTo(-24, 4, -31, 11 + capeWave);
+      c.quadraticCurveTo(-13, 9, 2, 7);
       c.closePath(); c.fill(); c.stroke();
-      c.globalAlpha = 1;
+    }
+    if (def.outfit === "dragon" && !sil) {
+      c.fillStyle = "#35b56b"; c.strokeStyle = outline; c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-4, -8);
+      c.quadraticCurveTo(-14, -24 + Math.sin(phase * 1.6) * 3, -25, -22);
+      c.quadraticCurveTo(-18, -15, -22, -9);
+      c.quadraticCurveTo(-13, -10, -10, -4);
+      c.closePath(); c.fill(); c.stroke();
+    }
+
+    leg(-12, 6, Math.PI, true, false);
+    leg(9, 7, Math.PI * 0.9, true, true);
+
+    // slim athletic body
+    var g = c.createRadialGradient(-5, -7, 4, -2, 1, 23);
+    g.addColorStop(0, coat); g.addColorStop(1, coat2);
+    c.fillStyle = g;
+    c.strokeStyle = outline; c.lineWidth = 2.3;
+    c.beginPath(); c.ellipse(-2, 1, 19.5, 11.5, -0.05, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.shadowBlur = 0;
+    c.fillStyle = belly;
+    c.globalAlpha = sil ? 0.5 : 0.85;
+    c.beginPath(); c.ellipse(1, 7.2, 12.5, 5.4, -0.04, 0, Math.PI * 2); c.fill();
+    c.globalAlpha = 1;
+    if (def.outfit === "space" && !sil) {
+      c.fillStyle = "#eef3f8"; c.strokeStyle = outline; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(-1, 2, 15.5, 9.6, -0.05, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#43d9f2";
+      c.beginPath(); c.arc(6, 0, 3.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#ff6b35";
+      c.beginPath(); c.arc(-4, 3, 2.4, 0, Math.PI * 2); c.fill();
+    }
+    if (def.outfit === "superhero" && !sil) {
+      drawPawPrintShape(c, -3, 0, 6.4, "#ffd93b", -0.1);
+    }
+    if ((def.outfit === "galaxy" || def.outfit === "cosmic" || def.outfit === "aurora") && !sil) {
+      c.fillStyle = "rgba(255,255,255,.9)";
+      [[-11,-4],[-3,-8],[5,-5],[-7,4],[2,1]].forEach(function (pt) {
+        c.beginPath();
+        c.moveTo(pt[0], pt[1] - 2.8); c.quadraticCurveTo(pt[0], pt[1], pt[0] + 2.8, pt[1]);
+        c.quadraticCurveTo(pt[0], pt[1], pt[0], pt[1] + 2.8); c.quadraticCurveTo(pt[0], pt[1], pt[0] - 2.8, pt[1]);
+        c.quadraticCurveTo(pt[0], pt[1], pt[0], pt[1] - 2.8); c.fill();
+      });
+    }
+
+    leg(-13, 7, 0, false, false);
+    leg(10, 8, Math.PI * 1.05, false, true);
+
+    ear(7, -15, true);
+
+    // head
+    var hg = c.createRadialGradient(12, -13, 3, 16, -6, 15);
+    hg.addColorStop(0, coat); hg.addColorStop(1, coat2);
+    c.fillStyle = hg;
+    c.strokeStyle = outline; c.lineWidth = 2.3;
+    c.beginPath(); c.ellipse(16, -6, 12.5, 11, 0.06, 0, Math.PI * 2); c.fill(); c.stroke();
+    // muzzle
+    c.fillStyle = sil ? belly : "#cf7f45";
+    if (def.outfit === "golden" && !sil) c.fillStyle = "#f5c65c";
+    c.beginPath(); c.ellipse(25.5, -1.5, 8.6, 6.2, 0.08, 0, Math.PI * 2); c.fill(); c.stroke();
+    // open smiling mouth + lolling tongue (her signature happy look)
+    if (mood === "sad") {
+      c.strokeStyle = outline; c.lineWidth = 2.1;
+      c.beginPath(); c.arc(27, 7.5, 4.6, Math.PI * 1.18, Math.PI * 1.82); c.stroke();
+    } else if (mood === "falling") {
+      c.fillStyle = "#6e2a1c"; c.strokeStyle = outline; c.lineWidth = 1.8;
+      c.beginPath(); c.ellipse(27.5, 3.6, 3.6, 4.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    } else {
+      var tongueSway = Math.sin(phase * 1.3) * 1.6;
+      c.fillStyle = "#6e2a1c";
+      c.beginPath(); c.ellipse(26.5, 2.6, 5.6, 3.6, 0.15, 0, Math.PI * 2); c.fill();
+      if (!sil) {
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.ellipse(24.6, 1.2, 3.4, 1.7, 0.1, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#f27d9b";
+        c.strokeStyle = "rgba(150,45,75,.8)"; c.lineWidth = 1.6;
+        c.beginPath();
+        c.moveTo(26.5, 3.4);
+        c.bezierCurveTo(31, 4.5, 31.5 + tongueSway, 10, 28.6 + tongueSway, 13.6);
+        c.bezierCurveTo(26.4 + tongueSway, 15.6, 23.4 + tongueSway, 13.4, 23.8, 8.5);
+        c.bezierCurveTo(24, 5.6, 24.8, 3.8, 26.5, 3.4);
+        c.closePath(); c.fill(); c.stroke();
+        c.strokeStyle = "rgba(190,70,105,.75)"; c.lineWidth = 1.3;
+        c.beginPath();
+        c.moveTo(27.4, 5.4);
+        c.quadraticCurveTo(27.8 + tongueSway * 0.7, 9.5, 26.6 + tongueSway, 13);
+        c.stroke();
+      }
+    }
+    // nose
+    c.fillStyle = sil ? "#0f0b0d" : "#2b1a12";
+    c.strokeStyle = outline; c.lineWidth = 1.7;
+    c.beginPath(); c.ellipse(32.6, -4.6, 4.4, 3.7, 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+    if (!sil) {
+      c.fillStyle = "rgba(255,255,255,.75)";
+      c.beginPath(); c.ellipse(31.2, -6.2, 1.5, 1, -0.4, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "rgba(255,150,110,.5)";
+      c.beginPath(); c.ellipse(15, 1.5, 4.4, 3, 0, 0, Math.PI * 2); c.fill();
+    }
+    // big warm brown eye
+    if (mood === "celebrate" && !sil) {
+      c.strokeStyle = "#3a2110"; c.lineWidth = 2.6;
+      c.beginPath(); c.arc(19, -7.4, 3.6, Math.PI * 1.08, Math.PI * 1.92); c.stroke();
+    } else if (opts.blink && mood !== "falling") {
+      c.strokeStyle = "#3a2110"; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(15.6, -8); c.quadraticCurveTo(19, -6.2, 22.4, -8); c.stroke();
+    } else {
+      c.fillStyle = sil ? "#0f0b0d" : "#4a2a12";
+      c.strokeStyle = outline; c.lineWidth = 1.6;
+      var eyeR = mood === "falling" ? 4.1 : 3.7;
+      c.beginPath(); c.ellipse(19, -8.2, eyeR, eyeR + (mood === "sad" ? -0.9 : 0.5), 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      if (!sil) {
+        c.fillStyle = "#8a4f1e";
+        c.beginPath(); c.ellipse(19.6, -7.6, 2, 2.4, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#1d1008";
+        c.beginPath(); c.arc(20.1, -8, 1.45, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.arc(21, -9.4, 1.05, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(18.2, -6.4, 0.55, 0, Math.PI * 2); c.fill();
+      }
+      if (mood === "sad" && !sil) {
+        c.strokeStyle = "#3a2110"; c.lineWidth = 2.2;
+        c.beginPath(); c.moveTo(14.8, -13.4); c.lineTo(22.6, -11.2); c.stroke();
+      }
+    }
+
+    ear(8, -15.5, false);
+
+    // signature orange collar, dark buckle, metal ring, golden tag
+    c.save();
+    c.translate(7.5, 2.5);
+    c.rotate(0.62);
+    c.fillStyle = collar;
+    c.strokeStyle = outline; c.lineWidth = 1.9;
+    rr(c, -8.5, -3.4, 17, 6.8, 3); c.fill(); c.stroke();
+    if (!sil) {
+      c.fillStyle = "rgba(255,255,255,.35)";
+      c.fillRect(-8.5, -3.4, 17, 2);
+      c.fillStyle = "#241a16";
+      rr(c, 2.2, -4.1, 6.4, 8.2, 1.8); c.fill(); c.stroke();
+    }
+    c.restore();
+    if (!sil) {
+      c.strokeStyle = "#c9ccd4"; c.lineWidth = 1.9;
+      c.beginPath(); c.arc(10.5, 9.6, 3.1, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = "#ffd93b"; c.strokeStyle = "rgba(122,82,0,.9)"; c.lineWidth = 1.5;
+      c.beginPath(); c.arc(13.6, 12.6, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawPawPrintShape(c, 13.6, 12.7, 1.9, "#9a6b12", 0);
+    }
+
+    // outfit accessories
+    if (!sil) {
+      var key = def.outfit;
+      c.strokeStyle = outline; c.lineWidth = 2;
+      if (key === "superhero") {
+        c.fillStyle = "#2b6ea8";
+        c.beginPath(); c.ellipse(19, -8.4, 6.4, 4.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#ffffff";
+        c.beginPath(); c.ellipse(20, -8.4, 2.7, 2.2, 0, 0, Math.PI * 2); c.fill();
+        c.fillStyle = "#1d1008";
+        c.beginPath(); c.arc(20.6, -8.4, 1.3, 0, Math.PI * 2); c.fill();
+      } else if (key === "space") {
+        c.fillStyle = "rgba(190,235,255,.34)";
+        c.strokeStyle = "rgba(240,250,255,.95)"; c.lineWidth = 2.6;
+        c.beginPath(); c.arc(18, -5, 17.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 2.2;
+        c.beginPath(); c.arc(18, -5, 14.5, Math.PI * 1.12, Math.PI * 1.5); c.stroke();
+      } else if (key === "pirate") {
+        c.fillStyle = "#2b2b3d";
+        c.beginPath();
+        c.moveTo(2, -14); c.quadraticCurveTo(16, -25, 30, -14);
+        c.quadraticCurveTo(16, -9.5, 2, -14); c.closePath(); c.fill(); c.stroke();
+        drawPawPrintShape(c, 16, -16.4, 3.4, "#ffffff", 0);
+        c.fillStyle = "#17171f";
+        c.beginPath(); c.arc(19, -8.2, 4.5, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.strokeStyle = "#17171f"; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(15, -11); c.lineTo(6, -16); c.stroke();
+      } else if (key === "christmas") {
+        c.fillStyle = "#c73a3a";
+        c.beginPath();
+        c.moveTo(4, -15); c.quadraticCurveTo(12, -27, 25, -24);
+        c.quadraticCurveTo(30, -20, 27, -14); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = "#ffffff";
+        rr(c, 3, -17, 25, 5.4, 2.7); c.fill(); c.stroke();
+        c.beginPath(); c.arc(26.5, -23.5, 4.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = "#2f8a4e";
+        rr(c, -2, 4.5, 17, 6, 3); c.fill(); c.stroke();
+      } else if (key === "royal" || key === "champion" || key === "crystal") {
+        c.fillStyle = key === "crystal" ? "#c9f2ff" : "#ffd93b";
+        c.beginPath();
+        c.moveTo(7, -15); c.lineTo(7, -24); c.lineTo(12.5, -18.5); c.lineTo(16, -26.5);
+        c.lineTo(19.5, -18.5); c.lineTo(25, -24); c.lineTo(25, -15); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = key === "crystal" ? "#43d9f2" : "#e4572e";
+        c.beginPath(); c.arc(16, -17.5, 2, 0, Math.PI * 2); c.fill();
+        if (key === "champion") {
+          c.fillStyle = "#ffd93b";
+          c.beginPath(); c.arc(4, 11, 5.4, 0, Math.PI * 2); c.fill(); c.stroke();
+          drawPawPrintShape(c, 4, 11.2, 3, "#9a6b12", 0);
+        }
+      } else if (key === "bandana" || key === "rainbow") {
+        var cols = key === "rainbow" ? ["#ff5c5c", "#ffb03c", "#ffd93b", "#35c759", "#2b8fd9"] : [accent];
+        cols.forEach(function (col, i) {
+          c.fillStyle = col;
+          c.beginPath();
+          c.moveTo(3, -14.5 + i * 1.4);
+          c.quadraticCurveTo(16, -21 + i * 1.4, 29, -14.5 + i * 1.4);
+          c.quadraticCurveTo(16, -10.5 + i * 1.4, 3, -14.5 + i * 1.4);
+          c.closePath(); c.fill(); c.stroke();
+        });
+        c.fillStyle = cols[0];
+        c.beginPath(); c.arc(4.5, -13, 3, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else if (key === "bow" || key === "pink" || key === "sakura") {
+        c.fillStyle = accent;
+        [[8, -0.55], [20, 0.55]].forEach(function (b) {
+          c.save(); c.translate(b[0], -17.5); c.rotate(b[1]);
+          c.beginPath(); c.ellipse(0, 0, 6.4, 3.9, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.restore();
+        });
+        c.beginPath(); c.arc(14, -17.5, 2.9, 0, Math.PI * 2); c.fill(); c.stroke();
+        if (key === "pink") {
+          c.fillStyle = "rgba(43,43,61,.88)";
+          rr(c, 13.5, -12.5, 11, 7, 3); c.fill(); c.stroke();
+        }
+      } else if (key === "scarf" || key === "aurora") {
+        c.fillStyle = accent;
+        rr(c, 0, 3.5, 17, 6.4, 3.2); c.fill(); c.stroke();
+        c.beginPath();
+        c.moveTo(2, 8); c.lineTo(9, 8); c.lineTo(7 + Math.sin(phase * 1.2) * 2, 19); c.lineTo(0, 17);
+        c.closePath(); c.fill(); c.stroke();
+      } else if (key === "flower") {
+        c.fillStyle = accent;
+        for (var fp = 0; fp < 5; fp++) {
+          var fa = (fp / 5) * Math.PI * 2;
+          c.beginPath(); c.arc(10 + Math.cos(fa) * 4.6, -17 + Math.sin(fa) * 4.6, 3.7, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
+        c.fillStyle = "#ffd93b";
+        c.beginPath(); c.arc(10, -17, 3.2, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else if (key === "party") {
+        c.fillStyle = accent;
+        c.beginPath(); c.moveTo(8, -15); c.lineTo(16, -30); c.lineTo(24, -15); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = "#ff7ac8";
+        c.beginPath(); c.arc(16, -30.5, 3.8, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.strokeStyle = "#ffffff"; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(11.5, -20.5); c.lineTo(20.5, -20.5); c.stroke();
+      } else if (key === "explorer" || key === "pilot") {
+        c.fillStyle = accent;
+        c.beginPath(); c.ellipse(16, -15, 15, 4.2, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(16, -17.5, 9.5, 6, 0, Math.PI, Math.PI * 2); c.closePath(); c.fill(); c.stroke();
+        if (key === "pilot") {
+          c.fillStyle = "rgba(190,235,255,.75)";
+          c.beginPath(); c.ellipse(20, -8.4, 5.4, 4.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.fillStyle = "#1d1008";
+          c.beginPath(); c.arc(20.8, -8.4, 1.5, 0, Math.PI * 2); c.fill();
+        }
+      } else if (key === "winter" || key === "sleepy" || key === "sailor") {
+        c.fillStyle = key === "sailor" ? "#ffffff" : accent;
+        c.beginPath(); c.ellipse(16, -15.5, 12.5, 6.4, 0, Math.PI, Math.PI * 2); c.closePath(); c.fill(); c.stroke();
+        rr(c, 3.5, -17.5, 25, 5, 2.5); c.fill(); c.stroke();
+        if (key !== "sailor") {
+          c.fillStyle = "#ffffff";
+          c.beginPath(); c.arc(27, -19, 4, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+          c.fillStyle = "#2b6ea8";
+          c.beginPath(); c.moveTo(2, 5); c.lineTo(15, 5); c.lineTo(8.5, 13); c.closePath(); c.fill(); c.stroke();
+        }
+      } else if (key === "flame") {
+        c.fillStyle = "#ff8a3c";
+        c.beginPath();
+        c.moveTo(5, -14); c.quadraticCurveTo(2, -25, 10, -29);
+        c.quadraticCurveTo(11, -22, 16, -27); c.quadraticCurveTo(18, -20, 24, -24);
+        c.quadraticCurveTo(26, -17, 24, -13.5); c.closePath(); c.fill(); c.stroke();
+        c.fillStyle = "#ffd93b";
+        c.beginPath();
+        c.moveTo(11, -14.5); c.quadraticCurveTo(11, -21, 16, -22.5);
+        c.quadraticCurveTo(18, -18, 19, -14.5); c.closePath(); c.fill();
+      } else if (key === "dragon") {
+        c.fillStyle = "#e8e0cc";
+        [[6, -1], [24, 1]].forEach(function (h) {
+          c.beginPath();
+          c.moveTo(h[0] - 3, -14);
+          c.quadraticCurveTo(h[0] + 4 * h[1], -22, h[0] + 7 * h[1], -27);
+          c.quadraticCurveTo(h[0] + 1, -19, h[0] + 3.4, -14.5);
+          c.closePath(); c.fill(); c.stroke();
+        });
+      } else if (key === "galaxy" || key === "cosmic" || key === "void") {
+        c.strokeStyle = accent; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(14, -16); c.quadraticCurveTo(17, -24, 23, -26); c.stroke();
+        c.fillStyle = accent;
+        c.beginPath(); c.arc(24, -26.5, 3.8, 0, Math.PI * 2); c.fill(); c.stroke();
+      } else if (key === "golden") {
+        c.fillStyle = "#fff3b0";
+        [[2, -18], [28, -12], [-14, -12]].forEach(function (pt, i) {
+          var tw = 2.6 + Math.sin(phase * 2 + i * 2.1) * 0.9;
+          c.beginPath();
+          c.moveTo(pt[0], pt[1] - tw * 1.7); c.quadraticCurveTo(pt[0], pt[1], pt[0] + tw * 1.7, pt[1]);
+          c.quadraticCurveTo(pt[0], pt[1], pt[0], pt[1] + tw * 1.7); c.quadraticCurveTo(pt[0], pt[1], pt[0] - tw * 1.7, pt[1]);
+          c.quadraticCurveTo(pt[0], pt[1], pt[0], pt[1] - tw * 1.7); c.fill();
+        });
+      }
     }
     c.restore();
   }
@@ -1407,17 +1669,14 @@
         ctx.closePath(); ctx.fill();
       });
       drawHills(hillsFront, "#7a2d3d", 0.3);
-      // distant birds
-      ctx.strokeStyle = "rgba(43,20,40,.8)"; ctx.lineWidth = 2.4 * S; ctx.lineCap = "round";
+      // paw prints drifting home
       for (var bIdx = 0; bIdx < 5; bIdx++) {
         var bx = ((bIdx * 0.19 + 0.08) * W - scrollDist * 0.05 % (W + 80) + W + 80) % (W + 80) - 40;
-        var by = 70 * S + bIdx * 26 * S + Math.sin(time * 2 + bIdx) * 4 * S;
-        var flapW = Math.sin(time * 7 + bIdx * 1.7) * 5 * S;
-        ctx.beginPath();
-        ctx.moveTo(bx - 11 * S, by + flapW);
-        ctx.quadraticCurveTo(bx - 4 * S, by - 4 * S, bx, by);
-        ctx.quadraticCurveTo(bx + 4 * S, by - 4 * S, bx + 11 * S, by + flapW);
-        ctx.stroke();
+        var by = 74 * S + bIdx * 28 * S + Math.sin(time * 2 + bIdx) * 5 * S;
+        ctx.save();
+        ctx.globalAlpha = 0.4;
+        drawPawPrintShape(ctx, bx, by, 10 * S, "#5c2440", Math.sin(time + bIdx) * 0.4);
+        ctx.restore();
       }
     }
   }
@@ -1545,22 +1804,26 @@
 
   function drawItems() {
     tokenItems.forEach(function (t) {
-      var spin = Math.abs(Math.cos(time * 4 + t.phase));
-      var r = 13 * S;
+      var bob = Math.sin(time * 3 + t.phase) * 3.5 * S;
       ctx.save();
-      ctx.translate(t.x, t.y + Math.sin(time * 3 + t.phase) * 3 * S);
-      ctx.scale(Math.max(0.25, spin), 1);
-      ctx.shadowColor = "rgba(255,217,59,.8)"; ctx.shadowBlur = 10 * S;
-      var g = ctx.createRadialGradient(-r * 0.35, -r * 0.35, r * 0.2, 0, 0, r);
-      g.addColorStop(0, "#fff3b0"); g.addColorStop(0.6, "#ffd93b"); g.addColorStop(1, "#e0a81c");
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "#9a6b12"; ctx.lineWidth = 2.4 * S; ctx.stroke();
-      ctx.fillStyle = "#9a6b12";
-      ctx.font = "900 " + (14 * S) + "px system-ui, sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("★", 0, 1);
+      if (t.kind === "bone") {
+        ctx.shadowColor = "rgba(255,243,214,.85)"; ctx.shadowBlur = 12 * S;
+        drawBoneShape(ctx, t.x, t.y + bob, 17 * S, -0.5 + Math.sin(time * 2.6 + t.phase) * 0.28);
+      } else if (t.kind === "treat") {
+        var pulse = 1 + Math.sin(time * 5 + t.phase) * 0.1;
+        ctx.shadowColor = "rgba(255,201,60,.95)"; ctx.shadowBlur = 18 * S;
+        drawTreatShape(ctx, t.x, t.y + bob, 15 * S * pulse, Math.sin(time * 2.2 + t.phase) * 0.35);
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(255,232,168,.85)"; ctx.lineWidth = 2 * S;
+        ctx.beginPath(); ctx.arc(t.x, t.y + bob, 21 * S * pulse, time * 2.6, time * 2.6 + Math.PI * 1.25); ctx.stroke();
+      } else {
+        var glow = 0.85 + Math.sin(time * 4.4 + t.phase) * 0.15;
+        ctx.shadowColor = "rgba(255,201,60,.95)"; ctx.shadowBlur = 15 * S;
+        ctx.globalAlpha = glow;
+        drawPawPrintShape(ctx, t.x, t.y + bob, 14.5 * S, "#ffc53d", Math.sin(time * 2.4 + t.phase) * 0.3);
+        ctx.globalAlpha = 1;
+        drawPawPrintShape(ctx, t.x - 2 * S, t.y + bob - 2 * S, 9.5 * S, "#ffe8a8", Math.sin(time * 2.4 + t.phase) * 0.3);
+      }
       ctx.restore();
     });
     powerItems.forEach(function (p) {
@@ -1570,7 +1833,7 @@
       ctx.save();
       ctx.translate(p.x, p.y + Math.sin(time * 2.6 + p.phase) * 4 * S);
       ctx.shadowColor = def.color; ctx.shadowBlur = 16 * S;
-      ctx.fillStyle = "rgba(10,25,47,.88)";
+      ctx.fillStyle = "rgba(58,32,18,.88)";
       ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = def.color; ctx.lineWidth = 3.4 * S; ctx.stroke();
       ctx.shadowBlur = 0;
@@ -1591,8 +1854,8 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.fillStyle = p.color;
-      if (p.kind === "feather") {
-        ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.45, 0, 0, Math.PI * 2); ctx.fill();
+      if (p.kind === "paw") {
+        drawPawPrintShape(ctx, 0, 0, p.size, p.color, 0);
       } else if (p.kind === "ring") {
         ctx.strokeStyle = p.color; ctx.lineWidth = 3 * S;
         ctx.beginPath(); ctx.arc(0, 0, p.size * (0.4 + p.life / p.maxLife), 0, Math.PI * 2); ctx.stroke();
@@ -1638,38 +1901,52 @@
       ctx.font = "900 " + f.size + "px system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.lineJoin = "round";
-      ctx.strokeStyle = "rgba(10,25,47,.85)"; ctx.lineWidth = 4;
+      ctx.strokeStyle = "rgba(58,32,18,.85)"; ctx.lineWidth = 4;
       ctx.strokeText(f.text, f.x, f.y);
       ctx.fillStyle = f.color;
       ctx.fillText(f.text, f.x, f.y);
       ctx.restore();
     });
   }
-  function drawBird() {
-    var def = currentBird();
+  function drawHoney() {
+    var def = currentOutfit();
+    var mood = state === "falling" ? "falling" : state === "over" ? "sad" : "happy";
+    var scale = S * (state === "menu" ? 1.8 : state === "ready" ? 1.4 : 1.14);
+    var opts = { mood: mood, leaping: honey.leapTimer > 0, blink: (time % 3.7) < 0.12 };
     if (effects.invuln > 0 && state === "playing" && Math.floor(time * 14) % 2 === 0) {
       ctx.save(); ctx.globalAlpha = 0.45;
-      drawBirdShape(ctx, def, bird.x, bird.y, S, bird.wing, bird.rot, { dead: state === "falling" || state === "over" });
+      drawHoneyShape(ctx, def, honey.x, honey.y, scale, honey.pawPhase, honey.rot, opts);
       ctx.restore();
     } else {
-      drawBirdShape(ctx, def, bird.x, bird.y, S, bird.wing, bird.rot, { dead: state === "falling" || state === "over" });
+      drawHoneyShape(ctx, def, honey.x, honey.y, scale, honey.pawPhase, honey.rot, opts);
     }
     if (effects.shield && (state === "playing" || state === "ready")) {
       ctx.save();
       ctx.strokeStyle = "rgba(67,217,242,.95)"; ctx.lineWidth = 3 * S;
       ctx.shadowColor = "#43d9f2"; ctx.shadowBlur = 12 * S;
-      ctx.beginPath(); ctx.arc(bird.x, bird.y, bird.r + 11 * S + Math.sin(time * 5) * 1.6 * S, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(honey.x, honey.y, honey.r + 17 * S + Math.sin(time * 5) * 1.6 * S, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2 * S;
-      ctx.beginPath(); ctx.arc(bird.x, bird.y, bird.r + 11 * S, time * 2.2, time * 2.2 + Math.PI * 0.7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(honey.x, honey.y, honey.r + 17 * S, time * 2.2, time * 2.2 + Math.PI * 0.7); ctx.stroke();
       ctx.restore();
     }
+  }
+  function drawMenuPaws() {
+    if (state !== "menu") return;
+    ctx.save();
+    for (var i = 0; i < 7; i++) {
+      var px = ((i * 0.17 + 0.06) * W + Math.sin(time * 0.7 + i * 1.9) * 12 * S);
+      var py = H * (0.14 + (i % 3) * 0.16) + Math.cos(time * 0.9 + i * 1.4) * 9 * S;
+      ctx.globalAlpha = 0.16 + 0.07 * Math.sin(time * 1.6 + i);
+      drawPawPrintShape(ctx, px, py, (11 + (i % 3) * 4) * S, "#fff3d6", Math.sin(i * 2.3) * 0.5);
+    }
+    ctx.restore();
   }
   function drawScore() {
     if (!run) return;
     var size = (44 + scorePop * 13) * S;
     var y = Math.max(152 * S, H * 0.19);
     ctx.save();
-    ctx.shadowColor = "rgba(10,25,47,.5)"; ctx.shadowOffsetY = 4 * S;
+    ctx.shadowColor = "rgba(58,32,18,.5)"; ctx.shadowOffsetY = 4 * S;
     pixelText(String(run.score), W / 2, y, size, effects.multiplier > 0 ? "#ffd93b" : "#ffffff");
     ctx.restore();
   }
@@ -1680,10 +1957,10 @@
     var sub = "";
     if (activeChallenge) sub = "Beat " + activeChallenge.score + " to win the challenge";
     else if (mode.id === "daily") sub = dailyChallenge().label;
-    else sub = mode.tag + " · Best " + (save.bestByMode[mode.id] || 0);
+    else sub = mode.tag + " · Best flight " + (save.bestByMode[mode.id] || 0);
     ctx.font = "800 " + Math.max(13, 15.5 * S) + "px system-ui, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(10,25,47,.8)"; ctx.lineWidth = 4;
+    ctx.lineJoin = "round"; ctx.strokeStyle = "rgba(58,32,18,.8)"; ctx.lineWidth = 4;
     ctx.strokeText(sub, W / 2, titleY + 38 * S);
     ctx.fillStyle = "#ffffff";
     ctx.fillText(sub, W / 2, titleY + 38 * S);
@@ -1703,7 +1980,8 @@
     drawGround();
     drawItems();
     drawParticles();
-    drawBird();
+    drawMenuPaws();
+    drawHoney();
     drawFloaters();
     ctx.restore();
     if (state === "ready") drawReady();
@@ -1728,24 +2006,24 @@
     var p;
     if (mode === "impossible") {
       p = { speed: 214 + Math.min(74, pipes * 2.6), gap: Math.max(112, 128 - pipes * 0.55),
-            spacing: 258, jump: 305, gravity: 1640, flap: -478 };
+            spacing: 258, jump: 305, gravity: 1640, leap: -478 };
     } else if (mode === "speed") {
       var sp = Math.min(432, 178 + secs * 4.6 + pipes * 1.1);
       p = { speed: sp, gap: Math.max(126, 150 - secs * 0.32),
-            spacing: 292 + (sp - 178) * 0.55, jump: 255, gravity: 1580, flap: -468 };
+            spacing: 292 + (sp - 178) * 0.55, jump: 255, gravity: 1580, leap: -468 };
     } else if (mode === "survival") {
       var sp2 = Math.min(392, 184 + secs * 2.4 + pipes * 1.4);
       p = { speed: sp2, gap: Math.max(118, 150 - secs * 0.4 - pipes * 0.22),
-            spacing: 292 + (sp2 - 184) * 0.36, jump: 272, gravity: 1580, flap: -468 };
+            spacing: 292 + (sp2 - 184) * 0.36, jump: 272, gravity: 1580, leap: -468 };
     } else if (mode === "daily") {
       p = { speed: 182 + Math.min(84, pipes * 3.2), gap: Math.max(126, 150 - pipes * 0.7),
-            spacing: 292, jump: 252, gravity: 1550, flap: -462 };
+            spacing: 292, jump: 252, gravity: 1550, leap: -462 };
     } else {
       p = { speed: 178 + Math.min(88, pipes * 3.4), gap: Math.max(124, 150 - pipes * 0.75),
-            spacing: 292, jump: 250, gravity: 1550, flap: -462 };
+            spacing: 292, jump: 250, gravity: 1550, leap: -462 };
     }
     return { speed: p.speed * S, gap: p.gap * S, spacing: p.spacing * S,
-             jump: p.jump * S, gravity: p.gravity * S, flap: p.flap * S };
+             jump: p.jump * S, gravity: p.gravity * S, leap: p.leap * S };
   }
   function powerupsEnabled() {
     if (!save.settings.powerups) return false;
@@ -1759,9 +2037,9 @@
     else if (save.selectedMode === "daily") seed = dailyChallenge().seed;
     else seed = Math.floor(Math.random() * 4294967295);
     return {
-      mode: save.selectedMode, bird: save.selectedBird, world: save.selectedWorld,
+      mode: save.selectedMode, outfit: save.selectedOutfit, world: save.selectedWorld,
       seed: seed, rng: mulberry32(seed),
-      score: 0, pipes: 0, seconds: 0, flaps: 0, tokens: 0, powerups: 0,
+      score: 0, pipes: 0, seconds: 0, leaps: 0, spawnCount: 0, tokens: 0, powerups: 0,
       powerTypes: {}, nearMisses: 0, shieldSaves: 0, xp: 0,
       deathCause: null, finalized: false, dailyMet: false, challengeBeaten: false,
       prevBest: save.bestByMode[save.selectedMode] || 0,
@@ -1771,7 +2049,7 @@
   function resetField() {
     pipes = []; tokenItems = []; powerItems = []; particles = []; floaters = [];
     effects = { shield: false, slow: 0, multiplier: 0, magnet: 0, invuln: 0 };
-    bird.vy = 0; bird.rot = 0; bird.flapTimer = 0;
+    honey.vy = 0; honey.rot = 0; honey.leapTimer = 0;
     shake = 0; flash = 0; scorePop = 0; spawnAcc = 0; lastGapCenter = 0;
     paused = false;
   }
@@ -1782,19 +2060,19 @@
       pendingChallenge = null;
       save.selectedMode = activeChallenge.mode;
       if (save.unlockedWorlds.indexOf(activeChallenge.world) >= 0) save.selectedWorld = activeChallenge.world;
-      if (save.unlockedBirds.indexOf(activeChallenge.bird) >= 0) save.selectedBird = activeChallenge.bird;
+      if (save.unlockedOutfits.indexOf(activeChallenge.outfit) >= 0) save.selectedOutfit = activeChallenge.outfit;
     }
     run = newRun();
     resetField();
     state = "ready";
-    bird.x = W / 2;
-    bird.y = H * 0.45;
+    honey.x = W / 2;
+    honey.y = H * 0.45;
     closeSheet();
     $("gameOverOverlay").classList.remove("show");
     $("pauseOverlay").classList.remove("show");
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     refreshChrome();
-    announce(currentMode().name + " mode. Tap to play.");
+    announce(currentMode().name + " mode. Tap to play with Honey.");
   }
   function beginRun() {
     if (state !== "ready" || !run) {
@@ -1802,21 +2080,31 @@
       else { run = newRun(); resetField(); }
     }
     state = "playing";
-    bird.x = Math.min(bird.x, W / 2);
+    honey.x = Math.min(honey.x, W / 2);
     var firstX = Math.min(W + 60 * S, playX + 390 * S);
     spawnPipe(firstX);
     spawnAcc = (W + pipeWidth()) - firstX;
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
     refreshChrome();
-    flap();
-    announce("Game started. Score 0.");
+    leap(true);
+    announce("Game started. Good girl, Honey! Score 0.");
   }
-  function flap() {
+  function leap(starting) {
     if (!run) return;
-    bird.vy = modeParams().flap;
-    bird.flapTimer = 0.28;
-    run.flaps++;
-    sfx.flap();
+    honey.vy = modeParams().leap;
+    honey.leapTimer = 0.3;
+    run.leaps++;
+    if (starting) sfx.bark(); else sfx.leap();
+    if (!reducedMotion()) {
+      for (var i = 0; i < 5; i++) {
+        particles.push({ x: honey.x - 14 * S + (Math.random() - 0.5) * 16 * S,
+          y: honey.y + 13 * S + (Math.random() - 0.5) * 10 * S,
+          vx: -(45 + Math.random() * 65) * S, vy: (25 + Math.random() * 55) * S,
+          life: 0, maxLife: 0.5 + Math.random() * 0.3, size: (4.5 + Math.random() * 3.5) * S,
+          rot: (Math.random() - 0.5) * 1.1, vr: (Math.random() - 0.5) * 4, kind: "paw",
+          color: i % 2 ? "#ffe8a8" : "#ffc53d" });
+      }
+    }
   }
   function spawnPipe(x) {
     var params = modeParams();
@@ -1843,10 +2131,13 @@
     } else if (roll < 0.52) {
       var baseY = clamp(center + (run.rng() - 0.5) * gap * 0.45, 80 * S, groundY - 80 * S);
       var arc = run.rng() < 0.5;
+      run.spawnCount = (run.spawnCount || 0) + 1;
       for (var i = 0; i < 5; i++) {
+        var kindRoll = hashString(run.seed + "-" + run.spawnCount + "-" + i) % 100;
+        var kind = kindRoll < 3 ? "treat" : kindRoll < 13 ? "bone" : "paw";
         tokenItems.push({ x: itemX + (i - 2) * 34 * S,
                           y: baseY + (arc ? Math.sin((i / 4) * Math.PI) * -34 * S : (i - 2) * 7 * S),
-                          phase: run.rng() * 6.28, vx: 0, vy: 0 });
+                          kind: kind, phase: run.rng() * 6.28, vx: 0, vy: 0 });
       }
     }
   }
@@ -1857,27 +2148,27 @@
     return dx * dx + dy * dy < r * r;
   }
   function collidingPipe() {
-    var pw = pipeWidth(), capH = 30 * S, inset = 3 * S, r = bird.r * 0.92;
+    var pw = pipeWidth(), capH = 30 * S, inset = 3 * S, r = honey.r * 0.92;
     for (var i = 0; i < pipes.length; i++) {
       var p = pipes[i];
-      if (p.x > bird.x + r || p.x + pw < bird.x - r) continue;
+      if (p.x > honey.x + r || p.x + pw < honey.x - r) continue;
       var topBottom = p.center - p.gap / 2, botTop = p.center + p.gap / 2;
-      if (circleRect(bird.x, bird.y, r, p.x + inset, -60, pw - inset * 2, topBottom - capH + 60)) return p;
-      if (circleRect(bird.x, bird.y, r, p.x, topBottom - capH, pw, capH)) return p;
-      if (circleRect(bird.x, bird.y, r, p.x, botTop, pw, capH)) return p;
-      if (circleRect(bird.x, bird.y, r, p.x + inset, botTop + capH, pw - inset * 2, groundY - botTop - capH)) return p;
+      if (circleRect(honey.x, honey.y, r, p.x + inset, -60, pw - inset * 2, topBottom - capH + 60)) return p;
+      if (circleRect(honey.x, honey.y, r, p.x, topBottom - capH, pw, capH)) return p;
+      if (circleRect(honey.x, honey.y, r, p.x, botTop, pw, capH)) return p;
+      if (circleRect(honey.x, honey.y, r, p.x + inset, botTop + capH, pw - inset * 2, groundY - botTop - capH)) return p;
     }
     return null;
   }
-  function burstFeathers() {
-    var def = currentBird();
+  function burstPaws() {
+    var def = currentOutfit();
     for (var i = 0; i < 16; i++) {
       var a = Math.random() * Math.PI * 2;
       var v = (60 + Math.random() * 190) * S;
-      particles.push({ x: bird.x, y: bird.y, vx: Math.cos(a) * v - 40 * S, vy: Math.sin(a) * v - 60 * S,
-        life: 0, maxLife: 0.55 + Math.random() * 0.5, size: (3 + Math.random() * 5) * S,
-        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 14, kind: "feather",
-        color: [def.body, def.belly, "#ffffff", def.wing][i % 4] });
+      particles.push({ x: honey.x, y: honey.y, vx: Math.cos(a) * v - 40 * S, vy: Math.sin(a) * v - 60 * S,
+        life: 0, maxLife: 0.55 + Math.random() * 0.5, size: (4 + Math.random() * 5) * S,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 14, kind: "paw",
+        color: [def.coat, def.belly, "#ffe8a8", def.accent][i % 4] });
     }
   }
   function burstSparkles(x, y, color, n) {
@@ -1901,33 +2192,33 @@
       run.shieldSaves++;
       flash = 0.55;
       shake = reducedMotion() || !save.settings.shake ? 0 : 0.55;
-      burstSparkles(bird.x, bird.y, "#43d9f2", 16);
-      particles.push({ x: bird.x, y: bird.y, vx: 0, vy: 0, life: 0, maxLife: 0.45,
+      burstSparkles(honey.x, honey.y, "#43d9f2", 16);
+      particles.push({ x: honey.x, y: honey.y, vx: 0, vy: 0, life: 0, maxLife: 0.45,
                        size: 46 * S, rot: 0, vr: 0, kind: "ring", color: "#43d9f2" });
-      addFloater("SHIELD SAVED YOU!", bird.x + 30 * S, bird.y - 44 * S, "#43d9f2", Math.max(16, 19 * S));
+      addFloater("SHIELD SAVED YOU!", honey.x + 30 * S, honey.y - 44 * S, "#43d9f2", Math.max(16, 19 * S));
       sfx.shield();
       announce("Shield saved you.");
       if (hitGround) {
-        bird.y = groundY - bird.r - 2;
-        bird.vy = -500 * S;
+        honey.y = groundY - honey.r - 2;
+        honey.vy = -500 * S;
       } else if (pipe) {
-        bird.y += (pipe.center - bird.y) * 0.72;
-        bird.vy = -270 * S;
+        honey.y += (pipe.center - honey.y) * 0.72;
+        honey.vy = -270 * S;
       }
       refreshHud(true);
       return;
     }
     flash = 0.85;
     shake = reducedMotion() || !save.settings.shake ? 0 : 1;
-    burstFeathers();
+    burstPaws();
     sfx.hit();
     run.deathCause = hitGround ? "ground" : "pipe";
     if (hitGround) {
-      bird.y = groundY - bird.r;
+      honey.y = groundY - honey.r;
       finishRun(false);
     } else {
       state = "falling";
-      bird.vy = Math.min(bird.vy, -120 * S);
+      honey.vy = Math.min(honey.vy, -120 * S);
       sfx.fall();
     }
   }
@@ -1940,7 +2231,7 @@
     s.games++;
     s.pipes += run.pipes;
     s.totalScore += run.score;
-    s.flaps += run.flaps;
+    s.leaps += run.leaps;
     s.tokens += run.tokens;
     s.powerups += run.powerups;
     s.nearMisses += run.nearMisses;
@@ -1959,7 +2250,7 @@
     if (isNewBest) save.bestByMode[run.mode] = run.score;
     save.lastByMode[run.mode] = run.score;
     save.history.unshift({ mode: run.mode, score: run.score, pipes: run.pipes,
-      seconds: Math.round(run.seconds), bird: run.bird, world: run.world,
+      seconds: Math.round(run.seconds), outfit: run.outfit, world: run.world,
       when: new Date().toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) });
     save.history = save.history.slice(0, 50);
     save.tokens += run.tokens;
@@ -1975,7 +2266,7 @@
     checkUnlocks(false);
     var freshUnlocks = pendingUnlocks.slice(unlockMark);
     lastChallengeCode = encodeChallenge({ score: run.score, mode: run.mode, seed: run.seed,
-                                          world: run.world, bird: run.bird });
+                                          world: run.world, outfit: run.outfit });
     lastSummary = {
       run: run, quit: !!quit, isNewBest: isNewBest, xpGained: xpGained,
       unlocks: freshUnlocks, dailyDoneNow: dailyDoneNow,
@@ -1983,10 +2274,11 @@
       challenge: activeChallenge ? { target: activeChallenge.score, beaten: run.score > activeChallenge.score } : null,
       code: lastChallengeCode
     };
+    if (!quit && isNewBest && run.score > 0) sfx.record();
     if (!quit) {
       state = "over";
       overAt = performance.now();
-      announce("Game over. Score " + run.score + ". Best " + save.bestByMode[run.mode] + ".");
+      announce("Oh Honey! Game over. Score " + run.score + ". Best flight " + save.bestByMode[run.mode] + ".");
       setTimeout(function () {
         if (state === "over") { showGameOver(lastSummary); sfx.swoosh(); }
       }, 420);
@@ -2002,7 +2294,7 @@
     activeChallenge = null;
     pipes = []; tokenItems = []; powerItems = [];
     effects = { shield: false, slow: 0, multiplier: 0, magnet: 0, invuln: 0 };
-    bird.vy = 0; bird.rot = 0;
+    honey.vy = 0; honey.rot = 0;
     $("gameOverOverlay").classList.remove("show");
     $("pauseOverlay").classList.remove("show");
     ensureDailyFresh();
@@ -2012,7 +2304,7 @@
 
   // ---------- challenge codes ----------
   function encodeChallenge(ch) {
-    var base = ["FB1", ch.mode, ch.score, (ch.seed >>> 0).toString(36), ch.world, ch.bird].join("-");
+    var base = ["HN1", ch.mode, ch.score, (ch.seed >>> 0).toString(36), ch.world, ch.outfit].join("-");
     var check = (hashString(base) % 1296).toString(36);
     while (check.length < 2) check = "0" + check;
     return base + "-" + check;
@@ -2020,17 +2312,19 @@
   function decodeChallenge(code) {
     if (typeof code !== "string") return null;
     var parts = code.trim().toUpperCase().split("-");
-    if (parts.length !== 7 || parts[0] !== "FB1") return null;
-    var mode = parts[1].toLowerCase(), world = parts[4].toLowerCase(), birdId = parts[5].toLowerCase();
+    if (parts.length !== 7 || (parts[0] !== "HN1" && parts[0] !== "FB1")) return null;
+    var mode = parts[1].toLowerCase(), world = parts[4].toLowerCase(), outfitId = parts[5].toLowerCase();
     var score = parseInt(parts[2], 10);
     var seed = parseInt(parts[3], 36);
     if (!MODES.some(function (m) { return m.id === mode; })) return null;
     if (!WORLDS.some(function (w) { return w.id === world; })) return null;
-    if (!BIRDS.some(function (b) { return b.id === birdId; })) return null;
+    if (!OUTFITS.some(function (b) { return b.id === outfitId; })) return null;
     if (!isFinite(score) || score < 0 || score > 9999 || !isFinite(seed)) return null;
-    var rebuilt = encodeChallenge({ score: score, mode: mode, seed: seed, world: world, bird: birdId });
-    if (rebuilt.toUpperCase() !== parts.join("-")) return null;
-    return { score: score, mode: mode, seed: seed >>> 0, world: world, bird: birdId };
+    var checkBase = parts.slice(0, 6).join("-");
+    var check = (hashString(checkBase) % 1296).toString(36);
+    while (check.length < 2) check = "0" + check;
+    if (check.toUpperCase() !== parts[6]) return null;
+    return { score: score, mode: mode, seed: seed >>> 0, world: world, outfit: outfitId };
   }
   function acceptChallenge(ch) {
     pendingChallenge = ch;
@@ -2105,7 +2399,7 @@
       var p = particles[i];
       p.life += dt;
       if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
-      if (p.kind === "feather") p.vy += 620 * S * dt;
+      if (p.kind === "paw") p.vy += 340 * S * dt;
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
     }
     for (var j = floaters.length - 1; j >= 0; j--) {
@@ -2123,17 +2417,17 @@
     if (type === "shield") {
       if (effects.shield) {
         run.tokens += 5;
-        addFloater("SHIELD FULL · +5 TOKENS", bird.x + 24 * S, bird.y - 42 * S, def.color);
+        addFloater("SHIELD FULL · +5 PAW TOKENS", honey.x + 24 * S, honey.y - 42 * S, def.color);
       } else {
         effects.shield = true;
-        addFloater("SHIELD!", bird.x + 24 * S, bird.y - 42 * S, def.color, Math.max(17, 20 * S));
+        addFloater("SHIELD!", honey.x + 24 * S, honey.y - 42 * S, def.color, Math.max(17, 20 * S));
       }
     } else {
       effects[type] = def.duration;
-      addFloater(def.name.toUpperCase() + "!", bird.x + 24 * S, bird.y - 42 * S, def.color, Math.max(17, 20 * S));
+      addFloater(def.name.toUpperCase() + "!", honey.x + 24 * S, honey.y - 42 * S, def.color, Math.max(17, 20 * S));
     }
-    burstSparkles(bird.x, bird.y, def.color, 14);
-    particles.push({ x: bird.x, y: bird.y, vx: 0, vy: 0, life: 0, maxLife: 0.4,
+    burstSparkles(honey.x, honey.y, def.color, 14);
+    particles.push({ x: honey.x, y: honey.y, vx: 0, vy: 0, life: 0, maxLife: 0.4,
                      size: 42 * S, rot: 0, vr: 0, kind: "ring", color: def.color });
     sfx.powerup();
     announce(def.name + " collected. " + def.desc + ".");
@@ -2151,7 +2445,7 @@
     if (shake > 0) shake = Math.max(0, shake - dt * 2.6);
     if (flash > 0) flash = Math.max(0, flash - dt * 2.4);
     if (scorePop > 0) scorePop = Math.max(0, scorePop - dt * 3.2);
-    if (bird.flapTimer > 0) bird.flapTimer -= dt;
+    if (honey.leapTimer > 0) honey.leapTimer -= dt;
     updateParticles(dt);
 
     var scrolling = state === "menu" || state === "ready" || state === "playing";
@@ -2161,14 +2455,14 @@
       groundScroll = scrollDist % (48 * S);
     }
 
-    var wingSpeed = bird.flapTimer > 0 ? 34 : (state === "falling" || state === "over" ? 0 : 11);
-    bird.wing += dt * wingSpeed;
+    var pawSpeed = honey.leapTimer > 0 ? 34 : (state === "falling" || state === "over" ? 0 : 11);
+    honey.pawPhase += dt * pawSpeed;
 
     if (state === "menu" || state === "ready") {
-      var target = state === "menu" ? menuBirdPos() : { x: W / 2, y: H * 0.45 };
-      bird.x += (target.x - bird.x) * Math.min(1, dt * 5);
-      bird.y = target.y + Math.sin(time * 3.4) * 9 * S;
-      bird.rot = Math.sin(time * 3.4 + 0.6) * 0.07;
+      var target = state === "menu" ? menuHoneyPos() : { x: W / 2, y: H * 0.45 };
+      honey.x += (target.x - honey.x) * Math.min(1, dt * 5);
+      honey.y = target.y + Math.sin(time * 3.4) * 9 * S;
+      honey.rot = Math.sin(time * 3.4 + 0.6) * 0.07;
       return;
     }
     if (state !== "playing" && state !== "falling") return;
@@ -2194,32 +2488,32 @@
     }
 
     var params = modeParams();
-    if (state === "playing") bird.x += (playX - bird.x) * Math.min(1, gdt * 2.8);
-    bird.vy = Math.min(bird.vy + params.gravity * gdt, 760 * S);
-    bird.y += bird.vy * gdt;
+    if (state === "playing") honey.x += (playX - honey.x) * Math.min(1, gdt * 2.8);
+    honey.vy = Math.min(honey.vy + params.gravity * gdt, 760 * S);
+    honey.y += honey.vy * gdt;
 
     if (state === "falling") {
-      bird.rot += (1.45 - bird.rot) * Math.min(1, gdt * 7);
+      honey.rot += (1.45 - honey.rot) * Math.min(1, gdt * 7);
     } else {
-      var targetRot = bird.vy < 0
-        ? -0.42 * Math.min(1, -bird.vy / Math.abs(params.flap))
-        : Math.min(1.25, (bird.vy / (760 * S)) * 1.45);
-      bird.rot += (targetRot - bird.rot) * Math.min(1, gdt * (bird.vy < 0 ? 18 : 6.5));
+      var targetRot = honey.vy < 0
+        ? -0.42 * Math.min(1, -honey.vy / Math.abs(params.leap))
+        : Math.min(1.25, (honey.vy / (760 * S)) * 1.45);
+      honey.rot += (targetRot - honey.rot) * Math.min(1, gdt * (honey.vy < 0 ? 18 : 6.5));
     }
-    if (bird.y < bird.r) {
-      bird.y = bird.r;
-      if (bird.vy < 0) bird.vy = 0;
+    if (honey.y < honey.r) {
+      honey.y = honey.r;
+      if (honey.vy < 0) honey.vy = 0;
     }
 
-    // trail for fancy birds
-    var def = currentBird();
+    // paw-print trail for fancy outfits
+    var def = currentOutfit();
     if (def.trail && state === "playing" && !reducedMotion()) {
       trailAcc += gdt * 26;
       while (trailAcc >= 1) {
         trailAcc -= 1;
-        particles.push({ x: bird.x - 16 * S, y: bird.y + (Math.random() - 0.5) * 12 * S,
-          vx: -70 * S, vy: (Math.random() - 0.5) * 26 * S, life: 0, maxLife: 0.45,
-          size: (2.4 + Math.random() * 3) * S, rot: 0, vr: 0, kind: "spark", color: def.trail });
+        particles.push({ x: honey.x - 22 * S, y: honey.y + (Math.random() - 0.5) * 14 * S,
+          vx: -70 * S, vy: (Math.random() - 0.5) * 26 * S, life: 0, maxLife: 0.5,
+          size: (3.6 + Math.random() * 3) * S, rot: (Math.random() - 0.5) * 0.9, vr: 0, kind: "paw", color: def.trail });
       }
     }
 
@@ -2235,24 +2529,24 @@
         var pipe = pipes[i];
         pipe.x -= sp * gdt;
         if (pipe.x + pw < -50 * S) { pipes.splice(i, 1); continue; }
-        if (!pipe.passed && pipe.x + pw < bird.x - bird.r) {
+        if (!pipe.passed && pipe.x + pw < honey.x - honey.r) {
           pipe.passed = true;
           run.pipes++;
           var points = effects.multiplier > 0 ? 2 : 1;
           run.score += points;
           run.xp += 2;
           scorePop = 1;
-          burstSparkles(bird.x + 14 * S, bird.y, "#ffffff", 8);
-          if (points > 1) addFloater("+2", bird.x + 30 * S, bird.y - 34 * S, "#ffd93b", Math.max(17, 20 * S));
+          burstSparkles(honey.x + 14 * S, honey.y, "#ffffff", 8);
+          if (points > 1) addFloater("+2", honey.x + 30 * S, honey.y - 34 * S, "#ffd93b", Math.max(17, 20 * S));
           sfx.score();
           announce("Score " + run.score);
-          var clearance = Math.min((bird.y - bird.r) - (pipe.center - pipe.gap / 2),
-                                   (pipe.center + pipe.gap / 2) - (bird.y + bird.r));
+          var clearance = Math.min((honey.y - honey.r) - (pipe.center - pipe.gap / 2),
+                                   (pipe.center + pipe.gap / 2) - (honey.y + honey.r));
           if (clearance >= 0 && clearance < 20 * S) {
             run.nearMisses++;
             run.xp += 3;
-            addFloater("NEAR MISS +3 XP", bird.x + 34 * S, bird.y - 52 * S, "#7fe8d8", Math.max(14, 16 * S));
-            burstSparkles(bird.x, bird.y, "#7fe8d8", 10);
+            addFloater("NEAR MISS +3 XP", honey.x + 34 * S, honey.y - 52 * S, "#7fe8d8", Math.max(14, 16 * S));
+            burstSparkles(honey.x, honey.y, "#7fe8d8", 10);
             sfx.near();
           }
         }
@@ -2261,7 +2555,7 @@
       function moveItem(item) {
         item.x -= sp * gdt;
         if (effects.magnet > 0) {
-          var dx = bird.x - item.x, dy = bird.y - item.y;
+          var dx = honey.x - item.x, dy = honey.y - item.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 180 * S && dist > 1) {
             item.vx += (dx / dist) * 2400 * S * gdt;
@@ -2275,21 +2569,27 @@
       for (var t = tokenItems.length - 1; t >= 0; t--) {
         var tok = tokenItems[t];
         moveItem(tok);
-        var tdx = bird.x - tok.x, tdy = bird.y - tok.y;
-        if (tdx * tdx + tdy * tdy < Math.pow(bird.r + 16 * S, 2)) {
+        var tdx = honey.x - tok.x, tdy = honey.y - tok.y;
+        if (tdx * tdx + tdy * tdy < Math.pow(honey.r + 17 * S, 2)) {
           tokenItems.splice(t, 1);
-          run.tokens++;
-          run.xp += 1;
-          burstSparkles(tok.x, tok.y, "#ffd93b", 7);
-          addFloater("+1", tok.x, tok.y - 20 * S, "#ffd93b", Math.max(14, 16 * S));
-          sfx.token();
+          var value = tok.kind === "treat" ? 5 : tok.kind === "bone" ? 3 : 1;
+          run.tokens += value;
+          run.xp += tok.kind === "treat" ? 8 : tok.kind === "bone" ? 4 : 1;
+          burstSparkles(tok.x, tok.y, tok.kind === "bone" ? "#fff3d6" : "#ffd93b", tok.kind === "paw" ? 7 : 13);
+          addFloater(tok.kind === "treat" ? "GOLDEN TREAT +5" : tok.kind === "bone" ? "BONE +3" : "+1",
+                     tok.x, tok.y - 22 * S, tok.kind === "bone" ? "#fff3d6" : "#ffd93b",
+                     Math.max(14, (tok.kind === "paw" ? 16 : 17) * S));
+          if (tok.kind === "treat") sfx.treat();
+          else if (tok.kind === "bone") sfx.bone();
+          else sfx.token();
+          refreshProfile();
         } else if (tok.x < -40 * S) tokenItems.splice(t, 1);
       }
       for (var q = powerItems.length - 1; q >= 0; q--) {
         var pow = powerItems[q];
         moveItem(pow);
-        var pdx = bird.x - pow.x, pdy = bird.y - pow.y;
-        if (pdx * pdx + pdy * pdy < Math.pow(bird.r + 21 * S, 2)) {
+        var pdx = honey.x - pow.x, pdy = honey.y - pow.y;
+        if (pdx * pdx + pdy * pdy < Math.pow(honey.r + 21 * S, 2)) {
           powerItems.splice(q, 1);
           collectPower(pow.type);
         } else if (pow.x < -50 * S) powerItems.splice(q, 1);
@@ -2300,11 +2600,11 @@
       }
     }
 
-    if (bird.y + bird.r >= groundY) {
-      bird.y = groundY - bird.r;
+    if (honey.y + honey.r >= groundY) {
+      honey.y = groundY - honey.r;
       if (state === "playing") die(true, null);
       else if (state === "falling") {
-        burstFeathers();
+        burstPaws();
         shake = reducedMotion() || !save.settings.shake ? 0 : 0.55;
         sfx.thud();
         finishRun(false);
@@ -2336,28 +2636,28 @@
   }
   function refreshMenuSummary() {
     ensureDailyFresh();
-    $("selBird").textContent = currentBird().name;
+    $("selOutfit").textContent = currentOutfit().name;
     $("selWorld").textContent = currentWorld().name;
     $("selMode").textContent = currentMode().name;
-    $("birdCount").textContent = save.unlockedBirds.length + " / 30";
+    $("outfitCount").textContent = save.unlockedOutfits.length + " / 30";
     $("worldCount").textContent = save.unlockedWorlds.length + " / 6";
     $("achCount").textContent = Object.keys(save.achievements).length + " / " + ACHIEVEMENTS.length + " earned";
-    $("bestSummary").textContent = "Best " + bestAny();
+    $("bestSummary").textContent = "Best flight " + bestAny();
     var d = dailyChallenge();
     $("dailyDay").textContent = new Date().getDate();
     $("dailyTitle").textContent = save.daily.claimed ? "Daily challenge claimed"
       : save.daily.completed ? "Daily challenge complete — claim your reward" : "Daily challenge";
-    $("dailySub").textContent = d.label + " · reward " + d.rewardXp + " XP + " + d.rewardTokens + " tokens";
+    $("dailySub").textContent = d.label + " · reward " + d.rewardXp + " XP + " + d.rewardTokens + " paw tokens";
     var ch = pendingChallenge || activeChallenge;
     var banner = $("challengeBanner");
     if (ch && state === "menu") {
       banner.classList.add("show");
       $("challengeTitle").textContent = "CHALLENGE · " + modeById(ch.mode).name.toUpperCase();
       $("challengeText").textContent = "Beat " + ch.score + " on the exact same course. Press PLAY when you're ready.";
-      $("playBtn").textContent = "▶ ACCEPT CHALLENGE";
+      $("playBtn").textContent = "ACCEPT CHALLENGE";
     } else {
       banner.classList.remove("show");
-      $("playBtn").textContent = "▶ PLAY";
+      $("playBtn").textContent = "TAP TO PLAY";
     }
   }
   function refreshChrome() {
@@ -2417,9 +2717,9 @@
 
   // ---------- sheets ----------
   var SHEETS = {
-    birds: { title: "BIRDS", sub: "30 to collect — unlock them by playing" },
-    worlds: { title: "WORLDS", sub: "Six places to fly, each with its own pipes" },
-    modes: { title: "GAME MODES", sub: "Five ways to play, each with its own best score" },
+    outfits: { title: "HONEY OUTFITS", sub: "30 outfits for one very good dog — unlock them by playing" },
+    worlds: { title: "WORLDS", sub: "Six places for Honey to fly, each with its own pipes" },
+    modes: { title: "GAME MODES", sub: "Five ways to play, each with its own best flight" },
     achievements: { title: "AWARDS", sub: "Badges, daily missions and XP rewards" },
     stats: { title: "SCORES & STATS", sub: "Your personal leaderboard — local scores only, never pretend-global" },
     settings: { title: "SETTINGS", sub: "Sound, power-ups, save file and challenges" }
@@ -2446,7 +2746,7 @@
     afterSheetRender(openSheetName);
   }
   function renderSheet(name) {
-    if (name === "birds") return renderBirds();
+    if (name === "outfits") return renderOutfits();
     if (name === "worlds") return renderWorlds();
     if (name === "modes") return renderModes();
     if (name === "achievements") return renderAchievements();
@@ -2466,21 +2766,21 @@
     return '<div class="req">' + esc(cond.text) + " · " + Math.min(cur, cond.value) + "/" + cond.value + "</div>" +
       progressBar(cur, cond.value);
   }
-  function renderBirds() {
-    var html = '<p class="note">You have unlocked <strong>' + save.unlockedBirds.length +
-      ' of 30</strong> birds. Epic and legendary birds leave a sparkle trail; secret birds are hiding somewhere in the game.</p>' +
+  function renderOutfits() {
+    var html = '<p class="note">Honey has unlocked <strong>' + save.unlockedOutfits.length +
+      ' of 30</strong> outfits. Epic and legendary outfits leave a paw-print trail; two secret outfits are hiding somewhere in the game.</p>' +
       '<div class="cardGrid" style="margin-top:14px">';
-    BIRDS.forEach(function (b) {
-      var unlocked = save.unlockedBirds.indexOf(b.id) >= 0;
-      var selected = save.selectedBird === b.id;
+    OUTFITS.forEach(function (b) {
+      var unlocked = save.unlockedOutfits.indexOf(b.id) >= 0;
+      var selected = save.selectedOutfit === b.id;
       var secret = b.rarity === "secret" && !unlocked;
       html += '<button type="button" class="itemCard' + (selected ? " selected" : "") + (unlocked ? "" : " locked") +
-        '" data-bird="' + b.id + '" aria-label="' + esc(secret ? "Secret bird, locked" : b.name + ", " + b.rarity + (unlocked ? "" : ", locked")) + '">' +
-        '<canvas data-bird-preview="' + b.id + '" width="300" height="184"></canvas>' +
+        '" data-outfit="' + b.id + '" aria-label="' + esc(secret ? "Secret outfit, locked" : b.name + ", " + b.rarity + (unlocked ? "" : ", locked")) + '">' +
+        '<canvas data-outfit-preview="' + b.id + '" width="300" height="184"></canvas>' +
         '<span class="rarityTag ' + b.rarity + '">' + b.rarity + "</span>" +
         (selected ? '<span class="selTag">SELECTED</span>' : unlocked ? "" : '<span class="lockTag">LOCKED</span>') +
         "<h3>" + esc(secret ? "???" : b.name) + "</h3>" +
-        '<div class="sub">' + (unlocked ? (selected ? "Flying with you" : "Tap to select") : "Not yet unlocked") + "</div>" +
+        '<div class="sub">' + (unlocked ? (selected ? "Honey is wearing this" : "Tap to dress Honey") : "Not yet unlocked") + "</div>" +
         reqHtml(b.unlock, unlocked) +
         "</button>";
     });
@@ -2532,14 +2832,14 @@
         extra = '<div class="bestLine" style="color:var(--pink)">Today: ' + esc(d.label) + "</div>" +
           '<div class="desc">' + (save.daily.claimed ? "Reward claimed — come back tomorrow for a new course."
             : save.daily.completed ? "Objective complete. Claim your reward below."
-            : "Reward: " + d.rewardXp + " XP + " + d.rewardTokens + " tokens, once per day.") + "</div>";
+            : "Reward: " + d.rewardXp + " XP + " + d.rewardTokens + " paw tokens, once per day.") + "</div>";
       }
       html += '<div class="itemCard wideCard' + (selected ? " selected" : "") + '" style="text-align:left">' +
         (selected ? '<span class="selTag">SELECTED</span>' : "") +
         "<h3>" + esc(m.name) + "</h3>" +
         '<div class="sub">' + esc(m.tag) + "</div>" +
         '<div class="desc">' + esc(m.desc) + "</div>" + extra +
-        '<div class="bestLine">Best score: ' + (save.bestByMode[m.id] || 0) + "</div>" +
+        '<div class="bestLine">Best flight: ' + (save.bestByMode[m.id] || 0) + "</div>" +
         '<div class="btnRow"><button type="button" class="btn small ghost" data-mode="' + m.id + '">' +
           (selected ? "Selected" : "Select") + "</button>" +
         '<button type="button" class="btn small primary" data-play-mode="' + m.id + '">Play</button></div>' +
@@ -2552,13 +2852,13 @@
     }
     html += dailyMissionsHtml();
     html += '<p class="note" style="margin-top:16px">Power-ups appear in every mode except Classic, ' +
-      "where they stay off unless you enable them in Settings. Bonus tokens are worth XP and unlock birds.</p>";
+      "where they stay off unless you enable them in Settings. Golden paw prints, rare bones and golden treats are worth paw tokens and XP, and unlock outfits.</p>";
     return html;
   }
   function renderAchievements() {
     var earned = Object.keys(save.achievements).length;
     var html = '<p class="note">Earned <strong>' + earned + " of " + ACHIEVEMENTS.length +
-      "</strong> badges. Each one pays out XP, which levels you up and unlocks birds and worlds.</p>";
+      "</strong> badges. Each one pays out XP, which levels you up and unlocks outfits and worlds.</p>";
     html += dailyMissionsHtml();
     html += '<h3 class="sectionTitle">BADGES</h3><div class="cardGrid wide">';
     ACHIEVEMENTS.forEach(function (a) {
@@ -2577,7 +2877,7 @@
   function renderStats() {
     var s = save.stats;
     var info = levelForXp(save.xp);
-    var html = '<h3 class="sectionTitle">BEST BY MODE</h3><div class="rows">';
+    var html = '<h3 class="sectionTitle">BEST FLIGHTS BY MODE</h3><div class="rows">';
     leaderboard.bestByMode().forEach(function (row, i) {
       html += '<div class="rowItem"><span class="rank ' + (i === 0 && row.best > 0 ? "gold" : i === 1 && row.best > 0 ? "silver" : i === 2 && row.best > 0 ? "bronze" : "") + '">' + (i + 1) + "</span>" +
         '<div class="grow"><strong>' + esc(row.mode.name) + "</strong><span>" + esc(row.mode.tag) + "</span></div>" +
@@ -2593,7 +2893,7 @@
       html += '<div class="rows">';
       top.forEach(function (h, i) {
         html += '<div class="rowItem"><span class="rank ' + (i === 0 ? "gold" : i === 1 ? "silver" : i === 2 ? "bronze" : "") + '">' + (i + 1) + "</span>" +
-          '<div class="grow"><strong>' + esc(modeById(h.mode).name) + " · " + esc(birdById(h.bird).name) + " in " + esc(worldById(h.world).name) + "</strong>" +
+          '<div class="grow"><strong>' + esc(modeById(h.mode).name) + " · " + esc(outfitById(h.outfit).name) + " in " + esc(worldById(h.world).name) + "</strong>" +
           "<span>" + h.pipes + " pipes · " + fmtTime(h.seconds) + (h.when ? " · " + esc(h.when) : "") + "</span></div>" +
           '<span class="scoreBig">' + h.score + "</span></div>";
       });
@@ -2609,12 +2909,12 @@
       html += "</div>";
     }
     var boxes = [
-      [info.level, "Player level"], [save.xp, "Total XP"], [save.tokens, "Tokens"],
+      [info.level, "Player level"], [save.xp, "Total XP"], [save.tokens, "Paw tokens"],
       [s.games, "Games played"], [s.pipes, "Pipes passed"], [s.totalScore, "Total score"],
-      [s.flaps, "Flaps"], [s.tokens, "Tokens collected"], [s.powerups, "Power-ups"],
+      [s.leaps, "Flying leaps"], [s.tokens, "Paw tokens collected"], [s.powerups, "Power-ups"],
       [s.nearMisses, "Near misses"], [fmtTime(s.playSeconds), "Time flying"],
       [fmtTime(s.bestDuration), "Longest run"], [s.dailyCompleted, "Dailies done"],
-      [s.shieldSaves, "Shield saves"], [save.unlockedBirds.length + "/30", "Birds"],
+      [s.shieldSaves, "Shield saves"], [save.unlockedOutfits.length + "/30", "Outfits"],
       [save.unlockedWorlds.length + "/6", "Worlds"]
     ];
     html += '<h3 class="sectionTitle">LIFETIME STATISTICS</h3><div class="statGrid">';
@@ -2633,10 +2933,10 @@
   }
   function renderSettings() {
     var html = '<h3 class="sectionTitle">SOUND</h3>' +
-      toggleRow("sound", "Sound effects", "Flaps, scores, power-ups, achievements and crashes — all synthesised live.") +
+      toggleRow("sound", "Sound effects", "Barks, paw pops, bone crunches, treats, scores and crashes — all synthesised live.") +
       toggleRow("music", "Background music", "A cheerful little chiptune loop, generated with Web Audio.") +
       '<h3 class="sectionTitle">GAMEPLAY</h3>' +
-      toggleRow("powerups", "Power-ups & tokens", "Shield, Slow Motion, 2× Score, Magnet and bonus tokens in non-Classic modes.") +
+      toggleRow("powerups", "Power-ups & treats", "Shield, Slow Motion, 2× Score, Treat Magnet, golden paw prints, bones and treats in non-Classic modes.") +
       toggleRow("classicPowerups", "Power-ups in Classic", "Off keeps Classic faithful to the original. On lets power-ups appear there too.") +
       toggleRow("shake", "Screen shake", "A little rumble when you crash.") +
       toggleRow("reducedMotion", "Reduced motion", "Calms particles, shake and menu animation.") +
@@ -2644,13 +2944,13 @@
       '<p class="note">Finish a run and copy its challenge code from the game-over screen. ' +
       "A friend pastes the code here (or opens a link ending in <strong>?challenge=CODE</strong>) " +
       "and flies the exact same course to beat your score. No account, no server.</p>" +
-      '<div class="codeBox"><input id="challengeInput" type="text" placeholder="Paste a challenge code, e.g. FB1-CLASSIC-12-…" ' +
+      '<div class="codeBox"><input id="challengeInput" type="text" placeholder="Paste a challenge code, e.g. HN1-CLASSIC-12-…" ' +
       'autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Challenge code">' +
       '<button type="button" class="btn" data-accept-challenge="1">Accept</button></div>' +
       (lastChallengeCode ? '<div class="btnRow"><button type="button" class="btn ghost" data-copy-code="1">Copy my last challenge code</button></div>' : "") +
       '<h3 class="sectionTitle">SAVE FILE</h3>' +
       '<p class="note">Progress is kept for this session on this page. Export a save file to keep your XP, ' +
-      "birds, worlds, achievements and scores, then import it any time to pick up where you left off.</p>" +
+      "outfits, worlds, achievements and scores, then import it any time to pick up where you left off.</p>" +
       '<div class="btnRow">' +
       '<button type="button" class="btn primary" data-export="1">Export progress (JSON)</button>' +
       '<button type="button" class="btn" data-import="1">Import progress</button></div>' +
@@ -2663,10 +2963,10 @@
     return html;
   }
   function afterSheetRender(name) {
-    if (name === "birds") {
-      document.querySelectorAll("[data-bird-preview]").forEach(function (cnv) {
-        var b = birdById(cnv.getAttribute("data-bird-preview"));
-        var unlocked = save.unlockedBirds.indexOf(b.id) >= 0;
+    if (name === "outfits") {
+      document.querySelectorAll("[data-outfit-preview]").forEach(function (cnv) {
+        var b = outfitById(cnv.getAttribute("data-outfit-preview"));
+        var unlocked = save.unlockedOutfits.indexOf(b.id) >= 0;
         var c = cnv.getContext("2d");
         var w = currentWorld();
         var g = c.createLinearGradient(0, 0, 0, cnv.height);
@@ -2676,10 +2976,10 @@
         c.fillRect(0, cnv.height - 26, cnv.width, 26);
         c.fillStyle = w.ground;
         c.fillRect(0, cnv.height - 18, cnv.width, 18);
-        drawBirdShape(c, b, cnv.width / 2, cnv.height / 2 - 6, 2.5, 1.2, -0.06, { silhouette: !unlocked });
+        drawHoneyShape(c, b, cnv.width / 2, cnv.height / 2 - 8, 2.35, 1.2, -0.06, { silhouette: !unlocked });
         if (!unlocked) {
           c.fillStyle = "rgba(255,255,255,.95)";
-          c.strokeStyle = "rgba(10,25,47,.9)"; c.lineWidth = 7; c.lineJoin = "round";
+          c.strokeStyle = "rgba(58,32,18,.9)"; c.lineWidth = 7; c.lineJoin = "round";
           c.font = '46px "Press Start 2P", monospace';
           c.textAlign = "center"; c.textBaseline = "middle";
           c.strokeText("?", cnv.width / 2, cnv.height / 2 - 6);
@@ -2775,7 +3075,7 @@
     c.fillStyle = w.ground; c.fillRect(0, gy, Wd, Hd - gy);
     c.fillStyle = w.grass[0]; c.fillRect(0, gy, Wd, 12);
     c.fillStyle = w.pipeLine; c.fillRect(0, gy - 2, Wd, 3);
-    drawBirdShape(c, currentBird(), Wd * 0.3, gy * 0.48, 1.9, 1.2, -0.08, {});
+    drawHoneyShape(c, currentOutfit(), Wd * 0.3, gy * 0.48, 1.75, 1.2, -0.08, {});
   }
 
   // ---------- game over panel ----------
@@ -2800,17 +3100,23 @@
     } else {
       compare = "Exactly the same as your last " + modeById(r.mode).name + " run (" + r.prevLast + ").";
     }
-    var html = '<h2 id="overTitle">GAME OVER</h2>' +
-      '<div class="modeLine">' + esc(modeById(r.mode).name) + " · " + esc(birdById(r.bird).name) +
+    var heading = summary.isNewBest && r.score > 0 ? "GOOD GIRL, HONEY!" : "OH HONEY!";
+    var message = summary.isNewBest && r.score > 0 ? "New personal best! Good girl, Honey!"
+      : r.score >= 10 ? "Good girl, Honey! Let\'s try again!"
+      : "Oh Honey! Let\'s try again!";
+    var html = '<h2 id="overTitle">' + heading + '</h2>' +
+      '<canvas class="overHoney" id="overHoney" width="340" height="190" aria-hidden="true"></canvas>' +
+      '<p class="honeyMessage">' + esc(message) + '</p>' +
+      '<div class="modeLine">' + esc(modeById(r.mode).name) + " · " + esc(outfitById(r.honey).name) +
       " · " + esc(worldById(r.world).name) + "</div>" +
       '<div class="scoreRow"><div class="medalWrap"><div class="medal ' + medal.cls + '" aria-hidden="true">★</div>' +
       '<div class="medalLabel">' + medal.label + "</div></div>" +
       '<div class="scores"><div class="label">SCORE</div><div class="value">' + r.score + "</div>" +
-      '<div class="label">BEST<span class="newBest' + (summary.isNewBest && r.score > 0 ? " show" : "") + '">NEW!</span></div>' +
+      '<div class="label">BEST FLIGHT<span class="newBest' + (summary.isNewBest && r.score > 0 ? " show" : "") + '">NEW!</span></div>' +
       '<div class="value">' + (save.bestByMode[r.mode] || 0) + "</div></div></div>" +
       '<div class="runStats">' +
       "<div><b>+" + summary.xpGained + "</b><span>XP</span></div>" +
-      "<div><b>" + r.tokens + "</b><span>Tokens</span></div>" +
+      "<div><b>" + r.tokens + "</b><span>Paw tokens</span></div>" +
       "<div><b>" + r.pipes + "</b><span>Pipes</span></div>" +
       "<div><b>" + fmtTime(r.seconds) + "</b><span>Time</span></div></div>" +
       '<p class="compareLine">' + esc(compare) + "</p>";
@@ -2840,18 +3146,48 @@
     }
     html += '<button type="button" class="btn primary" data-action="again" style="font-family:\'Press Start 2P\',monospace;font-size:16px;padding:17px">PLAY AGAIN</button>' +
       '<div class="btnRow">' +
-      '<button type="button" class="btn coral" data-action="copy">Copy challenge code</button>' +
+      '<button type="button" class="btn coral" data-action="copy">CHALLENGE A FRIEND</button>' +
       '<button type="button" class="btn ghost" style="background:rgba(255,255,255,.55);color:#6b5216;border-color:rgba(138,109,47,.6)" data-action="menu">Menu</button></div>' +
       '<div class="btnRow">' +
-      '<button type="button" class="btn small ghost" style="background:rgba(255,255,255,.55);color:#6b5216;border-color:rgba(138,109,47,.6)" data-action="birds">Change bird</button>' +
+      '<button type="button" class="btn small ghost" style="background:rgba(255,255,255,.55);color:#6b5216;border-color:rgba(138,109,47,.6)" data-action="outfits">Change outfit</button>' +
       '<button type="button" class="btn small ghost" style="background:rgba(255,255,255,.55);color:#6b5216;border-color:rgba(138,109,47,.6)" data-action="worlds">Change world</button>' +
       '<button type="button" class="btn small ghost" style="background:rgba(255,255,255,.55);color:#6b5216;border-color:rgba(138,109,47,.6)" data-action="modes">Change mode</button></div>' +
       '<p class="hint">Challenge code: ' + esc(summary.code) + "<br>or press Space to play again</p>";
     $("gameOverPanel").innerHTML = html;
     $("gameOverOverlay").classList.add("show");
+    animateOverHoney(summary);
     pendingUnlocks = [];
     var again = document.querySelector('[data-action="again"]');
     if (again) again.focus();
+  }
+
+  var overHoneyTimer = null;
+  function animateOverHoney(summary) {
+    if (overHoneyTimer) { clearInterval(overHoneyTimer); overHoneyTimer = null; }
+    var cnv = $("overHoney");
+    if (!cnv) return;
+    var c = cnv.getContext("2d");
+    var celebrate = summary.isNewBest && summary.run.score > 0;
+    var phase = 0;
+    function frame() {
+      if (!$("gameOverOverlay").classList.contains("show") || !$("overHoney")) {
+        clearInterval(overHoneyTimer); overHoneyTimer = null; return;
+      }
+      phase += reducedMotion() ? 0.02 : 0.16;
+      c.clearRect(0, 0, cnv.width, cnv.height);
+      for (var i = 0; i < 5; i++) {
+        c.save();
+        c.globalAlpha = 0.14;
+        drawPawPrintShape(c, 36 + i * 68, 34 + (i % 2) * 108, 13, "#b97a3a", i * 0.7 + phase * 0.05);
+        c.restore();
+      }
+      var bob = Math.sin(phase * 1.1) * (celebrate ? 7 : 2.5);
+      drawHoneyShape(c, outfitById(summary.run.outfit), cnv.width / 2, cnv.height / 2 - 4 + bob,
+                     2.15, phase, celebrate ? Math.sin(phase) * 0.08 : 0.05,
+                     { mood: celebrate ? "celebrate" : "sad", blink: (phase % 3.4) < 0.18 });
+    }
+    frame();
+    overHoneyTimer = setInterval(frame, 50);
   }
 
   // ---------- modal, downloads, clipboard ----------
@@ -2900,7 +3236,7 @@
     save.daily.claimed = true;
     save.tokens += d.rewardTokens;
     addXp(d.rewardXp, true);
-    toast("Daily reward claimed", "+" + d.rewardXp + " XP and " + d.rewardTokens + " tokens. See you tomorrow!");
+    toast("Daily reward claimed", "+" + d.rewardXp + " XP and " + d.rewardTokens + " paw tokens. See you tomorrow!");
     sfx.achievement();
     persist();
     if (openSheetName) rerenderSheet();
@@ -2926,7 +3262,7 @@
     if (openSheetName || $("modalOverlay").classList.contains("show")) return;
     if (paused) { togglePause(false); return; }
     if (state === "ready") beginRun();
-    else if (state === "playing") flap();
+    else if (state === "playing") leap();
     else if (state === "over" && performance.now() - overAt > 750) {
       $("gameOverOverlay").classList.remove("show");
       beginRun();
@@ -2937,7 +3273,7 @@
     paused = typeof force === "boolean" ? force : !paused;
     if (paused) {
       $("pauseInfo").textContent = currentMode().name + " · score " + (run ? run.score : 0) +
-        " · best " + (save.bestByMode[save.selectedMode] || 0) + ". Take a breath — the pipes can wait.";
+        " · best flight " + (save.bestByMode[save.selectedMode] || 0) + ". Honey is catching her breath.";
     }
     $("pauseOverlay").classList.toggle("show", paused);
     sfx.click();
@@ -2982,7 +3318,7 @@
     save.settings.sound = !save.settings.sound;
     persist(); refreshChrome();
     if (save.settings.sound) sfx.click();
-    toast(save.settings.sound ? "Sound on" : "Sound off", save.settings.sound ? "Flaps and fanfares are back." : "Quiet flying.");
+    toast(save.settings.sound ? "Sound on" : "Sound off", save.settings.sound ? "Barks and fanfares are back." : "Quiet flying.");
   }
   $("muteBtn").addEventListener("click", function () { sfx.unlock(); toggleSound(); });
   $("musicBtn").addEventListener("click", function () {
@@ -3041,7 +3377,7 @@
       copyText(lastChallengeCode,
         "Send this code to a friend — they paste it in Settings and fly the same course to beat " +
         (lastSummary ? lastSummary.run.score : 0) + ".");
-    } else if (action === "birds" || action === "worlds" || action === "modes") {
+    } else if (action === "outfits" || action === "worlds" || action === "modes") {
       openSheet(action);
     }
   });
@@ -3055,15 +3391,15 @@
 
   var pendingImport = null;
   $("sheetBody").addEventListener("click", function (e) {
-    var birdBtn = e.target.closest("[data-bird]");
-    if (birdBtn) {
-      var b = birdById(birdBtn.getAttribute("data-bird"));
-      if (save.unlockedBirds.indexOf(b.id) < 0) {
-        toast(b.rarity === "secret" ? "Secret bird" : b.name + " is locked",
+    var outfitBtn = e.target.closest("[data-outfit]");
+    if (outfitBtn) {
+      var b = outfitById(outfitBtn.getAttribute("data-outfit"));
+      if (save.unlockedOutfits.indexOf(b.id) < 0) {
+        toast(b.rarity === "secret" ? "Secret outfit" : b.name + " is locked",
               b.unlock.text === "???" ? "Keep playing — secrets reveal themselves." : b.unlock.text + ".");
         return;
       }
-      save.selectedBird = b.id;
+      save.selectedOutfit = b.id;
       sfx.click(); persist(); refreshChrome(); rerenderSheet();
       return;
     }
@@ -3098,8 +3434,8 @@
     var missionBtn = e.target.closest("[data-claim-mission]");
     if (missionBtn) { claimMission(missionBtn.getAttribute("data-claim-mission")); return; }
     if (e.target.closest("[data-export]")) {
-      downloadFile("flappy-bird-save-" + todayKey() + ".json",
-        JSON.stringify({ game: "flappy-bird-arcade", exportedAt: new Date().toISOString(), save: save }, null, 2),
+      downloadFile("honey-vizslador-save-" + todayKey() + ".json",
+        JSON.stringify({ game: "honey-the-vizslador", exportedAt: new Date().toISOString(), save: save }, null, 2),
         "application/json");
       toast("Save exported", "Keep that JSON file safe — import it to restore everything.");
       return;
@@ -3107,7 +3443,7 @@
     if (e.target.closest("[data-import]")) { $("importFile").click(); return; }
     if (e.target.closest("[data-reset]")) {
       showModal("Reset progress?",
-        "This wipes XP, levels, birds, worlds, achievements, scores and statistics from this save. " +
+        "This wipes XP, levels, outfits, worlds, achievements, scores and statistics from this save. " +
         "Export first if you might want them back. Sound settings are kept.",
         [
           { id: "cancel", label: "Keep my progress", cls: "ghost" },
@@ -3119,14 +3455,14 @@
               lastSummary = null; lastChallengeCode = ""; pendingUnlocks = [];
               closeSheet();
               goToMenu(false);
-              toast("Fresh start", "Level 1, three birds, one jungle. Good luck!");
+              toast("Fresh start", "Level 1, Classic Honey, one jungle. Good luck, good girl!");
             } }
         ]);
       return;
     }
     if (e.target.closest("[data-download-ci]")) {
       downloadFile(".gitlab-ci.yml",
-        "# GitLab Pages — free static hosting for Flappy Bird Arcade\n" +
+        "# GitLab Pages — free static hosting for HONEY – THE VIZSLADOR\n" +
         "# Put this file and index.html in your repository root, then push.\n" +
         "pages:\n" +
         "  stage: deploy\n" +
@@ -3146,7 +3482,7 @@
       var input = $("challengeInput");
       var ch = decodeChallenge(input ? input.value : "");
       if (!ch) {
-        toast("That code didn't work", "Check the whole code was copied, including the FB1 start.");
+        toast("That code didn't work", "Check the whole code was copied, including the HN1 start.");
         return;
       }
       closeSheet();
@@ -3182,8 +3518,8 @@
         pendingImport = sanitizeSave(parsed && parsed.save ? parsed.save : parsed);
         var info = levelForXp(pendingImport.xp);
         showModal("Import this save?",
-          "Level " + info.level + " · " + pendingImport.unlockedBirds.length + " birds · " +
-          pendingImport.unlockedWorlds.length + " worlds · best score " +
+          "Level " + info.level + " · " + pendingImport.unlockedOutfits.length + " outfits · " +
+          pendingImport.unlockedWorlds.length + " worlds · best flight " +
           Math.max.apply(null, MODES.map(function (m) { return pendingImport.bestByMode[m.id] || 0; })) +
           ".<br><br>This replaces your current progress on this page.",
           [
@@ -3197,11 +3533,11 @@
                 checkUnlocks(true);
                 if (save.settings.music) { sfx.unlock(); sfx.startMusic(); } else sfx.stopMusic();
                 persist(); refreshChrome();
-                toast("Progress imported", "Welcome back, level " + levelForXp(save.xp).level + " pilot.");
+                toast("Progress imported", "Welcome back! Honey is level " + levelForXp(save.xp).level + ".");
               } }
           ]);
       } catch (err) {
-        toast("Import failed", "That file doesn't look like a Flappy Bird save.");
+        toast("Import failed", "That file doesn't look like a Honey save.");
       }
     };
     reader.readAsText(file);
@@ -3232,14 +3568,14 @@
         var seedParam = parseInt(params.get("seed"), 36);
         acceptChallenge({ score: score, mode: mode,
                           seed: isFinite(seedParam) ? seedParam >>> 0 : hashString(mode + "-" + score),
-                          world: save.selectedWorld, bird: save.selectedBird });
+                          world: save.selectedWorld, outfit: save.selectedOutfit });
       }
     } catch (e) { /* no challenge in the URL */ }
   }
   ensureDailyFresh();
   resize();
-  var startPos = menuBirdPos();
-  bird.x = startPos.x; bird.y = startPos.y;
+  var startPos = menuHoneyPos();
+  honey.x = startPos.x; honey.y = startPos.y;
   parseChallengeFromUrl();
   refreshChrome();
 
