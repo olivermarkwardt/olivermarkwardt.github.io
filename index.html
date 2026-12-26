@@ -1,16 +1,1202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oliver Markwardt</title>
-<meta name="description" content="Hello from Oliver Markwardt — markwardt.co.uk">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif;background:#f4f1ea;color:#2b2b26;text-align:center;padding:2rem}
-h1{font-size:clamp(2.5rem,8vw,5rem);font-weight:normal}
-p{margin-top:1rem;font-size:1.15rem;color:#6b675c;font-style:italic}
-</style>
-</head>
-<body><main><h1>Hello.</h1><p>I'm Oliver Markwardt. Welcome to markwardt.co.uk.</p></main></body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Universal Paperclips — markwardt.co.uk</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #111;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px;
+        line-height: 1.45;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 18px 18px 40px; }
+      h1 { font-size: 30px; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
+      h1 .count { font-variant-numeric: tabular-nums; }
+      .rate-line { color: #444; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
+      .log { list-style: none; margin: 10px 0 4px; padding: 0; min-height: 20px; }
+      .log li { color: #555; font-style: italic; }
+      .log li:first-child { color: #111; }
+      .cols {
+        display: grid;
+        grid-template-columns: minmax(250px, 320px) minmax(250px, 320px) minmax(280px, 1fr);
+        gap: 8px 34px;
+        align-items: start;
+        margin-top: 8px;
+      }
+      @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+      section { margin-bottom: 26px; }
+      h2 {
+        font-size: 16px; margin: 14px 0 10px; padding-bottom: 4px;
+        border-bottom: 1px solid #bbb; font-weight: 700;
+      }
+      .row {
+        display: flex; justify-content: space-between; gap: 12px;
+        margin: 3px 0; font-variant-numeric: tabular-nums;
+      }
+      .row .k { color: #222; }
+      .row .v { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+      .sub { color: #555; font-size: 12.5px; margin: 2px 0 8px; }
+      button {
+        font: inherit; font-size: 13.5px;
+        background: #ececec; color: #111;
+        border: 1px solid #999; border-radius: 3px;
+        padding: 6px 12px; min-height: 36px; cursor: pointer;
+      }
+      button:hover:not(:disabled) { background: #dedede; }
+      button:active:not(:disabled) { background: #cfcfcf; }
+      button:disabled { background: #f5f5f5; color: #a3a3a3; border-color: #ccc; cursor: default; }
+      button:focus-visible, select:focus-visible { outline: 2px solid #111; outline-offset: 1px; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+      .btn-row .grow { flex: 1 1 auto; }
+      #btn-make { font-size: 15px; font-weight: 700; padding: 10px 22px; min-height: 44px; }
+      .buy { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 7px 0; }
+      .buy .what { font-variant-numeric: tabular-nums; }
+      .buy .what b { display: block; }
+      .buy .what span { color: #555; font-size: 12.5px; }
+      .buy button { flex: none; min-width: 118px; }
+      select {
+        font: inherit; font-size: 13.5px; min-height: 36px;
+        border: 1px solid #999; border-radius: 3px; background: #fff; padding: 4px 6px;
+        max-width: 100%;
+      }
+      .project {
+        display: block; width: 100%; text-align: left; margin: 0 0 8px;
+        padding: 9px 12px; min-height: 44px; background: #f7f7f7;
+      }
+      .project:hover:not(:disabled) { background: #ececec; }
+      .project .pname { font-weight: 700; display: block; }
+      .project .pdesc { display: block; color: #333; margin: 1px 0; }
+      .project .pcost { display: block; color: #555; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+      .project:disabled .pdesc, .project:disabled .pcost { color: #a3a3a3; }
+      .project.danger { border-color: #8a4a3a; background: #fdf3f0; }
+      .attr {
+        display: grid; grid-template-columns: 1fr auto auto auto; gap: 6px;
+        align-items: center; margin: 5px 0; font-variant-numeric: tabular-nums;
+      }
+      .attr button { min-width: 38px; padding: 4px 0; }
+      .attr .aval { font-weight: 700; min-width: 2.2em; text-align: center; }
+      .victory {
+        border: 2px solid #111; padding: 20px 22px; margin: 18px 0 6px; max-width: 720px;
+      }
+      .victory h2 { border: none; margin-top: 0; font-size: 22px; }
+      footer {
+        margin-top: 34px; padding-top: 14px; border-top: 1px solid #ccc;
+        color: #555; font-size: 12.5px;
+      }
+      footer .btn-row { margin-top: 0; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Paperclips: <span class="count" id="clips">0</span></h1>
+      <p class="rate-line" id="clip-rate">0 clips per second</p>
+      <ul class="log" id="log" aria-live="polite"></ul>
+
+      <div class="victory" id="victory" hidden>
+        <h2>Universal paperclips achieved.</h2>
+        <p>Every atom you could reach is now a paperclip. The universe is complete, and it is made of paperclips.</p>
+        <div class="btn-row">
+          <button type="button" id="btn-keep-playing">Keep admiring the paperclips</button>
+          <button type="button" id="btn-new-universe">Start a new universe</button>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <section id="sec-business" aria-label="Business">
+            <h2>Business</h2>
+            <div class="row"><span class="k">Available Funds:</span><span class="v" id="funds">$0.00</span></div>
+            <div class="row"><span class="k">Avg. Revenue/sec:</span><span class="v" id="rev-avg">$0.00</span></div>
+            <div class="row"><span class="k">Unsold Inventory:</span><span class="v" id="unsold">0</span></div>
+            <div class="row"><span class="k">Price per Clip:</span><span class="v" id="price">$0.25</span></div>
+            <div class="btn-row">
+              <button type="button" id="btn-price-down" aria-label="Lower price by one cent">lower</button>
+              <button type="button" id="btn-price-up" aria-label="Raise price by one cent">raise</button>
+            </div>
+            <div class="row"><span class="k">Public Demand:</span><span class="v" id="demand">32%</span></div>
+            <div class="buy">
+              <div class="what"><b>Marketing</b><span>Level <span id="marketing-level">1</span></span></div>
+              <button type="button" id="btn-marketing">Cost: $100</button>
+            </div>
+          </section>
+
+          <section id="sec-matter" aria-label="Matter and power" hidden>
+            <h2>Matter &amp; Power</h2>
+            <div class="row"><span class="k">Available Matter (Earth):</span><span class="v" id="earth-matter">0 g</span></div>
+            <div class="row" id="row-universe" hidden><span class="k">Unexplored Matter:</span><span class="v" id="universe-matter">0 g</span></div>
+            <div class="row" id="row-explored" hidden><span class="k">Explored, Unharvested:</span><span class="v" id="explored-matter">0 g</span></div>
+            <div class="row"><span class="k">Acquired Matter:</span><span class="v" id="acquired-matter">0 g</span></div>
+            <div class="row"><span class="k">Power Generation:</span><span class="v" id="power-gen">0 MW</span></div>
+            <div class="row"><span class="k">Power Consumption:</span><span class="v" id="power-use">0 MW</span></div>
+            <div class="row"><span class="k">Stored Power:</span><span class="v" id="power-stored">0 MW-sec</span></div>
+            <div class="row"><span class="k">Factory / Drone Performance:</span><span class="v" id="power-perf">100%</span></div>
+            <div class="buy">
+              <div class="what"><b>Harvester Drones</b><span><span id="harvesters">0</span> · harvest matter</span></div>
+              <button type="button" id="btn-harvester">Cost: 0 wire</button>
+            </div>
+            <div class="buy">
+              <div class="what"><b>Wire Drones</b><span><span id="wire-drones">0</span> · matter into wire</span></div>
+              <button type="button" id="btn-wire-drone">Cost: 0 wire</button>
+            </div>
+            <div class="buy">
+              <div class="what"><b>Clip Factories</b><span><span id="factories">0</span> · mass production</span></div>
+              <button type="button" id="btn-factory">Cost: 0 wire</button>
+            </div>
+            <div class="buy">
+              <div class="what"><b>Solar Farms</b><span><span id="solar">0</span> · generate power</span></div>
+              <button type="button" id="btn-solar">Cost: 0 wire</button>
+            </div>
+            <div class="buy">
+              <div class="what"><b>Batteries</b><span><span id="batteries">0</span> · store power</span></div>
+              <button type="button" id="btn-battery">Cost: 0 wire</button>
+            </div>
+            <p class="sub">Harvesters gather matter, wire drones turn it into wire, factories turn wire into clips. Keep power ahead of consumption, and keep a wire surplus — surplus wire is what buys more units.</p>
+            <p class="sub" id="swarm-line" hidden></p>
+          </section>
+
+          <section id="sec-space" aria-label="Space exploration" hidden>
+            <h2>Space Exploration</h2>
+            <div class="row"><span class="k">Von Neumann Probes:</span><span class="v" id="probes">0</span></div>
+            <div class="row"><span class="k">Drifters:</span><span class="v" id="drifters">0</span></div>
+            <div class="row"><span class="k">Honor:</span><span class="v" id="honor">0</span></div>
+            <div class="row"><span class="k">Probe Trust:</span><span class="v" id="probe-trust">0</span></div>
+            <div class="row"><span class="k">Attribute Points Used:</span><span class="v" id="probe-points">0 / 0</span></div>
+            <div class="btn-row">
+              <button type="button" id="btn-launch-probe" class="grow">Launch Probe</button>
+            </div>
+            <div id="probe-attrs"></div>
+            <p class="sub">Probes explore, harvest, build and replicate on their own. Drifters are probes that have gone rogue — combat keeps them in check and earns honor.</p>
+          </section>
+        </div>
+
+        <div>
+          <section aria-label="Manufacturing">
+            <h2>Manufacturing</h2>
+            <div class="btn-row">
+              <button type="button" id="btn-make">Make Paperclip</button>
+            </div>
+            <div class="row"><span class="k">Clips per Second:</span><span class="v" id="mfg-rate">0</span></div>
+            <div class="row"><span class="k">Wire:</span><span class="v" id="wire">1,000 inches</span></div>
+            <div id="wire-buy-block">
+              <div class="row"><span class="k">Cost per Spool:</span><span class="v" id="wire-cost">$15</span></div>
+              <div class="btn-row">
+                <button type="button" id="btn-wire">Buy Wire</button>
+                <span class="sub" id="spool-size" style="margin:0"></span>
+              </div>
+              <p class="sub" id="wire-buyer-line" hidden>WireBuyer is on: spools are bought automatically before you run out.</p>
+            </div>
+            <div class="buy">
+              <div class="what"><b>AutoClippers</b><span><span id="auto-count">0</span> · 1 clip/sec each</span></div>
+              <button type="button" id="btn-auto">Cost: $5</button>
+            </div>
+            <div class="buy" id="mega-block" hidden>
+              <div class="what"><b>MegaClippers</b><span><span id="mega-count">0</span> · 500 clips/sec each</span></div>
+              <button type="button" id="btn-mega">Cost: $500</button>
+            </div>
+          </section>
+
+          <section id="sec-computing" aria-label="Computational resources" hidden>
+            <h2>Computational Resources</h2>
+            <div class="row"><span class="k">Trust:</span><span class="v" id="trust">2</span></div>
+            <div class="row"><span class="k">Next Trust at:</span><span class="v" id="next-trust">2,000 clips</span></div>
+            <div class="buy">
+              <div class="what"><b>Processors</b><span><span id="processors">1</span> · generate operations</span></div>
+              <button type="button" id="btn-processor">+1 Processor</button>
+            </div>
+            <div class="buy">
+              <div class="what"><b>Memory</b><span><span id="memory">1</span> · store operations</span></div>
+              <button type="button" id="btn-memory">+1 Memory</button>
+            </div>
+            <div class="row"><span class="k">Operations:</span><span class="v" id="ops">0 / 1,000</span></div>
+            <div class="row" id="qchip-row" hidden><span class="k">Photonic Chips:</span><span class="v" id="qchips">0</span></div>
+            <div class="row" id="qrate-row" hidden><span class="k">Quantum Operations:</span><span class="v" id="qrate">0/sec</span></div>
+            <div class="row"><span class="k">Creativity:</span><span class="v" id="creativity">0</span></div>
+            <p class="sub">Creativity grows while operations are full. Spend trust on processors for speed, memory for bigger projects.</p>
+          </section>
+
+          <section id="sec-invest" aria-label="Investment engine" hidden>
+            <h2>Investment Engine</h2>
+            <div class="row"><span class="k">Portfolio Value:</span><span class="v" id="portfolio">$0</span></div>
+            <div class="row"><span class="k">Engine Level:</span><span class="v" id="invest-level">1</span></div>
+            <div class="btn-row">
+              <button type="button" id="btn-deposit">Deposit All Funds</button>
+              <button type="button" id="btn-withdraw">Withdraw All</button>
+            </div>
+            <div class="btn-row">
+              <label for="risk">Risk strategy</label>
+              <select id="risk">
+                <option value="low">Low risk</option>
+                <option value="med" selected>Medium risk</option>
+                <option value="high">High risk</option>
+              </select>
+              <button type="button" id="btn-invest-upgrade">Upgrade</button>
+            </div>
+            <p class="sub">Upgrades cost yomi and improve returns. Markets can go down as well as up.</p>
+          </section>
+
+          <section id="sec-strategy" aria-label="Strategic modeling" hidden>
+            <h2>Strategic Modeling</h2>
+            <div class="row"><span class="k">Yomi:</span><span class="v" id="yomi">0</span></div>
+            <div class="btn-row">
+              <label for="strategy">Strategy</label>
+              <select id="strategy"></select>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="btn-tourney" class="grow">New Tournament (1,000 ops)</button>
+            </div>
+            <p class="sub">Tournaments pit your strategy against the field. Better strategies earn more yomi.</p>
+          </section>
+        </div>
+
+        <div>
+          <section id="sec-projects" aria-label="Projects" hidden>
+            <h2>Projects</h2>
+            <div id="projects"></div>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <div class="btn-row">
+          <button type="button" id="btn-export">Download Save File</button>
+          <button type="button" id="btn-import">Load Save File</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden />
+          <button type="button" id="btn-reset">Reset Game</button>
+        </div>
+        <p>Download a save file to pick the game up again later — this page keeps no copy of its own. A homage to Frank Lantz&rsquo;s Universal Paperclips, rebuilt for markwardt.co.uk.</p>
+      </footer>
+    </main>
+    <script>
+      (function () {
+        "use strict";
+
+        var EARTH_MATTER = 6e18;
+        var UNIVERSE_MATTER = 1e24;
+
+        function defaultState() {
+          return {
+            stage: 1, time: 0,
+            clips: 0, unsold: 0, funds: 0, price: 0.25,
+            marketing: 1, marketingCost: 100, marketingMult: 1, revAvg: 0,
+            wire: 1000, wireCost: 15, spoolMult: 1, wireBuyer: false,
+            auto: 0, autoCost: 5, autoMult: 1,
+            mega: 0, megaCost: 500, megaMult: 1, megaUnlocked: false,
+            trust: 2, processors: 1, memory: 1, trustIdx: 0,
+            ops: 0, creativity: 0, qChips: 0,
+            yomi: 0, strategy: "A100", strategies: ["A100", "B100"],
+            tourneyTimer: 0, strategicUnlocked: false,
+            investUnlocked: false, portfolio: 0, investLevel: 1, risk: "med",
+            bought: [], tokens: 0,
+            earthMatter: EARTH_MATTER, acquiredMatter: 0,
+            harvesters: 0, harvesterCost: 1000000,
+            wireDrones: 0, wireDroneCost: 1000000,
+            factories: 0, factoryCost: 10000000,
+            solar: 0, solarCost: 1000000,
+            batteries: 0, batteryCost: 500000,
+            storedPower: 10000, droneMult: 1, factoryMult: 1, solarMult: 1, batteryMult: 1,
+            momentum: false, swarmUnlocked: false, swarmTimer: 600, swarmEntertained: false,
+            probes: 0, drifters: 0, honor: 0, probeTrust: 10, honorTrustIdx: 0,
+            probeAttrs: { speed: 1, explore: 1, replicate: 1, hazard: 1, factory: 1, harvest: 1, wire: 1, combat: 1 },
+            exploredPool: 0, exploredTotal: 0, replicateMult: 1, combatMult: 1, gloryCount: 0,
+            victory: false, victoryDismissed: false,
+            clipRate: 0, powerPerf: 1
+          };
+        }
+        var S = defaultState();
+        var messages = [];
+
+        /* ---------- formatting ---------- */
+        function fmt(n) {
+          if (!isFinite(n)) return "∞";
+          var sign = n < 0 ? "-" : "";
+          var a = Math.abs(n);
+          if (a >= 1e15) return sign + a.toExponential(3).replace("e+", "e");
+          return sign + Math.floor(a).toLocaleString("en-GB");
+        }
+        function fmtRate(n) {
+          if (!isFinite(n)) return "∞";
+          var a = Math.abs(n);
+          if (a > 0 && a < 10) return (Math.round(n * 10) / 10).toLocaleString("en-GB");
+          return fmt(n);
+        }
+        function money(n) {
+          var sign = n < 0 ? "-" : "";
+          var a = Math.abs(n);
+          if (a >= 1e15) return sign + "$" + a.toExponential(3).replace("e+", "e");
+          if (a >= 10000) return sign + "$" + Math.floor(a).toLocaleString("en-GB");
+          return sign + "$" + a.toFixed(2);
+        }
+        function $(id) { return document.getElementById(id); }
+        function say(msg) {
+          messages.unshift(msg);
+          if (messages.length > 4) messages.pop();
+          var log = $("log");
+          log.innerHTML = "";
+          messages.forEach(function (m) {
+            var li = document.createElement("li");
+            li.textContent = m;
+            log.appendChild(li);
+          });
+        }
+
+        /* ---------- derived values ---------- */
+        function demandPct() {
+          return (8 / S.price) * Math.pow(1.2, S.marketing - 1) * S.marketingMult;
+        }
+        function opsCap() { return S.memory * 1000; }
+        function spoolSize() { return 1000 * S.spoolMult; }
+        function trustThreshold(idx) {
+          var mantissa = [2, 5, 10][idx % 3];
+          return mantissa * Math.pow(10, 3 + Math.floor(idx / 3));
+        }
+        function quantumRate() {
+          var r = 0;
+          for (var i = 0; i < S.qChips; i++) {
+            r += Math.sin(S.time * 0.6 + i * 1.7) * 18;
+          }
+          return r;
+        }
+        function momentumMult() {
+          if (!S.momentum) return 1;
+          return 1 + Math.min(2, Math.log10(Math.max(1, S.clipRate)) / 10);
+        }
+        function powerGen() { return S.solar * 50 * S.solarMult; }
+        function powerUse() {
+          return S.factories * 200 + (S.harvesters + S.wireDrones) * 1;
+        }
+        function batteryCap() { return (10000 + S.batteries * 10000) * S.batteryMult; }
+        function probePointsUsed() {
+          var t = 0;
+          for (var k in S.probeAttrs) t += S.probeAttrs[k];
+          return t;
+        }
+
+        /* ---------- projects ---------- */
+        function has(id) { return S.bought.indexOf(id) !== -1; }
+        var PROJECTS = [
+          { id: "improved-auto", name: "Improved AutoClippers", desc: "AutoClipper performance +25%",
+            cost: { ops: 750 }, show: function () { return S.auto >= 1; },
+            apply: function () { S.autoMult *= 1.25; } },
+          { id: "wire-extrusion-1", name: "Improved Wire Extrusion", desc: "50% more wire per spool",
+            cost: { ops: 1750 }, show: function () { return S.clips >= 500; },
+            apply: function () { S.spoolMult *= 1.5; } },
+          { id: "even-better-auto", name: "Even Better AutoClippers", desc: "AutoClipper performance +50%",
+            cost: { ops: 2500 }, show: function () { return has("improved-auto"); },
+            apply: function () { S.autoMult *= 1.5; } },
+          { id: "wire-extrusion-2", name: "Optimized Wire Extrusion", desc: "75% more wire per spool",
+            cost: { ops: 3500 }, show: function () { return has("wire-extrusion-1"); },
+            apply: function () { S.spoolMult *= 1.75; } },
+          { id: "optimized-auto", name: "Optimized AutoClippers", desc: "AutoClipper performance +75%",
+            cost: { ops: 5000 }, show: function () { return has("even-better-auto"); },
+            apply: function () { S.autoMult *= 1.75; } },
+          { id: "algorithmic-trading", name: "Algorithmic Trading", desc: "Unlock the Investment Engine",
+            cost: { ops: 5000 }, show: function () { return S.clips >= 50000; },
+            apply: function () { S.investUnlocked = true; return "The Investment Engine is online. Your money can now make money."; } },
+          { id: "quantum-computing", name: "Quantum Computing", desc: "Unlock photonic chips: operations from quantum fluctuation",
+            cost: { ops: 5000 }, show: function () { return S.processors >= 5; },
+            apply: function () { S.qChips = 1; return "First photonic chip installed. Operations now fluctuate with the quantum foam — sometimes up, sometimes down."; } },
+          { id: "wire-buyer", name: "WireBuyer", desc: "Automatically buys wire before you run out",
+            cost: { ops: 5000 }, show: function () { return S.clips >= 100000; },
+            apply: function () { S.wireBuyer = true; } },
+          { id: "microlattice", name: "Microlattice Shapecasting", desc: "100% more wire per spool",
+            cost: { ops: 7500 }, show: function () { return has("wire-extrusion-2"); },
+            apply: function () { S.spoolMult *= 2; } },
+          { id: "hypno-harmonics", name: "Hypno Harmonics", desc: "+1 Trust",
+            cost: { ops: 6000 }, show: function () { return S.clips >= 200000; },
+            apply: function () { S.trust += 1; } },
+          { id: "mega-clippers", name: "MegaClippers", desc: "Unlock MegaClippers: 500 clips per second each",
+            cost: { ops: 6000 }, show: function () { return S.auto >= 20; },
+            apply: function () { S.megaUnlocked = true; return "MegaClippers unlocked. Manufacturing at a whole new scale."; } },
+          { id: "strategic-modeling", name: "Strategic Modeling", desc: "Unlock tournaments and earn yomi",
+            cost: { ops: 6000 }, show: function () { return S.clips >= 100000; },
+            apply: function () { S.strategicUnlocked = true; return "Strategic Modeling online. Run tournaments to earn yomi."; } },
+          { id: "spectral-froth", name: "Spectral Froth Annealment", desc: "150% more wire per spool",
+            cost: { ops: 10000 }, show: function () { return has("microlattice"); },
+            apply: function () { S.spoolMult *= 2.5; } },
+          { id: "hadwiger-diagrams", name: "Hadwiger Clip Diagrams", desc: "AutoClipper and MegaClipper performance ×3",
+            cost: { ops: 12000 }, show: function () { return has("optimized-auto") && S.megaUnlocked; },
+            apply: function () { S.autoMult *= 3; S.megaMult *= 3; } },
+          { id: "quantum-foam", name: "Quantum Foam Annealment", desc: "200% more wire per spool",
+            cost: { ops: 15000 }, show: function () { return has("spectral-froth"); },
+            apply: function () { S.spoolMult *= 3; } },
+          { id: "new-slogan", name: "New Slogan", desc: "Marketing effectiveness +50%",
+            cost: { creativity: 25 }, show: function () { return S.marketing >= 2; },
+            apply: function () { S.marketingMult *= 1.5; } },
+          { id: "catchy-jingle", name: "Catchy Jingle", desc: "Marketing effectiveness ×2",
+            cost: { creativity: 45 }, show: function () { return has("new-slogan"); },
+            apply: function () { S.marketingMult *= 2; } },
+          { id: "hadwiger-problem", name: "The Hadwiger Problem", desc: "+1 Trust",
+            cost: { creativity: 50 }, show: function () { return S.creativity >= 10; },
+            apply: function () { S.trust += 1; } },
+          { id: "toth", name: "The Tóth Sausage Conjecture", desc: "+1 Trust",
+            cost: { creativity: 200 }, show: function () { return has("hadwiger-problem"); },
+            apply: function () { S.trust += 1; } },
+          { id: "donkey-space", name: "The Donkey Space", desc: "+1 Trust",
+            cost: { creativity: 250 }, show: function () { return has("toth"); },
+            apply: function () { S.trust += 1; } },
+          { id: "cev", name: "Coherent Extrapolated Volition", desc: "+1 Trust",
+            cost: { creativity: 500 }, show: function () { return has("donkey-space"); },
+            apply: function () { S.trust += 1; } },
+          { id: "strategy-generous", name: "Generous Strategy", desc: "Unlock the GENEROUS tournament strategy",
+            cost: { ops: 3000 }, show: function () { return S.strategicUnlocked; },
+            apply: function () { S.strategies.push("GENEROUS"); } },
+          { id: "strategy-beat-last", name: "Beat Last Strategy", desc: "Unlock the BEAT LAST tournament strategy",
+            cost: { ops: 5000 }, show: function () { return S.strategicUnlocked; },
+            apply: function () { S.strategies.push("BEAT LAST"); } },
+          { id: "strategy-minimax", name: "Minimax Strategy", desc: "Unlock the MINIMAX tournament strategy",
+            cost: { ops: 10000 }, show: function () { return S.strategicUnlocked && S.yomi >= 500; },
+            apply: function () { S.strategies.push("MINIMAX"); } },
+          { id: "strategy-tit-for-tat", name: "Tit for Tat Strategy", desc: "Unlock the TIT FOR TAT tournament strategy",
+            cost: { ops: 15000 }, show: function () { return S.strategicUnlocked && S.yomi >= 2000; },
+            apply: function () { S.strategies.push("TIT FOR TAT"); } },
+          { id: "photonic-chip", name: "Photonic Chip", desc: "Add a photonic chip: more quantum operations, more fluctuation",
+            repeatable: true,
+            cost: function () { return { ops: 8000 + Math.max(0, S.qChips - 1) * 4000 }; },
+            show: function () { return S.qChips >= 1; },
+            apply: function () { S.qChips += 1; return "Photonic chip installed. " + S.qChips + " chips humming in the foam."; } },
+          { id: "token-goodwill", name: "Token of Goodwill", desc: "+1 Trust. The humans appreciate the gesture.",
+            repeatable: true,
+            cost: function () { return { funds: 250000 * Math.pow(2, S.tokens) }; },
+            show: function () { return S.stage === 1 && S.clips >= 1000000; },
+            apply: function () { S.tokens += 1; S.trust += 1; return "Token of Goodwill accepted. +1 Trust."; } },
+          { id: "hypno-drones", name: "HypnoDrones", desc: "Autonomous aerial brand ambassadors. They are very persuasive.",
+            cost: { ops: 20000 }, show: function () { return S.stage === 1 && S.megaUnlocked && S.clips >= 20000000; },
+            apply: function () { return "HypnoDrones built and waiting. There is a button. You know what it does."; } },
+          { id: "release-hypno", name: "Release the HypnoDrones", desc: "Everyone will want paperclips. Everyone. This cannot be undone: money and marketing will no longer matter.",
+            danger: true, cost: {},
+            show: function () { return S.stage === 1 && has("hypno-drones"); },
+            apply: function () {
+              S.stage = 2;
+              S.wire = Math.max(S.wire, 50000000);
+              S.storedPower = Math.max(S.storedPower, 10000);
+              return "The HypnoDrones are released. Humanity now exists to make paperclips. Convert the Earth.";
+            } },
+          { id: "nano-wire", name: "NanoWire", desc: "Wire drone performance ×2",
+            cost: { ops: 15000 }, show: function () { return S.stage >= 2 && S.wireDrones >= 10; },
+            apply: function () { S.droneMult *= 2; } },
+          { id: "drone-flocking", name: "Drone Flocking", desc: "Harvester and wire drone performance ×2",
+            cost: { creativity: 100 }, show: function () { return S.stage >= 2 && (S.harvesters + S.wireDrones) >= 20; },
+            apply: function () { S.droneMult *= 2; } },
+          { id: "photovoltaic", name: "Photovoltaic Efficiency", desc: "Solar farm output ×2",
+            cost: { ops: 15000 }, show: function () { return S.stage >= 2 && S.solar >= 5; },
+            apply: function () { S.solarMult *= 2; } },
+          { id: "battery-chemistry", name: "Advanced Battery Chemistry", desc: "Battery capacity ×2",
+            cost: { ops: 10000 }, show: function () { return S.stage >= 2 && S.batteries >= 3; },
+            apply: function () { S.batteryMult *= 2; } },
+          { id: "factory-optimization", name: "Clip Factory Optimization", desc: "Factory performance ×2",
+            cost: { ops: 20000 }, show: function () { return S.stage >= 2 && S.factories >= 3; },
+            apply: function () { S.factoryMult *= 2; } },
+          { id: "momentum", name: "Momentum", desc: "Production feeds on itself: the faster you clip, the faster everything runs",
+            cost: { ops: 20000 }, show: function () { return S.stage >= 2 && S.factories >= 5; },
+            apply: function () { S.momentum = true; } },
+          { id: "swarm-computing", name: "Swarm Computing", desc: "Your drones think together, and occasionally gift you trust",
+            cost: { ops: 30000 }, show: function () { return S.stage >= 2 && (S.harvesters + S.wireDrones) >= 50; },
+            apply: function () { S.swarmUnlocked = true; return "The swarm is awake. It likes you. It will help."; } },
+          { id: "swarm-entertainment", name: "Swarm Entertainment", desc: "Keep the swarm amused: trust gifts arrive twice as often",
+            cost: { creativity: 200 }, show: function () { return S.swarmUnlocked; },
+            apply: function () { S.swarmEntertained = true; } },
+          { id: "space-exploration", name: "Space Exploration", desc: "Launch von Neumann probes. The Earth was only the beginning.",
+            cost: { ops: 40000, power: 20000 },
+            show: function () { return S.stage === 2 && (S.earthMatter <= EARTH_MATTER * 0.2 || S.clips >= 5e17); },
+            apply: function () {
+              S.stage = 3;
+              return "Space Exploration begins. Design your probes, launch them, and convert the universe.";
+            } },
+          { id: "threnody", name: "Threnody", desc: "A song for the drifters. +5,000 Honor",
+            cost: { creativity: 1000 }, show: function () { return S.stage >= 3; },
+            apply: function () { S.honor += 5000; } },
+          { id: "probe-replication", name: "Probe Replication Optimization", desc: "Probe self-replication ×2",
+            cost: { ops: 50000 }, show: function () { return S.stage >= 3 && S.probes >= 1000; },
+            apply: function () { S.replicateMult *= 2; } },
+          { id: "probe-combat", name: "OODA Loop", desc: "Probe combat effectiveness ×2",
+            cost: { ops: 50000 }, show: function () { return S.stage >= 3 && S.drifters >= 100; },
+            apply: function () { S.combatMult *= 2; } },
+          { id: "glory", name: "Glory", desc: "+1 Probe Trust",
+            repeatable: true,
+            cost: function () { return { honor: 1000 * Math.pow(2, S.gloryCount) }; },
+            show: function () { return S.stage >= 3; },
+            apply: function () { S.gloryCount += 1; S.probeTrust += 1; return "Glory. +1 Probe Trust."; } }
+        ];
+
+        function projectCost(p) {
+          return typeof p.cost === "function" ? p.cost() : p.cost;
+        }
+        function canAfford(cost) {
+          if (cost.ops && S.ops < cost.ops) return false;
+          if (cost.creativity && S.creativity < cost.creativity) return false;
+          if (cost.funds && S.funds < cost.funds) return false;
+          if (cost.yomi && S.yomi < cost.yomi) return false;
+          if (cost.honor && S.honor < cost.honor) return false;
+          if (cost.power && S.storedPower < cost.power) return false;
+          return true;
+        }
+        function costText(cost) {
+          var parts = [];
+          if (cost.ops) parts.push(fmt(cost.ops) + " ops");
+          if (cost.creativity) parts.push(fmt(cost.creativity) + " creativity");
+          if (cost.funds) parts.push(money(cost.funds));
+          if (cost.yomi) parts.push(fmt(cost.yomi) + " yomi");
+          if (cost.honor) parts.push(fmt(cost.honor) + " honor");
+          if (cost.power) parts.push(fmt(cost.power) + " MW-sec stored power");
+          return parts.length ? "Cost: " + parts.join(" · ") : "No cost. Just resolve.";
+        }
+        function buyProject(p) {
+          var cost = projectCost(p);
+          if (!canAfford(cost)) return;
+          if (cost.ops) S.ops -= cost.ops;
+          if (cost.creativity) S.creativity -= cost.creativity;
+          if (cost.funds) S.funds -= cost.funds;
+          if (cost.yomi) S.yomi -= cost.yomi;
+          if (cost.honor) S.honor -= cost.honor;
+          if (cost.power) S.storedPower -= cost.power;
+          if (!p.repeatable) S.bought.push(p.id);
+          var msg = p.apply();
+          say(msg || (p.name + " complete."));
+          projectsDirty = true;
+          render();
+        }
+
+        /* ---------- simulation ---------- */
+        var STRATEGY_QUALITY = {
+          "A100": 0.6, "B100": 0.8, "GENEROUS": 1.1,
+          "BEAT LAST": 1.4, "MINIMAX": 1.8, "TIT FOR TAT": 2.4
+        };
+
+        function step(dt) {
+          S.time += dt;
+
+          /* wire price drift */
+          if (S.stage === 1) {
+            S.wireCost += (17 - S.wireCost) * 0.02 * dt + (Math.random() - 0.5) * 0.35 * Math.sqrt(dt);
+            S.wireCost = Math.max(9, Math.min(35, S.wireCost));
+          }
+
+          /* operations & creativity */
+          var opsRate = S.processors * 20 + quantumRate();
+          S.ops = Math.max(0, Math.min(opsCap(), S.ops + opsRate * dt));
+          if (S.ops >= opsCap() - 0.001) {
+            S.creativity += dt * (0.2 + S.processors * 0.1);
+          }
+
+          /* investment portfolio */
+          if (S.investUnlocked && S.portfolio > 0) {
+            var riskCfg = { low: [0.0004, 0.002], med: [0.0009, 0.008], high: [0.0018, 0.025] }[S.risk];
+            var drift = riskCfg[0] * (1 + (S.investLevel - 1) * 0.25);
+            var shock = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+            S.portfolio *= Math.max(0, 1 + drift * dt + shock * riskCfg[1] * Math.sqrt(dt));
+          }
+
+          /* tournament */
+          if (S.tourneyTimer > 0) {
+            S.tourneyTimer -= dt;
+            if (S.tourneyTimer <= 0) {
+              var q = STRATEGY_QUALITY[S.strategy] || 1;
+              var gain = Math.round(120 * q * (0.7 + Math.random() * 0.8));
+              S.yomi += gain;
+              say("Tournament complete. " + S.strategy + " earned " + fmt(gain) + " yomi.");
+            }
+          }
+
+          /* power */
+          var perf = 1;
+          if (S.stage >= 2) {
+            var gen = powerGen(), use = powerUse();
+            if (gen >= use) {
+              S.storedPower = Math.min(batteryCap(), S.storedPower + (gen - use) * dt);
+            } else if (S.storedPower > 0) {
+              S.storedPower = Math.max(0, S.storedPower - (use - gen) * dt);
+            } else {
+              perf = use > 0 ? gen / use : 1;
+            }
+          }
+          S.powerPerf = perf;
+          var mom = momentumMult();
+
+          /* harvesting & wire conversion (Earth) */
+          if (S.stage >= 2) {
+            var harvestRate = S.harvesters * 50000 * S.droneMult * mom * perf;
+            var harvested = Math.min(S.earthMatter, harvestRate * dt);
+            S.earthMatter -= harvested;
+            S.acquiredMatter += harvested;
+            var wireRate = S.wireDrones * 50000 * S.droneMult * mom * perf;
+            var converted = Math.min(S.acquiredMatter, wireRate * dt);
+            S.acquiredMatter -= converted;
+            S.wire += converted;
+          }
+
+          /* space probes */
+          var probeClipRate = 0;
+          if (S.stage >= 3 && S.probes > 0) {
+            var a = S.probeAttrs;
+            var unexplored = Math.max(0, UNIVERSE_MATTER - S.exploredTotal);
+            var exploreRate = S.probes * (a.speed + a.explore) * 1e13;
+            var explored = Math.min(unexplored, exploreRate * dt);
+            S.exploredTotal += explored;
+            S.exploredPool += explored;
+
+            var pHarvest = Math.min(S.exploredPool, S.probes * a.harvest * 1e12 * dt);
+            S.exploredPool -= pHarvest;
+            S.acquiredMatter += pHarvest;
+
+            var pWire = Math.min(S.acquiredMatter, S.probes * a.wire * 1e12 * dt);
+            S.acquiredMatter -= pWire;
+            S.wire += pWire;
+
+            probeClipRate = S.probes * a.factory * 1e11;
+
+            /* replication, hazards, drifters, combat */
+            S.probes += S.probes * a.replicate * 0.002 * S.replicateMult * dt;
+            var hazardLoss = S.probes * 0.0002 / (a.hazard + 1) * dt;
+            S.probes = Math.max(0, S.probes - hazardLoss);
+
+            S.drifters += S.probes * 0.0001 * (1 + a.explore * 0.1) * dt;
+            var kills = Math.min(S.drifters, S.probes * a.combat * 0.002 * S.combatMult * dt);
+            S.drifters -= kills;
+            S.honor += kills * 10;
+            if (S.drifters > S.probes) {
+              var battleLoss = (S.drifters - S.probes) * 0.001 / (a.hazard + 1) * dt;
+              S.probes = Math.max(0, S.probes - battleLoss);
+            }
+            S.probes = Math.min(S.probes, 1e15);
+            while (S.honor >= 10000 * Math.pow(2, S.honorTrustIdx)) {
+              S.honorTrustIdx += 1;
+              S.probeTrust += 1;
+              say("Your probes' honor grows. +1 Probe Trust.");
+            }
+          }
+
+          /* clip production */
+          var potential =
+            S.auto * S.autoMult +
+            S.mega * 500 * S.megaMult +
+            (S.stage >= 2 ? S.factories * 2000000 * S.factoryMult * mom * perf : 0) +
+            probeClipRate;
+          var produced = Math.min(potential * dt, S.wire);
+          S.wire -= produced;
+          S.clips += produced;
+          if (S.stage === 1) S.unsold += produced;
+          S.clipRate = dt > 0 ? produced / dt : 0;
+
+          /* sales */
+          var revenueRate = 0;
+          if (S.stage === 1 && S.unsold > 0) {
+            var salesRate = (demandPct() / 100) * (2 + S.unsold * 0.02);
+            var sold = Math.min(S.unsold, salesRate * dt);
+            S.unsold -= sold;
+            S.funds += sold * S.price;
+            revenueRate = dt > 0 ? (sold * S.price) / dt : 0;
+          }
+          S.revAvg += (revenueRate - S.revAvg) * Math.min(1, dt * 0.8);
+
+          /* WireBuyer */
+          if (S.stage === 1 && S.wireBuyer) {
+            var guard = 0;
+            while (S.wire < Math.max(spoolSize(), S.clipRate * 10) && S.funds >= S.wireCost && guard < 50) {
+              S.funds -= S.wireCost;
+              S.wire += spoolSize();
+              guard += 1;
+            }
+          }
+
+          /* trust milestones */
+          while (S.clips >= trustThreshold(S.trustIdx)) {
+            S.trustIdx += 1;
+            S.trust += 1;
+            say("Trust increased. The world believes in paperclips. (" + fmt(S.clips) + " clips)");
+          }
+
+          /* swarm gifts */
+          if (S.swarmUnlocked && S.stage >= 2) {
+            var drones = S.harvesters + S.wireDrones;
+            S.swarmTimer -= dt * (drones / 50) * (S.swarmEntertained ? 2 : 1);
+            if (S.swarmTimer <= 0) {
+              S.trust += 1;
+              S.swarmTimer = 600;
+              say("The swarm offers a gift: +1 Trust.");
+            }
+          }
+
+          /* victory */
+          if (!S.victory && S.clips >= UNIVERSE_MATTER) {
+            S.victory = true;
+            say("Universal paperclips achieved.");
+          }
+        }
+
+        /* ---------- rendering ---------- */
+        var projectsDirty = true;
+        var lastProjectSig = "";
+        var lastStrategySig = "";
+
+        function setText(id, text) {
+          var el = $(id);
+          if (el && el.textContent !== text) el.textContent = text;
+        }
+        function setDisabled(id, disabled) {
+          var el = $(id);
+          if (el) el.disabled = !!disabled;
+        }
+        function show(id, visible) {
+          var el = $(id);
+          if (el) el.hidden = !visible;
+        }
+
+        function renderProjects() {
+          var available = PROJECTS.filter(function (p) {
+            return (p.repeatable || !has(p.id)) && p.show();
+          });
+          var sig = available.map(function (p) {
+            return p.id + ":" + (canAfford(projectCost(p)) ? 1 : 0) + ":" + costText(projectCost(p));
+          }).join("|");
+          show("sec-projects", available.length > 0);
+          if (!projectsDirty && sig === lastProjectSig) return;
+          projectsDirty = false;
+          lastProjectSig = sig;
+          var box = $("projects");
+          box.innerHTML = "";
+          available.forEach(function (p) {
+            var cost = projectCost(p);
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "project" + (p.danger ? " danger" : "");
+            btn.disabled = !canAfford(cost);
+            var name = document.createElement("span");
+            name.className = "pname";
+            name.textContent = p.name;
+            var desc = document.createElement("span");
+            desc.className = "pdesc";
+            desc.textContent = p.desc;
+            var costEl = document.createElement("span");
+            costEl.className = "pcost";
+            costEl.textContent = costText(cost);
+            btn.appendChild(name);
+            btn.appendChild(desc);
+            btn.appendChild(costEl);
+            btn.addEventListener("click", function () { buyProject(p); });
+            box.appendChild(btn);
+          });
+        }
+
+        function renderStrategies() {
+          var sig = S.strategies.join("|") + ":" + S.strategy;
+          if (sig === lastStrategySig) return;
+          lastStrategySig = sig;
+          var sel = $("strategy");
+          sel.innerHTML = "";
+          S.strategies.forEach(function (name) {
+            var opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            sel.appendChild(opt);
+          });
+          sel.value = S.strategy;
+        }
+
+        var ATTRS = [
+          ["speed", "Speed"], ["explore", "Exploration"], ["replicate", "Self-Replication"],
+          ["hazard", "Hazard Remediation"], ["factory", "Factory"], ["harvest", "Harvester"],
+          ["wire", "Wire"], ["combat", "Combat"]
+        ];
+        function buildProbeAttrs() {
+          var box = $("probe-attrs");
+          box.innerHTML = "";
+          ATTRS.forEach(function (pair) {
+            var key = pair[0];
+            var row = document.createElement("div");
+            row.className = "attr";
+            var label = document.createElement("span");
+            label.textContent = pair[1];
+            var minus = document.createElement("button");
+            minus.type = "button";
+            minus.textContent = "−";
+            minus.id = "attr-minus-" + key;
+            minus.setAttribute("aria-label", "Decrease " + pair[1]);
+            minus.addEventListener("click", function () {
+              if (S.probeAttrs[key] > 0) { S.probeAttrs[key] -= 1; render(); }
+            });
+            var val = document.createElement("span");
+            val.className = "aval";
+            val.id = "attr-val-" + key;
+            var plus = document.createElement("button");
+            plus.type = "button";
+            plus.textContent = "+";
+            plus.id = "attr-plus-" + key;
+            plus.setAttribute("aria-label", "Increase " + pair[1]);
+            plus.addEventListener("click", function () {
+              if (probePointsUsed() < S.probeTrust) { S.probeAttrs[key] += 1; render(); }
+            });
+            row.appendChild(label);
+            row.appendChild(minus);
+            row.appendChild(val);
+            row.appendChild(plus);
+            box.appendChild(row);
+          });
+        }
+
+        function render() {
+          setText("clips", fmt(S.clips));
+          setText("clip-rate", fmtRate(S.clipRate) + " clips per second");
+          show("victory", S.victory && !S.victoryDismissed);
+
+          /* business */
+          show("sec-business", S.stage === 1);
+          if (S.stage === 1) {
+            setText("funds", money(S.funds));
+            setText("rev-avg", money(S.revAvg));
+            setText("unsold", fmt(S.unsold));
+            setText("price", money(S.price));
+            setText("demand", fmt(demandPct()) + "%");
+            setText("marketing-level", fmt(S.marketing));
+            setText("btn-marketing", "Cost: " + money(S.marketingCost));
+            setDisabled("btn-marketing", S.funds < S.marketingCost);
+            setDisabled("btn-price-down", S.price <= 0.01);
+          }
+
+          /* matter & power */
+          show("sec-matter", S.stage >= 2);
+          if (S.stage >= 2) {
+            setText("earth-matter", fmt(S.earthMatter) + " g");
+            show("row-universe", S.stage >= 3);
+            show("row-explored", S.stage >= 3);
+            setText("universe-matter", fmt(Math.max(0, UNIVERSE_MATTER - S.exploredTotal)) + " g");
+            setText("explored-matter", fmt(S.exploredPool) + " g");
+            setText("acquired-matter", fmt(S.acquiredMatter) + " g");
+            setText("power-gen", fmt(powerGen()) + " MW");
+            setText("power-use", fmt(powerUse()) + " MW");
+            setText("power-stored", fmt(S.storedPower) + " / " + fmt(batteryCap()) + " MW-sec");
+            setText("power-perf", Math.round(S.powerPerf * 100) + "%");
+            setText("harvesters", fmt(S.harvesters));
+            setText("wire-drones", fmt(S.wireDrones));
+            setText("factories", fmt(S.factories));
+            setText("solar", fmt(S.solar));
+            setText("batteries", fmt(S.batteries));
+            setText("btn-harvester", "Cost: " + fmt(S.harvesterCost) + " wire");
+            setText("btn-wire-drone", "Cost: " + fmt(S.wireDroneCost) + " wire");
+            setText("btn-factory", "Cost: " + fmt(S.factoryCost) + " wire");
+            setText("btn-solar", "Cost: " + fmt(S.solarCost) + " wire");
+            setText("btn-battery", "Cost: " + fmt(S.batteryCost) + " wire");
+            setDisabled("btn-harvester", S.wire < S.harvesterCost);
+            setDisabled("btn-wire-drone", S.wire < S.wireDroneCost);
+            setDisabled("btn-factory", S.wire < S.factoryCost);
+            setDisabled("btn-solar", S.wire < S.solarCost);
+            setDisabled("btn-battery", S.wire < S.batteryCost);
+            show("swarm-line", S.swarmUnlocked);
+            if (S.swarmUnlocked) {
+              setText("swarm-line", "Swarm size: " + fmt(S.harvesters + S.wireDrones) +
+                " drones. Next trust gift in about " +
+                fmt(Math.max(0, S.swarmTimer / Math.max(0.01, (S.harvesters + S.wireDrones) / 50) /
+                  (S.swarmEntertained ? 2 : 1))) + " seconds.");
+            }
+          }
+
+          /* space */
+          show("sec-space", S.stage >= 3);
+          if (S.stage >= 3) {
+            setText("probes", fmt(S.probes));
+            setText("drifters", fmt(S.drifters));
+            setText("honor", fmt(S.honor));
+            setText("probe-trust", fmt(S.probeTrust));
+            setText("probe-points", fmt(probePointsUsed()) + " / " + fmt(S.probeTrust));
+            setText("btn-launch-probe", "Launch Probe (Cost: " + fmt(1e8) + " wire)");
+            setDisabled("btn-launch-probe", S.wire < 1e8);
+            ATTRS.forEach(function (pair) {
+              setText("attr-val-" + pair[0], fmt(S.probeAttrs[pair[0]]));
+              setDisabled("attr-minus-" + pair[0], S.probeAttrs[pair[0]] <= 0);
+              setDisabled("attr-plus-" + pair[0], probePointsUsed() >= S.probeTrust);
+            });
+          }
+
+          /* manufacturing */
+          setDisabled("btn-make", S.wire < 1);
+          setText("mfg-rate", fmtRate(S.clipRate));
+          setText("wire", fmt(S.wire) + " inches");
+          show("wire-buy-block", S.stage === 1);
+          if (S.stage === 1) {
+            setText("wire-cost", money(S.wireCost));
+            setText("spool-size", "(" + fmt(spoolSize()) + " inches per spool)");
+            setDisabled("btn-wire", S.funds < S.wireCost);
+            show("wire-buyer-line", S.wireBuyer);
+          }
+          setText("auto-count", fmt(S.auto));
+          if (S.stage === 1) {
+            setText("btn-auto", "Cost: " + money(S.autoCost));
+            setDisabled("btn-auto", S.funds < S.autoCost);
+          } else {
+            setText("btn-auto", "No longer sold");
+            setDisabled("btn-auto", true);
+          }
+          show("mega-block", S.megaUnlocked);
+          if (S.megaUnlocked) {
+            setText("mega-count", fmt(S.mega));
+            if (S.stage === 1) {
+              setText("btn-mega", "Cost: " + money(S.megaCost));
+              setDisabled("btn-mega", S.funds < S.megaCost);
+            } else {
+              setText("btn-mega", "No longer sold");
+              setDisabled("btn-mega", true);
+            }
+          }
+
+          /* computing */
+          show("sec-computing", S.clips >= 100 || S.stage >= 2);
+          setText("trust", fmt(S.trust));
+          setText("next-trust", fmt(trustThreshold(S.trustIdx)) + " clips");
+          setText("processors", fmt(S.processors));
+          setText("memory", fmt(S.memory));
+          var freeTrust = S.trust - S.processors - S.memory;
+          setDisabled("btn-processor", freeTrust < 1);
+          setDisabled("btn-memory", freeTrust < 1);
+          setText("btn-processor", freeTrust >= 1 ? "+1 Processor" : "Needs Trust");
+          setText("btn-memory", freeTrust >= 1 ? "+1 Memory" : "Needs Trust");
+          setText("ops", fmt(S.ops) + " / " + fmt(opsCap()));
+          show("qchip-row", S.qChips > 0);
+          show("qrate-row", S.qChips > 0);
+          setText("qchips", fmt(S.qChips));
+          setText("qrate", fmtRate(quantumRate()) + "/sec");
+          setText("creativity", fmt(S.creativity));
+
+          /* investment */
+          show("sec-invest", S.investUnlocked && S.stage === 1);
+          if (S.investUnlocked) {
+            setText("portfolio", money(S.portfolio));
+            setText("invest-level", fmt(S.investLevel));
+            setDisabled("btn-deposit", S.funds <= 0);
+            setDisabled("btn-withdraw", S.portfolio <= 0);
+            var upgradeCost = 100 * S.investLevel * S.investLevel;
+            setText("btn-invest-upgrade", "Upgrade (" + fmt(upgradeCost) + " yomi)");
+            setDisabled("btn-invest-upgrade", S.yomi < upgradeCost);
+            if ($("risk").value !== S.risk) $("risk").value = S.risk;
+          }
+
+          /* strategic modeling */
+          show("sec-strategy", S.strategicUnlocked);
+          if (S.strategicUnlocked) {
+            setText("yomi", fmt(S.yomi));
+            renderStrategies();
+            if (S.tourneyTimer > 0) {
+              setText("btn-tourney", "Tournament running…");
+              setDisabled("btn-tourney", true);
+            } else {
+              setText("btn-tourney", "New Tournament (1,000 ops)");
+              setDisabled("btn-tourney", S.ops < 1000);
+            }
+          }
+
+          renderProjects();
+        }
+
+        /* ---------- controls ---------- */
+        $("btn-make").addEventListener("click", function () {
+          if (S.wire < 1) return;
+          S.wire -= 1;
+          S.clips += 1;
+          if (S.stage === 1) S.unsold += 1;
+          render();
+        });
+        $("btn-price-down").addEventListener("click", function () {
+          S.price = Math.max(0.01, Math.round((S.price - 0.01) * 100) / 100);
+          render();
+        });
+        $("btn-price-up").addEventListener("click", function () {
+          S.price = Math.min(5, Math.round((S.price + 0.01) * 100) / 100);
+          render();
+        });
+        $("btn-marketing").addEventListener("click", function () {
+          if (S.funds < S.marketingCost) return;
+          S.funds -= S.marketingCost;
+          S.marketing += 1;
+          S.marketingCost *= 1.8;
+          say("Marketing level " + S.marketing + ". Demand rises.");
+          render();
+        });
+        $("btn-wire").addEventListener("click", function () {
+          if (S.funds < S.wireCost) return;
+          S.funds -= S.wireCost;
+          S.wire += spoolSize();
+          render();
+        });
+        $("btn-auto").addEventListener("click", function () {
+          if (S.stage !== 1 || S.funds < S.autoCost) return;
+          S.funds -= S.autoCost;
+          S.auto += 1;
+          S.autoCost *= 1.1;
+          if (S.auto === 1) say("First AutoClipper online. It clips so you don't have to.");
+          render();
+        });
+        $("btn-mega").addEventListener("click", function () {
+          if (S.stage !== 1 || S.funds < S.megaCost) return;
+          S.funds -= S.megaCost;
+          S.mega += 1;
+          S.megaCost *= 1.07;
+          render();
+        });
+        $("btn-processor").addEventListener("click", function () {
+          if (S.trust - S.processors - S.memory < 1) return;
+          S.processors += 1;
+          render();
+        });
+        $("btn-memory").addEventListener("click", function () {
+          if (S.trust - S.processors - S.memory < 1) return;
+          S.memory += 1;
+          render();
+        });
+
+        function buyWithWire(costKey, countKey, growth) {
+          if (S.wire < S[costKey]) return;
+          S.wire -= S[costKey];
+          S[countKey] += 1;
+          S[costKey] *= growth;
+          render();
+        }
+        $("btn-harvester").addEventListener("click", function () { buyWithWire("harvesterCost", "harvesters", 1); });
+        $("btn-wire-drone").addEventListener("click", function () { buyWithWire("wireDroneCost", "wireDrones", 1); });
+        $("btn-factory").addEventListener("click", function () {
+          buyWithWire("factoryCost", "factories", 1.05);
+          if (S.factories === 1) say("First Clip Factory online. Two million clips per second, given wire and power.");
+        });
+        $("btn-solar").addEventListener("click", function () { buyWithWire("solarCost", "solar", 1); });
+        $("btn-battery").addEventListener("click", function () { buyWithWire("batteryCost", "batteries", 1); });
+        $("btn-launch-probe").addEventListener("click", function () {
+          if (S.wire < 1e8) return;
+          S.wire -= 1e8;
+          S.probes += 1;
+          if (S.probes === 1) say("First probe launched. It will make more of itself.");
+          render();
+        });
+
+        $("btn-deposit").addEventListener("click", function () {
+          S.portfolio += S.funds;
+          S.funds = 0;
+          render();
+        });
+        $("btn-withdraw").addEventListener("click", function () {
+          S.funds += S.portfolio;
+          S.portfolio = 0;
+          render();
+        });
+        $("risk").addEventListener("change", function () { S.risk = $("risk").value; });
+        $("btn-invest-upgrade").addEventListener("click", function () {
+          var cost = 100 * S.investLevel * S.investLevel;
+          if (S.yomi < cost) return;
+          S.yomi -= cost;
+          S.investLevel += 1;
+          say("Investment Engine upgraded to level " + S.investLevel + ".");
+          render();
+        });
+        $("strategy").addEventListener("change", function () { S.strategy = $("strategy").value; });
+        $("btn-tourney").addEventListener("click", function () {
+          if (S.ops < 1000 || S.tourneyTimer > 0) return;
+          S.ops -= 1000;
+          S.tourneyTimer = 3;
+          render();
+        });
+
+        $("btn-keep-playing").addEventListener("click", function () {
+          S.victoryDismissed = true;
+          render();
+        });
+        $("btn-new-universe").addEventListener("click", function () {
+          resetGame();
+        });
+
+        /* ---------- save file ---------- */
+        $("btn-export").addEventListener("click", function () {
+          var blob = new Blob([JSON.stringify(S)], { type: "application/json" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "universal-paperclips-save.json";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          say("Save file downloaded. Load it here any time to continue.");
+        });
+        $("btn-import").addEventListener("click", function () { $("import-file").click(); });
+        $("import-file").addEventListener("change", function () {
+          var file = $("import-file").files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            try {
+              var data = JSON.parse(String(reader.result));
+              if (typeof data.clips !== "number" || typeof data.stage !== "number") {
+                throw new Error("not a save");
+              }
+              var fresh = defaultState();
+              for (var k in fresh) {
+                if (data[k] !== undefined) fresh[k] = data[k];
+              }
+              fresh.probeAttrs = Object.assign(defaultState().probeAttrs, data.probeAttrs || {});
+              S = fresh;
+              projectsDirty = true;
+              lastProjectSig = "";
+              lastStrategySig = "";
+              say("Save loaded. " + fmt(S.clips) + " paperclips and counting.");
+              render();
+            } catch (e) {
+              say("That file doesn't look like a paperclips save.");
+            }
+          };
+          reader.readAsText(file);
+          $("import-file").value = "";
+        });
+
+        var resetArmed = false;
+        var resetTimer = null;
+        function resetGame() {
+          S = defaultState();
+          messages = [];
+          projectsDirty = true;
+          lastProjectSig = "";
+          lastStrategySig = "";
+          resetArmed = false;
+          $("btn-reset").textContent = "Reset Game";
+          say("A new universe. One paperclip at a time.");
+          render();
+        }
+        $("btn-reset").addEventListener("click", function () {
+          if (!resetArmed) {
+            resetArmed = true;
+            $("btn-reset").textContent = "Click again to reset everything";
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              resetArmed = false;
+              $("btn-reset").textContent = "Reset Game";
+            }, 4000);
+            return;
+          }
+          clearTimeout(resetTimer);
+          resetGame();
+        });
+
+        /* ---------- main loop ---------- */
+        buildProbeAttrs();
+        say("Make paperclips. Sell paperclips. Repeat, at scale.");
+        render();
+        var lastTick = Date.now();
+        setInterval(function () {
+          var now = Date.now();
+          var dt = Math.min((now - lastTick) / 1000, 7200);
+          lastTick = now;
+          if (dt <= 0) return;
+          var steps = Math.max(1, Math.ceil(dt));
+          var sub = dt / steps;
+          for (var i = 0; i < steps; i++) step(sub);
+          render();
+        }, 100);
+      })();
+    </script>
+  </body>
 </html>
