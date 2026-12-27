@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="HONEY – THE VIZSLADOR: Honey runs along the floor — tap, click or press space to jump, then keep tapping to flap her ears and fly through the gaps between the green pipes." />
+<meta name="description" content="HONEY – THE VIZSLADOR: Honey runs along the floor — tap, click or press space to jump, then keep tapping to flap her ears and fly over the farm gates." />
 <link rel="icon" href="data:," />
 <title>HONEY – THE VIZSLADOR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -183,8 +183,8 @@
 <body>
 <div id="wrap">
   <h1 class="sr-only">HONEY – THE VIZSLADOR</h1>
-  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe. Leap through the gaps between the green pipes and catch golden paw prints for a bonus point. Press M to mute.</p>
-  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, and keep tapping to flap her ears and fly."></canvas>
+  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe. Jump and flap over the farm gates and catch golden paw prints for a bonus point. Press M to mute.</p>
+  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, and keep tapping to flap her ears and fly over the gates."></canvas>
 
   <div id="score" aria-hidden="true">0</div>
 
@@ -206,7 +206,7 @@
     <h1 class="title">HONEY</h1>
     <p class="subtitle">THE VIZSLADOR</p>
     <p class="bestLine" id="bestLine"></p>
-    <p class="howTo">Tap to jump from the floor!<br />Keep tapping to flap her ears<br />and <strong>fly</strong> through the gaps.</p>
+    <p class="howTo">Tap to jump from the floor!<br />Keep tapping to flap her ears<br />and <strong>fly</strong> over the gates.</p>
     <div class="tapPrompt">TAP TO PLAY
       <span class="tab" aria-hidden="true">
         <svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg>
@@ -219,58 +219,34 @@
       <h2 class="overTitle" id="overTitle">GAME OVER</h2>
       <div class="panel">
         <svg class="sadHoney" viewBox="0 0 260 132" aria-hidden="true">
-          <!-- extra-long floppy ears -->
-          <path d="M58 30 C32 38 22 76 34 108 C40 122 58 122 66 106 C76 88 76 52 72 36 Z" fill="#b96a24" stroke="#40200a" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M202 30 C228 38 238 76 226 108 C220 122 202 122 194 106 C184 88 184 52 188 36 Z" fill="#b96a24" stroke="#40200a" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M52 48 C42 62 40 86 46 102" fill="none" stroke="#f3c6a5" stroke-width="7" stroke-linecap="round" opacity=".8"/>
-          <path d="M208 48 C218 62 220 86 214 102" fill="none" stroke="#f3c6a5" stroke-width="7" stroke-linecap="round" opacity=".8"/>
-          <!-- big round head -->
-          <ellipse cx="130" cy="62" rx="70" ry="58" fill="#d98d42" stroke="#40200a" stroke-width="3.5"/>
-          <ellipse cx="130" cy="36" rx="44" ry="25" fill="#eaa85c"/>
-          <path d="M118 12 q6 -9 13 -2 q7 -8 13 1" fill="none" stroke="#40200a" stroke-width="3" stroke-linecap="round"/>
-          <!-- pink bow by one ear -->
-          <g transform="translate(188 22) rotate(16)" stroke="#40200a" stroke-width="2.6" stroke-linejoin="round">
-            <path d="M0 0 L-20 -11 Q-26 0 -20 11 Z" fill="#ff7fae"/>
-            <path d="M0 0 L20 -11 Q26 0 20 11 Z" fill="#ff7fae"/>
-            <circle cx="0" cy="0" r="6" fill="#ff5c93"/>
-          </g>
-          <!-- rosy blush cheeks -->
-          <ellipse cx="76" cy="76" rx="15" ry="9" fill="#ff9eb5" opacity=".75"/>
-          <ellipse cx="184" cy="76" rx="15" ry="9" fill="#ff9eb5" opacity=".75"/>
+          <!-- long floppy ears -->
+          <path d="M62 28 C38 36 28 72 38 104 C44 118 60 118 68 102 C77 84 77 50 74 34 Z" fill="#a55e22" stroke="#40200a" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M198 28 C222 36 232 72 222 104 C216 118 200 118 192 102 C183 84 183 50 186 34 Z" fill="#a55e22" stroke="#40200a" stroke-width="3.5" stroke-linejoin="round"/>
+          <!-- head resting on the card -->
+          <ellipse cx="130" cy="60" rx="64" ry="54" fill="#d18a3f" stroke="#40200a" stroke-width="3.5"/>
+          <ellipse cx="130" cy="36" rx="40" ry="22" fill="#e8a758"/>
           <!-- muzzle -->
-          <ellipse cx="130" cy="94" rx="36" ry="24" fill="#ffe3c2" stroke="#40200a" stroke-width="3"/>
-          <circle cx="108" cy="88" r="1.8" fill="#b96a24"/><circle cx="116" cy="94" r="1.8" fill="#b96a24"/>
-          <circle cx="152" cy="88" r="1.8" fill="#b96a24"/><circle cx="144" cy="94" r="1.8" fill="#b96a24"/>
-          <ellipse cx="130" cy="84" rx="13" ry="9.5" fill="#7a4630" stroke="#40200a" stroke-width="2.5"/>
-          <ellipse cx="125" cy="80" rx="4.5" ry="2.8" fill="rgba(255,255,255,.8)" transform="rotate(-18 125 80)"/>
-          <path d="M130 94 v5 M130 99 q-7 8 -15 4 M130 99 q7 8 15 4" fill="none" stroke="#40200a" stroke-width="3" stroke-linecap="round"/>
-          <!-- huge sad puppy eyes looking up, with lashes -->
-          <ellipse cx="100" cy="58" rx="12" ry="14" fill="#3a2110"/>
-          <ellipse cx="160" cy="58" rx="12" ry="14" fill="#3a2110"/>
-          <ellipse cx="101" cy="60" rx="7" ry="9" fill="#8a4f1e"/>
-          <ellipse cx="161" cy="60" rx="7" ry="9" fill="#8a4f1e"/>
-          <circle cx="105" cy="50" r="4.6" fill="#fff"/>
-          <circle cx="165" cy="50" r="4.6" fill="#fff"/>
-          <circle cx="96" cy="66" r="2.4" fill="#fff" opacity=".9"/>
-          <circle cx="156" cy="66" r="2.4" fill="#fff" opacity=".9"/>
-          <g stroke="#40200a" stroke-width="3" stroke-linecap="round">
-            <path d="M90 47 l-7 -5 M96 44 l-4 -8"/>
-            <path d="M170 47 l7 -5 M164 44 l4 -8"/>
-          </g>
-          <path d="M84 38 q15 -10 30 -3" fill="none" stroke="#7a4517" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M176 38 q-15 -10 -30 -3" fill="none" stroke="#7a4517" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- big round paws draped over the card edge -->
-          <g fill="#d98d42" stroke="#40200a" stroke-width="3.5">
-            <ellipse cx="50" cy="120" rx="33" ry="16"/>
-            <ellipse cx="210" cy="120" rx="33" ry="16"/>
-          </g>
-          <g fill="#ffb3c2" opacity=".9">
-            <ellipse cx="50" cy="124" rx="11" ry="6"/>
-            <ellipse cx="210" cy="124" rx="11" ry="6"/>
+          <ellipse cx="130" cy="92" rx="34" ry="23" fill="#f2d3a7" stroke="#40200a" stroke-width="3"/>
+          <ellipse cx="130" cy="82" rx="13" ry="9.5" fill="#4a2a1a" stroke="#40200a" stroke-width="2.5"/>
+          <ellipse cx="125" cy="78" rx="4.5" ry="2.8" fill="rgba(255,255,255,.8)" transform="rotate(-18 125 78)"/>
+          <path d="M130 92 v5 M130 97 q-7 8 -15 4 M130 97 q7 8 15 4" fill="none" stroke="#40200a" stroke-width="3" stroke-linecap="round"/>
+          <!-- sad puppy eyes looking up -->
+          <ellipse cx="102" cy="56" rx="9.5" ry="11.5" fill="#3a2110"/>
+          <ellipse cx="158" cy="56" rx="9.5" ry="11.5" fill="#3a2110"/>
+          <ellipse cx="103" cy="58" rx="5" ry="7" fill="#8a4f1e"/>
+          <ellipse cx="159" cy="58" rx="5" ry="7" fill="#8a4f1e"/>
+          <circle cx="106" cy="49" r="3.6" fill="#fff"/>
+          <circle cx="162" cy="49" r="3.6" fill="#fff"/>
+          <path d="M86 38 q14 -9 28 -3" fill="none" stroke="#7a4517" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M174 38 q-14 -9 -28 -3" fill="none" stroke="#7a4517" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- paws draped over the card edge -->
+          <g fill="#d18a3f" stroke="#40200a" stroke-width="3.5">
+            <ellipse cx="54" cy="120" rx="30" ry="15"/>
+            <ellipse cx="206" cy="120" rx="30" ry="15"/>
           </g>
           <g stroke="#40200a" stroke-width="2.6" stroke-linecap="round">
-            <path d="M34 111 v13 M50 109 v15 M66 111 v13"/>
-            <path d="M194 111 v13 M210 109 v15 M226 111 v13"/>
+            <path d="M40 111 v13 M54 109 v15 M68 111 v13"/>
+            <path d="M192 111 v13 M206 109 v15 M220 111 v13"/>
           </g>
         </svg>
         <p class="honeyMessage" id="honeyMessage">Oh Honey! Let&rsquo;s try again!</p>
@@ -296,8 +272,8 @@
      Honey runs along the floor. Tap / click / Space makes her jump from
      the floor with a big ear-flap; keep tapping in the air to flap her
      ears again and again and keep flying, with no jump limit. Landing
-     back on the floor is safe — she just keeps running. Leap through the
-     gaps between the green pipes, catching golden paw prints for a
+     back on the floor is safe — she just keeps running. Jump and flap
+     over the wooden farm gates, catching golden paw prints floating
      bonus point. Honey is drawn on canvas to match her artwork — warm
      golden-brown coat, lighter muzzle and belly, long floppy ear, big
      glossy eye, open smiling mouth with tongue out, red collar with a
@@ -319,15 +295,14 @@
   // ---------- state ----------
   var state = "ready"; // ready | playing | falling | over
   var score = 0, best = 0, newBest = false;
-  var pipes = [], particles = [], clouds = [], tokens = [], floaters = [];
+  var gates = [], particles = [], clouds = [], tokens = [], floaters = [];
   var scroll = 0, shake = 0, flash = 0, time = 0, overAt = 0;
   var honey = { x: 0, y: 0, vy: 0, rot: 0, phase: 0, scale: 1, leaping: 0, earTimer: 0,
     grounded: true, jumps: 0, landTimer: 0 };
 
   function speed() { return (168 + Math.min(64, score * 2)) * K; }
-  function gapSize() { return Math.max(158, 188 - score * 1) * K; }
-  function pipeWidth() { return 76 * K; }
-  function pipeSpacing() { return Math.max(258, 294 - score * 0.8) * K; }
+  function gateWidth() { return 118 * K; }
+  function gateSpacing() { return Math.max(302, 338 - score * 0.8) * K; }
   // Honey's centre height when her paws are on the floor
   function groundY() { return H - groundH - 27 * honey.scale; }
 
@@ -426,14 +401,6 @@
   }
 
 
-  function drawHeart(c, x, y, size, color, rot) {
-    c.save(); c.translate(x, y); c.rotate(rot || 0); c.scale(size / 10, size / 10);
-    c.fillStyle = color; c.beginPath();
-    c.moveTo(0, 7);
-    c.bezierCurveTo(-11, -1, -7, -10, 0, -4.5);
-    c.bezierCurveTo(7, -10, 11, -1, 0, 7);
-    c.closePath(); c.fill(); c.restore();
-  }
   function drawSparkle(c, x, y, size, color, rot) {
     c.save(); c.translate(x, y); c.rotate(rot || 0);
     c.fillStyle = color; c.beginPath();
@@ -445,12 +412,13 @@
   }
 
   // mood: happy | falling | sad — leaping side profile, legs stretched;
-  // grounded switches to a running stride along the floor
+  // grounded switches to a running stride along the floor. Honey as in
+  // her artwork: golden-brown coat, lighter muzzle and belly, big glossy
+  // eye, tongue-out smile, red collar with a round silver paw tag, and
+  // long floppy ears that flap like wings.
   function drawHoney(x, y, scale, phase, rot, mood, leaping, earAngle, grounded, scaleY) {
-    // Kawaii Honey: huge head, huge sparkling eyes, blush, bow, chubby
-    // round body, stubby legs with big paws, extra-long ear-wings.
-    var coat = "#d98d42", coatHi = "#eda95e", coatLo = "#bd7227", farLeg = "#a55e22";
-    var belly = "#ffe3c2", outline = "#40200a", pink = "#ff7fae";
+    var coat = "#d18a3f", coatHi = "#e8a758", coatLo = "#b06a26", farLeg = "#9c5c22";
+    var belly = "#f2d3a7", muzzle = "#eec491", outline = "#40200a";
     var wag = Math.sin(phase * 1.6) * 0.35;
     var droop = mood === "sad" ? 6 : 0;
     var c = ctx;
@@ -458,250 +426,185 @@
     c.translate(x, y); c.rotate(rot); c.scale(scale, scale * (scaleY || 1));
     c.lineJoin = "round"; c.lineCap = "round";
 
-    // white motion swooshes + occasional sparkles behind her
+    // white motion swooshes behind her
     if (mood === "happy" && !grounded) {
-      c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3.2;
+      c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3;
       for (var i = 0; i < 3; i++) {
         var sy = -10 + i * 11, wig = Math.sin(phase * 1.6 + i * 1.4) * 2.4;
         c.beginPath();
-        c.moveTo(-58, sy + 6 + wig);
-        c.quadraticCurveTo(-47, sy - 3 + wig, -34, sy + 2 + wig);
+        c.moveTo(-62, sy + 6 + wig);
+        c.quadraticCurveTo(-51, sy - 3 + wig, -38, sy + 2 + wig);
         c.stroke();
-      }
-      if (Math.sin(phase * 0.9) > 0.55) {
-        drawSparkle(c, -46, -26 + Math.sin(phase * 2) * 3, 6, "rgba(255,213,79,.95)", phase);
-        drawHeart(c, -54, 8, 6.5, "rgba(255,127,174,.9)", -0.2);
       }
     }
 
-    // stubby leg with a big round paw and pink pad
+    // leg with a simple paw
     function leg(x0, y0, x1, y1, x2, y2, color, w) {
-      c.strokeStyle = outline; c.lineWidth = w + 3.6;
+      c.strokeStyle = outline; c.lineWidth = w + 3.4;
       c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x1, y1, x2, y2); c.stroke();
       c.strokeStyle = color; c.lineWidth = w;
       c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x1, y1, x2, y2); c.stroke();
-      c.fillStyle = color; c.strokeStyle = outline; c.lineWidth = 2.1;
-      c.beginPath(); c.ellipse(x2 + 2.5, y2 + 1, 8.2, 5.6, 0.12, 0, Math.PI * 2); c.fill(); c.stroke();
-      c.fillStyle = "rgba(255,179,194,.9)";
-      c.beginPath(); c.ellipse(x2 + 3.5, y2 + 2.6, 3.6, 2.1, 0.1, 0, Math.PI * 2); c.fill();
-      c.strokeStyle = "rgba(64,32,10,.55)"; c.lineWidth = 1.2;
-      [-2.6, 1.8].forEach(function (o) {
-        c.beginPath(); c.moveTo(x2 + 2.5 + o, y2 - 2.2); c.lineTo(x2 + 2.5 + o, y2 + 2.6); c.stroke();
+      c.fillStyle = color; c.strokeStyle = outline; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(x2 + 2.5, y2 + 1, 7.2, 4.6, 0.12, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.strokeStyle = "rgba(64,32,10,.5)"; c.lineWidth = 1.1;
+      [-2.2, 1.8].forEach(function (o) {
+        c.beginPath(); c.moveTo(x2 + 2.5 + o, y2 - 1.8); c.lineTo(x2 + 2.5 + o, y2 + 2.4); c.stroke();
       });
     }
     var fSwing = Math.sin(phase * 1.5) * 3.5;
     var bSwing = Math.sin(phase * 1.5 + Math.PI) * 3.5;
     function stride(offset, front) {
       var a = phase * 1.5 + offset + (front ? 0 : Math.PI);
-      return { x: (front ? 25 : -25) + Math.sin(a) * 12,
-               y: 26 - Math.max(0, Math.cos(a)) * 7 };
+      return { x: (front ? 27 : -27) + Math.sin(a) * 13,
+               y: 27 - Math.max(0, Math.cos(a)) * 8 };
     }
     var pawFF = stride(0.9, true), pawFB = stride(0.9, false);
     var pawNF = stride(0, true), pawNB = stride(0, false);
 
-    // short curvy wagging tail, heart pops off the tip now and then
-    c.strokeStyle = outline; c.lineWidth = 12.5;
-    c.beginPath(); c.moveTo(-22, -4);
-    c.quadraticCurveTo(-35, -10 + wag * 9, -41, -22 + wag * 12); c.stroke();
-    c.strokeStyle = coat; c.lineWidth = 8.6;
-    c.beginPath(); c.moveTo(-22, -4);
-    c.quadraticCurveTo(-35, -10 + wag * 9, -41, -22 + wag * 12); c.stroke();
-    if (mood === "happy" && Math.sin(phase * 0.7 + 1) > 0.72) {
-      drawHeart(c, -46, -32 + wag * 10, 7, "rgba(255,92,147,.95)", wag * 0.5);
-    }
+    // long wagging tail curving up behind her
+    c.strokeStyle = outline; c.lineWidth = 11;
+    c.beginPath(); c.moveTo(-26, -6);
+    c.quadraticCurveTo(-42, -12 + wag * 8, -49, -27 + wag * 12); c.stroke();
+    c.strokeStyle = coat; c.lineWidth = 7.4;
+    c.beginPath(); c.moveTo(-26, -6);
+    c.quadraticCurveTo(-42, -12 + wag * 8, -49, -27 + wag * 12); c.stroke();
 
-    // far legs (darker)
+    // far legs (darker), stretched in the leap
     if (grounded) {
-      leg(10, 8, (10 + pawFF.x) / 2 + 5, 17, pawFF.x, pawFF.y, farLeg, 8);
-      leg(-13, 8, (-13 + pawFB.x) / 2 - 5, 17, pawFB.x, pawFB.y, farLeg, 8);
+      leg(11, 7, (11 + pawFF.x) / 2 + 5, 17, pawFF.x, pawFF.y, farLeg, 7);
+      leg(-14, 7, (-14 + pawFB.x) / 2 - 5, 17, pawFB.x, pawFB.y, farLeg, 7);
     } else {
-      leg(10, 8, 23, 13 + droop, 36 + fSwing * 0.6, 17 + droop, farLeg, 8);
-      leg(-13, 8, -25, 16 + droop, -36 + bSwing * 0.6, 22 + droop, farLeg, 8);
+      leg(11, 7, 25, 12 + droop, 39 + fSwing * 0.6, 16 + droop, farLeg, 7);
+      leg(-14, 7, -27, 15 + droop, -39 + bSwing * 0.6, 21 + droop, farLeg, 7);
     }
 
-    // soft round chubby body
-    var g = c.createLinearGradient(0, -18, 0, 18);
+    // body: long and lean, lighter belly
+    var g = c.createLinearGradient(0, -17, 0, 16);
     g.addColorStop(0, coatHi); g.addColorStop(0.55, coat); g.addColorStop(1, coatLo);
-    c.fillStyle = g; c.strokeStyle = outline; c.lineWidth = 2.7;
-    c.beginPath(); c.ellipse(-2, 0, 28, 18.5, -0.05, 0, Math.PI * 2); c.fill(); c.stroke();
-    // cream belly
-    c.fillStyle = belly; c.globalAlpha = 0.9;
-    c.beginPath(); c.ellipse(1, 10, 17, 7, -0.04, 0, Math.PI * 2); c.fill();
+    c.fillStyle = g; c.strokeStyle = outline; c.lineWidth = 2.6;
+    c.beginPath(); c.ellipse(-2, -1, 31, 15.5, -0.04, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = belly; c.globalAlpha = 0.85;
+    c.beginPath(); c.ellipse(2, 8, 19, 6.5, -0.04, 0, Math.PI * 2); c.fill();
     c.globalAlpha = 1;
-    // round rear thigh
-    c.fillStyle = coat; c.strokeStyle = outline; c.lineWidth = 2.4;
-    c.beginPath(); c.ellipse(-16, 6, 11, 9.5, 0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    // rear thigh
+    c.fillStyle = coat; c.strokeStyle = outline; c.lineWidth = 2.3;
+    c.beginPath(); c.ellipse(-18, 4, 12, 10, 0.45, 0, Math.PI * 2); c.fill(); c.stroke();
 
     // near legs
     if (grounded) {
-      leg(-17, 11, (-17 + pawNB.x) / 2 - 6, 19, pawNB.x, pawNB.y, coat, 9);
-      leg(13, 10, (13 + pawNF.x) / 2 + 6, 18, pawNF.x, pawNF.y, coat, 9);
+      leg(-18, 10, (-18 + pawNB.x) / 2 - 6, 19, pawNB.x, pawNB.y, coat, 8);
+      leg(14, 9, (14 + pawNF.x) / 2 + 6, 18, pawNF.x, pawNF.y, coat, 8);
     } else {
-      leg(-17, 11, -28, 19 + droop, -40 + bSwing, 24 + droop, coat, 9);
-      leg(13, 10, 28, 15 + droop, 42 + fSwing, 20 + droop, coat, 9);
+      leg(-18, 10, -31, 18 + droop, -44 + bSwing, 23 + droop, coat, 8);
+      leg(14, 9, 30, 14 + droop, 45 + fSwing, 19 + droop, coat, 8);
     }
 
-    // extra-long floppy ear-wings pivoting from the top of her head
+    // long floppy ear-wings pivoting from the top of her head
     function earWing(px, py, angle, len, color) {
       c.save();
       c.translate(px, py); c.rotate(angle); c.scale(len, len);
       c.fillStyle = color; c.strokeStyle = outline; c.lineWidth = 2.5 / len;
       c.beginPath();
-      c.moveTo(4, -5);
-      c.bezierCurveTo(-12, -11, -34, -9, -47, 1);
-      c.bezierCurveTo(-51, 5, -45, 11, -34, 13);
-      c.bezierCurveTo(-19, 16, -3, 13, 5, 7);
-      c.bezierCurveTo(9, 3, 8, -4, 4, -5);
+      c.moveTo(5, -4);
+      c.bezierCurveTo(-13, -9, -36, -7, -50, 2);
+      c.bezierCurveTo(-54, 6, -47, 11, -35, 12.5);
+      c.bezierCurveTo(-18, 14.5, -2, 11, 5, 6);
+      c.bezierCurveTo(9, 3, 9, -3, 5, -4);
       c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = "rgba(255,195,170,.55)";
+      c.fillStyle = "rgba(243,198,165,.5)";
       c.beginPath();
-      c.moveTo(-5, -1.5);
-      c.bezierCurveTo(-19, -5, -34, -2, -41, 3.5);
-      c.bezierCurveTo(-32, 8.5, -14, 9.5, -3, 6);
-      c.bezierCurveTo(1, 3.5, 0, 0, -5, -1.5);
+      c.moveTo(-5, -1);
+      c.bezierCurveTo(-19, -4, -35, -1, -43, 4);
+      c.bezierCurveTo(-33, 8.5, -14, 9, -3, 5.5);
+      c.bezierCurveTo(1, 3, 0, 0, -5, -1);
       c.closePath(); c.fill();
-      c.strokeStyle = "rgba(64,32,10,.3)"; c.lineWidth = 1.4 / len;
-      c.beginPath(); c.moveTo(-9, 1); c.quadraticCurveTo(-25, 2, -38, 6); c.stroke();
       c.restore();
     }
-    earWing(20, -30, earAngle + 0.22, grounded ? 0.78 : 0.95, farLeg);
+    earWing(23, -28, earAngle + 0.18, grounded ? 0.8 : 0.98, farLeg);
 
-    // HUGE round head
-    var hg = c.createRadialGradient(28, -28, 5, 32, -16, 24);
+    // head
+    var hg = c.createRadialGradient(30, -26, 5, 34, -16, 21);
     hg.addColorStop(0, coatHi); hg.addColorStop(1, coat);
-    c.fillStyle = hg; c.strokeStyle = outline; c.lineWidth = 2.7;
-    c.beginPath(); c.ellipse(33, -17, 24, 22, 0.04, 0, Math.PI * 2); c.fill(); c.stroke();
-    // forehead tuft
-    c.strokeStyle = outline; c.lineWidth = 2.2;
-    c.beginPath();
-    c.moveTo(24, -38); c.quadraticCurveTo(27, -44, 31, -39);
-    c.quadraticCurveTo(34, -44.5, 37, -38.5);
-    c.stroke();
+    c.fillStyle = hg; c.strokeStyle = outline; c.lineWidth = 2.6;
+    c.beginPath(); c.ellipse(34, -17, 20, 17, 0.04, 0, Math.PI * 2); c.fill(); c.stroke();
 
     // near ear-wing
-    earWing(27, -34, earAngle, grounded ? 0.92 : 1.18, coatLo);
+    earWing(28, -31, earAngle, grounded ? 0.95 : 1.15, coatLo);
 
-    // tiny pink bow by her ear
-    c.save();
-    c.translate(17, -40); c.rotate(-0.25 + Math.sin(phase * 1.5) * 0.08);
-    c.fillStyle = pink; c.strokeStyle = outline; c.lineWidth = 1.9;
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(-10, -6); c.quadraticCurveTo(-13, 0, -10, 6); c.closePath(); c.fill(); c.stroke();
-    c.beginPath(); c.moveTo(0, 0); c.lineTo(10, -6); c.quadraticCurveTo(13, 0, 10, 6); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = "#ff5c93";
-    c.beginPath(); c.arc(0, 0, 3.4, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.restore();
-
-    // cream muzzle with freckles
-    c.fillStyle = belly; c.strokeStyle = outline; c.lineWidth = 2.4;
-    c.beginPath(); c.ellipse(50, -8, 14, 10, 0.06, 0, Math.PI * 2); c.fill(); c.stroke();
-    c.fillStyle = "rgba(185,106,36,.8)";
-    [[43, -6], [46.5, -3.5], [41, -2.5]].forEach(function (f) {
-      c.beginPath(); c.arc(f[0], f[1], 0.9, 0, Math.PI * 2); c.fill();
-    });
+    // lighter muzzle
+    c.fillStyle = muzzle; c.strokeStyle = outline; c.lineWidth = 2.3;
+    c.beginPath(); c.ellipse(51, -9, 14.5, 9, 0.06, 0, Math.PI * 2); c.fill(); c.stroke();
 
     // mouth
     if (mood === "sad") {
-      c.strokeStyle = outline; c.lineWidth = 2.4;
-      c.beginPath(); c.arc(50, 5, 5.5, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
-      // wobbly lower lip
-      c.beginPath(); c.moveTo(45, 6.5); c.quadraticCurveTo(50, 4.5, 55, 6.5); c.stroke();
+      c.strokeStyle = outline; c.lineWidth = 2.3;
+      c.beginPath(); c.arc(51, 4, 5.5, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
     } else if (mood === "falling") {
       c.fillStyle = "#7a2d1c"; c.strokeStyle = outline; c.lineWidth = 1.9;
-      c.beginPath(); c.ellipse(50, -1, 4.6, 5.6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(51, -1, 4.4, 5.4, 0, 0, Math.PI * 2); c.fill(); c.stroke();
       c.fillStyle = "#f27d9b";
-      c.beginPath(); c.ellipse(50, 2.2, 3.2, 2.4, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(51, 2, 3, 2.2, 0, 0, Math.PI * 2); c.fill();
     } else {
-      // delighted open smile, teeth and big lolling tongue
+      // open smiling mouth, teeth and tongue out
       var ts = Math.sin(phase * 1.3) * 1.6;
       c.fillStyle = "#7a2d1c";
       c.beginPath();
-      c.moveTo(37, -5.5);
-      c.quadraticCurveTo(48, 2, 58, -6);
-      c.quadraticCurveTo(51, 6.5, 42, 4);
-      c.quadraticCurveTo(37.5, 1, 37, -5.5);
+      c.moveTo(39, -5);
+      c.quadraticCurveTo(49, 2, 59, -6);
+      c.quadraticCurveTo(52, 6, 43, 3.5);
+      c.quadraticCurveTo(39.5, 0.5, 39, -5);
       c.closePath(); c.fill();
       c.fillStyle = "#ffffff";
-      c.beginPath(); c.ellipse(46.5, -3.8, 6.4, 2.3, 0.08, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#ff8fab"; c.strokeStyle = "rgba(150,45,75,.85)"; c.lineWidth = 1.7;
+      c.beginPath(); c.ellipse(48, -3.6, 6, 2.1, 0.08, 0, Math.PI * 2); c.fill();
+      c.fillStyle = "#f27d9b"; c.strokeStyle = "rgba(150,45,75,.85)"; c.lineWidth = 1.6;
       c.beginPath();
-      c.moveTo(45.5, 2);
-      c.bezierCurveTo(51.5, 3, 52.5 + ts, 10, 49.5 + ts, 14.5);
-      c.bezierCurveTo(47 + ts, 16.8, 43 + ts, 14.2, 43.4, 8.5);
-      c.bezierCurveTo(43.7, 4.8, 44.2, 2.6, 45.5, 2);
+      c.moveTo(46.5, 1.8);
+      c.bezierCurveTo(52, 2.8, 53 + ts, 9.5, 50 + ts, 13.5);
+      c.bezierCurveTo(47.5 + ts, 15.6, 44 + ts, 13.2, 44.4, 8);
+      c.bezierCurveTo(44.7, 4.4, 45.2, 2.4, 46.5, 1.8);
       c.closePath(); c.fill(); c.stroke();
-      c.strokeStyle = "rgba(190,70,105,.8)"; c.lineWidth = 1.3;
-      c.beginPath(); c.moveTo(47.4, 4.4);
-      c.quadraticCurveTo(48 + ts * 0.7, 9.5, 46.6 + ts, 13.8); c.stroke();
-      c.fillStyle = "rgba(255,255,255,.55)";
-      c.beginPath(); c.ellipse(46.2, 7, 1.6, 2.6, 0.2, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = "rgba(190,70,105,.8)"; c.lineWidth = 1.2;
+      c.beginPath(); c.moveTo(48.2, 4);
+      c.quadraticCurveTo(48.6 + ts * 0.7, 9, 47.2 + ts, 12.8); c.stroke();
     }
 
-    // small cute nose
-    c.fillStyle = "#7a4630"; c.strokeStyle = outline; c.lineWidth = 2;
-    c.beginPath(); c.ellipse(60.5, -13.5, 5.4, 4.4, 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+    // nose
+    c.fillStyle = "#4a2a1a"; c.strokeStyle = outline; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(63, -13, 5.5, 4.5, 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
     c.fillStyle = "rgba(255,255,255,.8)";
-    c.beginPath(); c.ellipse(58.7, -15.2, 1.8, 1.2, -0.4, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.ellipse(61.2, -14.8, 1.8, 1.2, -0.4, 0, Math.PI * 2); c.fill();
 
-    // big rosy blush cheek
-    var blush = c.createRadialGradient(31, -5, 1, 31, -5, 8);
-    blush.addColorStop(0, "rgba(255,130,165,.85)");
-    blush.addColorStop(1, "rgba(255,130,165,0)");
-    c.fillStyle = blush;
-    c.beginPath(); c.ellipse(31, -5, 8.5, 5.5, -0.15, 0, Math.PI * 2); c.fill();
-
-    // HUGE glossy sparkling eye (dizzy spiral when sad/crashed)
-    if (mood === "sad") {
-      c.strokeStyle = outline; c.lineWidth = 2.4;
-      c.beginPath();
-      for (var a = 0; a < Math.PI * 5; a += 0.35) {
-        var rr2 = 0.6 + a * 0.95;
-        var px = 42 + Math.cos(a + phase * 2) * rr2;
-        var py = -23 + Math.sin(a + phase * 2) * rr2;
-        if (a === 0) c.moveTo(px, py); else c.lineTo(px, py);
-      }
-      c.stroke();
-      drawSparkle(c, 55, -34, 5, "rgba(255,213,79,.95)", phase * 1.5);
-      drawSparkle(c, 30, -36, 4, "rgba(255,213,79,.9)", -phase * 1.5);
-    } else {
-      var eyeRx = mood === "falling" ? 8 : 7.4;
-      var eyeRy = mood === "falling" ? 9.6 : 9;
-      c.fillStyle = "#3a2110"; c.strokeStyle = outline; c.lineWidth = 1.9;
-      c.beginPath(); c.ellipse(42, -23, eyeRx, eyeRy, 0, 0, Math.PI * 2); c.fill(); c.stroke();
-      c.fillStyle = "#9c5a24";
-      c.beginPath(); c.ellipse(42.8, -22, 4.6, 5.8, 0, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#1d1008";
-      c.beginPath(); c.arc(43.6, -22.6, 3.2, 0, Math.PI * 2); c.fill();
-      c.fillStyle = "#ffffff";
-      c.beginPath(); c.arc(46, -26.2, 2.6, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.arc(39.6, -18.6, 1.4, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.arc(47.2, -19.8, 0.9, 0, Math.PI * 2); c.fill();
-      // tiny eyelashes
-      c.strokeStyle = outline; c.lineWidth = 2.1;
-      c.beginPath();
-      c.moveTo(48.5, -29.5); c.lineTo(53, -33);
-      c.moveTo(44.5, -31.8); c.lineTo(47.5, -36);
-      c.moveTo(39.5, -31.5); c.lineTo(40.5, -36.2);
-      c.stroke();
-    }
-    // soft brow
-    c.strokeStyle = "rgba(122,69,23,.85)"; c.lineWidth = 2.4;
+    // big glossy eye
+    var eyeRx = mood === "falling" ? 6.2 : 5.6;
+    var eyeRy = mood === "falling" ? 7.4 : 6.8;
+    c.fillStyle = "#3a2110"; c.strokeStyle = outline; c.lineWidth = 1.8;
+    c.beginPath(); c.ellipse(42, -22, eyeRx, eyeRy, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#8a4f1e";
+    c.beginPath(); c.ellipse(42.6, -21.2, 3.4, 4.4, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#1d1008";
+    c.beginPath(); c.arc(43.2, -21.6, 2.4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#ffffff";
+    c.beginPath(); c.arc(44.8, -24.6, 2, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(40.4, -18.8, 1.1, 0, Math.PI * 2); c.fill();
+    // brow
+    c.strokeStyle = "rgba(122,69,23,.85)"; c.lineWidth = 2.3;
     c.beginPath();
-    if (mood === "sad") { c.moveTo(34, -34); c.quadraticCurveTo(42, -37, 50, -33); }
-    else { c.arc(42, -24.5, 10, Math.PI * 1.18, Math.PI * 1.82); }
+    if (mood === "sad") { c.moveTo(35, -31); c.quadraticCurveTo(42, -34.5, 49, -30.5); }
+    else { c.arc(42, -23.5, 8.5, Math.PI * 1.18, Math.PI * 1.82); }
     c.stroke();
 
     // red collar with round silver paw-print tag
     c.save();
-    c.translate(20, 4); c.rotate(0.5);
-    c.fillStyle = "#e02323"; c.strokeStyle = outline; c.lineWidth = 2.2;
-    rr(c, -4.2, -10.5, 8.4, 21, 3.6); c.fill(); c.stroke();
-    c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(-4.2, -10.5, 2.5, 21);
+    c.translate(19, 2); c.rotate(0.48);
+    c.fillStyle = "#d92323"; c.strokeStyle = outline; c.lineWidth = 2.1;
+    rr(c, -4, -11, 8, 22, 3.4); c.fill(); c.stroke();
+    c.fillStyle = "rgba(255,255,255,.35)"; c.fillRect(-4, -11, 2.4, 22);
     c.restore();
-    var tg = c.createRadialGradient(25.5, 12, 1, 27, 14, 6.5);
+    var tg = c.createRadialGradient(24.5, 11, 1, 26, 13, 6.5);
     tg.addColorStop(0, "#ffffff"); tg.addColorStop(1, "#aeb6c2");
     c.fillStyle = tg; c.strokeStyle = "#5f6875"; c.lineWidth = 1.9;
-    c.beginPath(); c.arc(27, 14, 6.4, 0, Math.PI * 2); c.fill(); c.stroke();
-    drawPaw(c, 27, 14.2, 3.5, "#b8860b", 0);
+    c.beginPath(); c.arc(26, 13, 6.2, 0, Math.PI * 2); c.fill(); c.stroke();
+    drawPaw(c, 26, 13.2, 3.4, "#b8860b", 0);
 
     c.restore();
   }
@@ -756,32 +659,75 @@
       pine(x, hillY(gy, base, amp, parallax, x) + 6 * K, h, color);
     }
   }
-  function drawPipe(x, y, w, h, isTop) {
+  // A wooden farm gate rising from the ground: two posts, horizontal
+  // rails and a diagonal brace. top is the top of the posts.
+  function drawGate(x, top, w) {
+    var gy = H - groundH, h = gy - top;
     if (h <= 0) return;
-    var capH = Math.min(32 * K, h), over = 3.5 * K;
-    var capY = isTop ? y + h - capH : y;
-    var bodyY = isTop ? y : y + capH;
-    var bodyH = h - capH;
-    function shade(px, pw) {
+    var postW = 13 * K, railH = 13 * K, ink = "#4a2c12";
+    // soft shadow where the gate meets the grass
+    ctx.fillStyle = "rgba(46,80,20,.32)";
+    ctx.beginPath();
+    ctx.ellipse(x + w / 2, gy + 5 * K, w * 0.56, 7 * K, 0, 0, Math.PI * 2);
+    ctx.fill();
+    function woodV(px, pw) {
       var g = ctx.createLinearGradient(px, 0, px + pw, 0);
-      g.addColorStop(0, "#3f9e14");
-      g.addColorStop(0.28, "#6fd62a");
-      g.addColorStop(0.48, "#a8ec5a");
-      g.addColorStop(0.72, "#6fd62a");
-      g.addColorStop(1, "#2f7d0e");
+      g.addColorStop(0, "#8a5a2b"); g.addColorStop(0.35, "#b57f42");
+      g.addColorStop(0.65, "#c98f4e"); g.addColorStop(1, "#7a4c20");
       return g;
     }
-    ctx.strokeStyle = "#1e5c10"; ctx.lineWidth = 3;
-    if (bodyH > 0) {
-      ctx.fillStyle = shade(x, w);
-      ctx.beginPath(); ctx.rect(x, bodyY, w, bodyH); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = "rgba(255,255,255,.32)";
-      ctx.fillRect(x + w * 0.3, bodyY, w * 0.14, bodyH);
+    function woodH(py, ph) {
+      var g = ctx.createLinearGradient(0, py, 0, py + ph);
+      g.addColorStop(0, "#d29c58"); g.addColorStop(0.5, "#b57f42");
+      g.addColorStop(1, "#8a5a2b");
+      return g;
     }
-    ctx.fillStyle = shade(x - over, w + over * 2);
-    ctx.beginPath(); ctx.rect(x - over, capY, w + over * 2, capH); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = "rgba(255,255,255,.32)";
-    ctx.fillRect(x - over + (w + over * 2) * 0.3, capY + 3, (w + over * 2) * 0.14, Math.max(0, capH - 6));
+    ctx.lineJoin = "round"; ctx.lineCap = "round";
+    // diagonal brace, behind the rails
+    ctx.strokeStyle = ink; ctx.lineWidth = 15 * K;
+    ctx.beginPath();
+    ctx.moveTo(x + postW, gy - 16 * K);
+    ctx.lineTo(x + w - postW, top + 20 * K);
+    ctx.stroke();
+    ctx.strokeStyle = "#a9743a"; ctx.lineWidth = 10.5 * K;
+    ctx.beginPath();
+    ctx.moveTo(x + postW, gy - 16 * K);
+    ctx.lineTo(x + w - postW, top + 20 * K);
+    ctx.stroke();
+    // horizontal rails
+    var rails = Math.max(3, Math.round(h / (48 * K)));
+    var railTop = top + 12 * K, railBot = gy - 20 * K;
+    ctx.strokeStyle = ink; ctx.lineWidth = 2.8;
+    for (var i = 0; i < rails; i++) {
+      var ry = rails === 1 ? railTop
+        : railTop + (railBot - railTop) * (i / (rails - 1)) - railH / 2;
+      ctx.fillStyle = woodH(ry, railH);
+      rr(ctx, x + 3 * K, ry, w - 6 * K, railH, 3 * K);
+      ctx.fill(); ctx.stroke();
+      // wood grain
+      ctx.strokeStyle = "rgba(90,54,20,.45)"; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x + 10 * K, ry + railH * 0.55);
+      ctx.quadraticCurveTo(x + w / 2, ry + railH * 0.4, x + w - 10 * K, ry + railH * 0.58);
+      ctx.stroke();
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.8;
+    }
+    // posts with rounded caps, planted in the ground
+    [x, x + w - postW].forEach(function (px) {
+      ctx.fillStyle = woodV(px, postW);
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.8;
+      rr(ctx, px, top, postW, h + 4, 4 * K);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#8a5a2b";
+      rr(ctx, px - 2.5 * K, top - 2 * K, postW + 5 * K, 10 * K, 4 * K);
+      ctx.fill(); ctx.stroke();
+      // nails where the rails meet the post
+      ctx.fillStyle = "#5f4632";
+      for (var n = 0; n < rails; n++) {
+        var ny = railTop + (railBot - railTop) * (rails === 1 ? 0 : n / (rails - 1));
+        ctx.beginPath(); ctx.arc(px + postW / 2, ny, 2.1 * K, 0, Math.PI * 2); ctx.fill();
+      }
+    });
   }
   function drawToken(t) {
     var bobY = Math.sin(time * 3.2 + t.seed) * 5 * K;
@@ -833,12 +779,9 @@
     // golden paw tokens
     tokens.forEach(drawToken);
 
-    // pipes
-    var pw = pipeWidth();
-    pipes.forEach(function (p) {
-      drawPipe(p.x, -4, pw, p.gapY - p.gap / 2 + 4, true);
-      drawPipe(p.x, p.gapY + p.gap / 2, pw, gy - (p.gapY + p.gap / 2) + 4, false);
-    });
+    // farm gates rising from the ground — no top section to fly under
+    var gw = gateWidth();
+    gates.forEach(function (p) { drawGate(p.x, p.top, gw); });
 
     // ground: scalloped grass strip over brown dirt
     ctx.fillStyle = "#8a5a2b";
@@ -897,37 +840,34 @@
   }
   function reset() {
     score = 0; newBest = false;
-    pipes = []; particles = []; tokens = []; floaters = [];
+    gates = []; particles = []; tokens = []; floaters = [];
     honey.y = groundY(); honey.vy = 0; honey.rot = 0;
     honey.grounded = true; honey.jumps = 0; honey.landTimer = 0;
     scoreEl.textContent = "0";
   }
-  function spawnPipe(x, first) {
-    var gy = H - groundH, gap = gapSize();
-    // Gap heights are set by how much jumping they ask for, measured up
-    // from a low gap Honey can simply run through along the floor:
-    //   0 = run through · ~80 = one jump · ~170 = double jump ·
-    //   ~260 = triple jump (a perfect double can just scrape through)
-    var lowY = gy - gap / 2 + 6 * K;
-    var offsets = [0, 0, 80, 80, 170, 170, 260];
-    var offset = first
-      ? (Math.random() < 0.5 ? 0 : 80)
-      : offsets[Math.floor(Math.random() * offsets.length)];
-    var y = lowY - (offset + (Math.random() * 2 - 1) * 20) * K;
-    // keep climbs between one pipe and the next within the same range
-    // as before, so the course rhythm is unchanged
-    var prev = pipes.length ? pipes[pipes.length - 1].gapY : lowY;
-    y = clamp(y, prev - 270 * K, prev + 330 * K);
-    y = clamp(y, gap / 2 + 54 * K, lowY);
-    pipes.push({ x: x, gapY: y, gap: gap, scored: false });
-    // golden paw prints: mostly in the gap itself, sometimes low
-    // between pipes for Honey to scoop up as she runs
-    var roll = Math.random();
-    if (roll < 0.42) {
-      tokens.push({ x: x + pipeWidth() / 2, y: y, seed: Math.random() * 10 });
-    } else if (roll < 0.62) {
+  function spawnGate(x, first) {
+    var gy = H - groundH;
+    // Gate heights ask for different amounts of jumping: a low gate is a
+    // single hop from the floor, the tallest need several ear-flaps.
+    // Roughly the same height variety the old obstacles had.
+    var heights = [80, 80, 120, 120, 170, 220, 265];
+    var hgt = first
+      ? (Math.random() < 0.5 ? 80 : 120)
+      : heights[Math.floor(Math.random() * heights.length)];
+    hgt += (Math.random() * 2 - 1) * 10;
+    if (gates.length) {
+      var prevH = (gy - gates[gates.length - 1].top) / K;
+      hgt = clamp(hgt, prevH - 165, prevH + 165);
+    }
+    hgt = clamp(hgt, 68, 275);
+    var top = gy - hgt * K;
+    gates.push({ x: x, top: top, scored: false });
+    // golden paw prints float above some gates as a bonus for clearing them
+    if (Math.random() < 0.5) {
       tokens.push({
-        x: x + pipeSpacing() / 2, y: gy - 52 * K, seed: Math.random() * 10
+        x: x + gateWidth() / 2,
+        y: Math.max(48 * K, top - 54 * K),
+        seed: Math.random() * 10
       });
     }
   }
@@ -937,11 +877,11 @@
     startScreen.classList.add("hide");
     overScreen.classList.remove("show");
     scoreEl.classList.add("show");
-    spawnPipe(W + 200 * K, true);
+    spawnGate(W + 200 * K, true);
     sfx.bark();
     jump(); // the starting tap is her first jump, up from the floor
     $("announcer").textContent =
-      "Go! Tap to jump from the floor, then keep tapping to flap her ears and fly.";
+      "Go! Tap to jump from the floor, then keep tapping to flap her ears and fly over the gates.";
   }
   function burst(x, y, n, tint, spread) {
     for (var i = 0; i < n; i++) {
@@ -952,7 +892,7 @@
         vy: 20 + Math.random() * 60,
         size: 5 + Math.random() * 5, rot: (Math.random() - 0.5) * 1.2,
         life: 0.55, maxLife: 0.55, tint: tint,
-        shape: Math.random() < 0.3 ? "heart" : Math.random() < 0.35 ? "sparkle" : "paw"
+        shape: "paw"
       });
     }
   }
@@ -982,7 +922,7 @@
     burst(honey.x - 6 * honey.scale, groundY() + 25 * honey.scale, 5, "214,178,130");
   }
   function crash() {
-    // only pipes crash Honey now — the floor is safe to land and run on
+    // only gates crash Honey now — the floor is safe to land and run on
     if (state !== "playing") return;
     sfx.crash();
     shake = reducedMotion.matches ? 0 : 13;
@@ -1080,16 +1020,16 @@
       honey.y += honey.vy * dt;
       var targetRot = honey.vy < 0 ? -0.3 : clamp((honey.vy / (820 * K)) * 0.85, 0, 0.75);
       honey.rot += (targetRot - honey.rot) * Math.min(1, dt * (honey.vy < 0 ? 14 : 6));
-      if (honey.y < 24 * honey.scale) { honey.y = 24 * honey.scale; honey.vy = Math.max(honey.vy, 0); }
+      if (honey.y < 36 * honey.scale) { honey.y = 36 * honey.scale; honey.vy = Math.max(honey.vy, 0); }
     }
 
-    var pw = pipeWidth();
-    pipes.forEach(function (p) { p.x -= speed() * dt; });
+    var gw = gateWidth();
+    gates.forEach(function (p) { p.x -= speed() * dt; });
     tokens.forEach(function (t) { t.x -= speed() * dt; });
-    if (pipes.length && pipes[pipes.length - 1].x < W - pipeSpacing()) {
-      spawnPipe(pipes[pipes.length - 1].x + pipeSpacing());
+    if (gates.length && gates[gates.length - 1].x < W - gateSpacing()) {
+      spawnGate(gates[gates.length - 1].x + gateSpacing());
     }
-    pipes = pipes.filter(function (p) { return p.x + pw > -30; });
+    gates = gates.filter(function (p) { return p.x + gw > -30; });
     tokens = tokens.filter(function (t) { return t.x > -50; });
 
     var cx = honey.x + 4 * honey.scale, cy = honey.y, r = 15.5 * K;
@@ -1108,21 +1048,21 @@
             vx: (Math.random() - 0.5) * 190, vy: (Math.random() - 0.7) * 190,
             size: 4 + Math.random() * 4, rot: (Math.random() - 0.5) * 1.4,
             life: 0.6, maxLife: 0.6,
-            shape: Math.random() < 0.4 ? "sparkle" : "heart"
+            shape: Math.random() < 0.4 ? "sparkle" : "paw"
           });
         }
       }
     }
-    for (var pi = 0; pi < pipes.length; pi++) {
-      var p = pipes[pi];
-      if (!p.scored && p.x + pw < honey.x - r) {
+    for (var pi = 0; pi < gates.length; pi++) {
+      var p = gates[pi];
+      if (!p.scored && p.x + gw < honey.x - r) {
         p.scored = true;
         addScore(1);
         sfx.score();
       }
-      var topH = p.gapY - p.gap / 2, botY = p.gapY + p.gap / 2;
-      var hitX = cx + r > p.x && cx - r < p.x + pw;
-      if (hitX && (cy - r < topH || cy + r > botY)) { crash(); return; }
+      // crash only into the gate itself; flying over the top is clear
+      var hitX = cx + r > p.x && cx - r < p.x + gw;
+      if (hitX && cy + r > p.top) { crash(); return; }
     }
     // landing on the floor is safe: she keeps running
     if (!honey.grounded && honey.vy >= 0 && honey.y >= groundY()) land();
@@ -1136,9 +1076,7 @@
     drawScene();
     particles.forEach(function (p) {
       var alpha = (0.95 * p.life / p.maxLife).toFixed(3);
-      if (p.shape === "heart") {
-        drawHeart(ctx, p.x, p.y, p.size * 1.15, "rgba(255,110,160," + alpha + ")", p.rot);
-      } else if (p.shape === "sparkle") {
+      if (p.shape === "sparkle") {
         drawSparkle(ctx, p.x, p.y, p.size * 1.05, "rgba(255,213,79," + alpha + ")", p.rot);
       } else {
         drawPaw(ctx, p.x, p.y, p.size,
