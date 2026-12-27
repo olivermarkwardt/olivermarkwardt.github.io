@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="HONEY – THE VIZSLADOR: Honey runs along the floor — tap, click or press space to jump, then keep tapping to flap her ears and fly over the farm gates." />
+<meta name="description" content="HONEY – THE VIZSLADOR: Honey runs along the floor — tap, click or press space to jump, keep tapping to flap her ears and fly over the farm gates, and dodge the bees, frisbees, tennis balls and squirrels in the sky." />
 <link rel="icon" href="data:," />
 <title>HONEY – THE VIZSLADOR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -183,8 +183,8 @@
 <body>
 <div id="wrap">
   <h1 class="sr-only">HONEY – THE VIZSLADOR</h1>
-  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe. Jump and flap over the farm gates and catch golden paw prints for a bonus point. Press M to mute.</p>
-  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, and keep tapping to flap her ears and fly over the gates."></canvas>
+  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe, and running along it is a good way to duck under sky obstacles. Jump and flap over the farm gates, dodge the angry bees, frisbees, tennis balls and squirrels in the sky, and catch golden paw prints for a bonus point. Press M to mute.</p>
+  <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, keep tapping to flap her ears and fly over the gates, and dodge the bees, frisbees, tennis balls and squirrels in the sky."></canvas>
 
   <div id="score" aria-hidden="true">0</div>
 
@@ -206,7 +206,7 @@
     <h1 class="title">HONEY</h1>
     <p class="subtitle">THE VIZSLADOR</p>
     <p class="bestLine" id="bestLine"></p>
-    <p class="howTo">Tap to jump from the floor!<br />Keep tapping to flap her ears<br />and <strong>fly</strong> over the gates.</p>
+    <p class="howTo">Tap to jump from the floor!<br />Keep tapping to flap her ears and <strong>fly</strong> over the gates.<br />Dodge the bees, frisbees and squirrels in the sky!</p>
     <div class="tapPrompt">TAP TO PLAY
       <span class="tab" aria-hidden="true">
         <svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg>
@@ -272,9 +272,15 @@
      Honey runs along the floor. Tap / click / Space makes her jump from
      the floor with a big ear-flap; keep tapping in the air to flap her
      ears again and again and keep flying, with no jump limit. Landing
-     back on the floor is safe — she just keeps running. Jump and flap
-     over the wooden farm gates, catching golden paw prints floating
-     bonus point. Honey is drawn on canvas to match her artwork — warm
+     back on the floor is safe — she just keeps running, which is also
+     how she ducks under low sky obstacles. Jump and flap over the
+     wooden farm gates (spaced well apart, so she gets a good run
+     between them), dodge the angry bees, spinning frisbees, tennis
+     balls and squirrels on branches that appear midway between gates
+     — never lined up with a gate, so there is always a fair route
+     over, under or between — and catch golden paw prints floating
+     above some gates for a bonus point. Honey is drawn on canvas to
+     match her artwork — warm
      golden-brown coat, lighter muzzle and belly, long floppy ear, big
      glossy eye, open smiling mouth with tongue out, red collar with a
      round silver paw-print tag, legs stretched in a leaping pose, and
@@ -295,14 +301,17 @@
   // ---------- state ----------
   var state = "ready"; // ready | playing | falling | over
   var score = 0, best = 0, newBest = false;
-  var gates = [], particles = [], clouds = [], tokens = [], floaters = [];
+  var gates = [], particles = [], clouds = [], tokens = [], floaters = [], skyObs = [];
+  var lastSkyType = "", lastCrash = "gate";
   var scroll = 0, shake = 0, flash = 0, time = 0, overAt = 0;
   var honey = { x: 0, y: 0, vy: 0, rot: 0, phase: 0, scale: 1, leaping: 0, earTimer: 0,
     grounded: true, jumps: 0, landTimer: 0 };
 
   function speed() { return (168 + Math.min(64, score * 2)) * K; }
   function gateWidth() { return 118 * K; }
-  function gateSpacing() { return Math.max(302, 338 - score * 0.8) * K; }
+  // Gates are spaced well apart so Honey can land and run along the
+  // floor for a good stretch between obstacles.
+  function gateSpacing() { return Math.max(398, 438 - score * 1.0) * K; }
   // Honey's centre height when her paws are on the floor
   function groundY() { return H - groundH - 27 * honey.scale; }
 
@@ -372,6 +381,13 @@
     score: function () { tone(880, 880, 0.09, "sine", 0.14); tone(1318, 1318, 0.16, "sine", 0.14, 0.08); },
     token: function () { tone(1175, 1175, 0.08, "sine", 0.14); tone(1568, 1568, 0.18, "sine", 0.14, 0.07); },
     crash: function () { noiseBurst(0.28, 0.32, 500); tone(160, 45, 0.32, "triangle", 0.28); },
+    buzz: function () { // angry bee approaching
+      for (var i = 0; i < 6; i++) tone(i % 2 ? 196 : 172, i % 2 ? 172 : 196, 0.07, "sawtooth", 0.035, i * 0.07);
+    },
+    whoosh: function () { noiseBurst(0.2, 0.07, 1100); }, // frisbee spinning past
+    chatter: function () { // squirrel scolding her
+      for (var i = 0; i < 3; i++) tone(980, 760, 0.05, "square", 0.025, i * 0.08);
+    },
     fanfare: function () {
       [523, 659, 784, 1046].forEach(function (f, i) { tone(f, f, 0.18, "triangle", 0.15, i * 0.11); });
     }
@@ -729,6 +745,210 @@
       }
     });
   }
+  // ---- dog-related sky obstacles, same chunky cartoon style ----
+  function drawBee(ob) {
+    var c = ctx;
+    c.save(); c.translate(ob.x, ob.y); c.scale(K, K);
+    c.lineJoin = "round"; c.lineCap = "round";
+    // buzz arcs
+    c.strokeStyle = "rgba(64,32,10,.35)"; c.lineWidth = 2.2;
+    var ba = 0.5 + Math.sin(time * 18 + ob.phase) * 0.18;
+    c.beginPath(); c.arc(0, 0, 40, -ba - 0.5, -ba + 0.5); c.stroke();
+    c.beginPath(); c.arc(0, 0, 40, Math.PI - ba - 0.4, Math.PI - ba + 0.4); c.stroke();
+    // fluttering wings
+    var fl = Math.sin(time * 44 + ob.phase) * 0.45;
+    c.fillStyle = "rgba(255,255,255,.78)"; c.strokeStyle = "rgba(64,32,10,.55)"; c.lineWidth = 2;
+    c.save(); c.translate(-4, -20); c.rotate(-0.55 + fl);
+    c.beginPath(); c.ellipse(-9, 0, 19, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+    c.save(); c.translate(12, -19); c.rotate(0.35 - fl);
+    c.beginPath(); c.ellipse(8, 0, 15, 7, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+    // stinger, behind her (she faces Honey, to the left)
+    c.fillStyle = "#40200a";
+    c.beginPath(); c.moveTo(26, -5); c.lineTo(43, 1); c.lineTo(26, 8); c.closePath(); c.fill();
+    // dangling legs
+    c.strokeStyle = "#40200a"; c.lineWidth = 3;
+    [-12, 2, 15].forEach(function (lx) {
+      c.beginPath(); c.moveTo(lx, 19); c.quadraticCurveTo(lx - 3, 27, lx - 7, 29); c.stroke();
+    });
+    // stripy body
+    var g = c.createLinearGradient(0, -23, 0, 23);
+    g.addColorStop(0, "#ffe259"); g.addColorStop(0.6, "#ffc53d"); g.addColorStop(1, "#f59a1d");
+    c.save();
+    c.beginPath(); c.ellipse(0, 0, 30, 23, 0, 0, Math.PI * 2); c.clip();
+    c.fillStyle = g; c.fillRect(-31, -24, 62, 48);
+    c.fillStyle = "#40200a";
+    c.save(); c.rotate(0.12); c.fillRect(1, -26, 10, 52); c.fillRect(17, -26, 9, 52); c.restore();
+    c.restore();
+    c.strokeStyle = "#40200a"; c.lineWidth = 2.8;
+    c.beginPath(); c.ellipse(0, 0, 30, 23, 0, 0, Math.PI * 2); c.stroke();
+    // antennae
+    c.lineWidth = 2.6;
+    c.beginPath(); c.moveTo(-13, -19); c.quadraticCurveTo(-19, -29, -25, -31); c.stroke();
+    c.beginPath(); c.moveTo(-2, -22); c.quadraticCurveTo(-3, -32, -7, -36); c.stroke();
+    c.fillStyle = "#40200a";
+    c.beginPath(); c.arc(-26, -31, 3.6, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(-8, -37, 3.6, 0, Math.PI * 2); c.fill();
+    // angry face
+    c.fillStyle = "#fff"; c.strokeStyle = "#40200a"; c.lineWidth = 2.2;
+    c.beginPath(); c.ellipse(-16, -5, 7.5, 8.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#40200a";
+    c.beginPath(); c.arc(-19, -4, 3.2, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#40200a"; c.lineWidth = 3.6;
+    c.beginPath(); c.moveTo(-26, -17); c.lineTo(-8, -11); c.stroke(); // cross brow
+    c.fillStyle = "rgba(240,90,60,.55)";
+    c.beginPath(); c.ellipse(-23, 5, 5, 3.6, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "#40200a"; c.lineWidth = 2.6;
+    c.beginPath(); c.moveTo(-23, 12); c.quadraticCurveTo(-17, 7, -11, 12); c.stroke(); // frown
+    c.restore();
+  }
+  function drawFrisbee(ob) {
+    var c = ctx;
+    c.save(); c.translate(ob.x, ob.y); c.scale(K, K);
+    c.lineJoin = "round"; c.lineCap = "round";
+    // motion lines trailing behind
+    c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3;
+    [-9, 0, 9].forEach(function (my, i) {
+      c.beginPath(); c.moveTo(44 + i * 4, my); c.lineTo(64 + i * 6, my); c.stroke();
+    });
+    c.rotate(Math.sin(time * 3 + ob.phase) * 0.16);
+    var g = c.createLinearGradient(0, -15, 0, 15);
+    g.addColorStop(0, "#ff8a70"); g.addColorStop(0.55, "#f2493a"); g.addColorStop(1, "#c81e1e");
+    c.fillStyle = g; c.strokeStyle = "#40200a"; c.lineWidth = 2.8;
+    c.beginPath(); c.ellipse(0, 0, 37, 14.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#ff7b6b"; c.strokeStyle = "rgba(120,20,20,.65)"; c.lineWidth = 2;
+    c.beginPath(); c.ellipse(0, -1.5, 27, 9.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    // spinning dashes around the rim
+    c.strokeStyle = "rgba(255,255,255,.9)"; c.lineWidth = 3;
+    for (var i = 0; i < 3; i++) {
+      var a = time * 7 + ob.phase + i * (Math.PI * 2 / 3);
+      c.beginPath(); c.ellipse(0, 0, 32, 12, 0, a, a + 0.7); c.stroke();
+    }
+    drawPaw(c, 0, 0.5, 7.5, "rgba(255,248,234,.95)", 0);
+    c.restore();
+  }
+  function drawTennisBall(ob) {
+    var c = ctx;
+    c.save(); c.translate(ob.x, ob.y); c.scale(K, K);
+    c.lineJoin = "round"; c.lineCap = "round";
+    c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 3;
+    [-8, 2].forEach(function (my, i) {
+      c.beginPath(); c.moveTo(30 + i * 5, my); c.lineTo(48 + i * 7, my); c.stroke();
+    });
+    var g = c.createRadialGradient(-7, -8, 4, 0, 0, 23);
+    g.addColorStop(0, "#eef79a"); g.addColorStop(0.6, "#cfe04a"); g.addColorStop(1, "#93b81e");
+    c.save();
+    c.beginPath(); c.arc(0, 0, 22, 0, Math.PI * 2); c.clip();
+    c.fillStyle = g; c.fillRect(-23, -23, 46, 46);
+    // curved white seams, rolling as it flies
+    c.rotate(time * 2 + ob.phase);
+    c.strokeStyle = "#fffbe8"; c.lineWidth = 4.4;
+    c.beginPath(); c.arc(-27, 0, 25, -1.05, 1.05); c.stroke();
+    c.beginPath(); c.arc(27, 0, 25, Math.PI - 1.05, Math.PI + 1.05); c.stroke();
+    c.restore();
+    c.strokeStyle = "#40200a"; c.lineWidth = 2.8;
+    c.beginPath(); c.arc(0, 0, 22, 0, Math.PI * 2); c.stroke();
+    c.fillStyle = "rgba(255,255,255,.75)";
+    c.beginPath(); c.ellipse(-8, -11, 6, 3.6, -0.6, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+  function drawSquirrel(ob) {
+    var c = ctx;
+    c.save(); c.translate(ob.x, ob.y); c.scale(K, K);
+    c.lineJoin = "round"; c.lineCap = "round";
+    var ink = "#40200a", fur = "#b06a26", furHi = "#cd8438", cream = "#f2d3a7";
+    // leafy clusters at the ends of the branch
+    [[-54, 6], [-44, -4], [52, 0], [42, -9]].forEach(function (p, i) {
+      c.fillStyle = i % 2 ? "#4da32c" : "#63c92e"; c.strokeStyle = ink; c.lineWidth = 2.2;
+      c.beginPath(); c.ellipse(p[0], p[1], 13, 9, i * 0.7, 0, Math.PI * 2); c.fill(); c.stroke();
+    });
+    // big bushy tail curling up behind
+    var wagT = Math.sin(time * 3.4 + ob.phase) * 3;
+    c.fillStyle = fur; c.strokeStyle = ink; c.lineWidth = 2.8;
+    c.beginPath();
+    c.moveTo(14, 18);
+    c.bezierCurveTo(40, 10, 52 + wagT, -16, 44 + wagT, -40);
+    c.bezierCurveTo(38 + wagT, -56, 18, -54, 14, -38);
+    c.bezierCurveTo(10, -20, 8, 2, 14, 18);
+    c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(122,69,23,.7)"; c.lineWidth = 2.4;
+    c.beginPath(); c.moveTo(24, 8); c.quadraticCurveTo(38 + wagT, -14, 32 + wagT, -38); c.stroke();
+    // branch she is sitting on
+    var bg = c.createLinearGradient(0, 12, 0, 28);
+    bg.addColorStop(0, "#b57f42"); bg.addColorStop(1, "#7a4c20");
+    c.fillStyle = bg; c.strokeStyle = ink; c.lineWidth = 2.8;
+    c.beginPath();
+    c.moveTo(-60, 16);
+    c.quadraticCurveTo(0, 10, 60, 14);
+    c.quadraticCurveTo(62, 22, 54, 24);
+    c.quadraticCurveTo(0, 28, -54, 25);
+    c.quadraticCurveTo(-62, 22, -60, 16);
+    c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = "rgba(90,54,20,.55)"; c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(-46, 20); c.quadraticCurveTo(0, 16, 46, 19); c.stroke();
+    // acorns dangling from the branch
+    [[-38, 0], [44, 1]].forEach(function (p) {
+      c.strokeStyle = ink; c.lineWidth = 1.8;
+      c.beginPath(); c.moveTo(p[0], 25); c.lineTo(p[0], 31); c.stroke();
+      c.fillStyle = "#d29c58"; c.strokeStyle = ink; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(p[0], 37, 5, 6.5, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.fillStyle = "#7a4c20";
+      c.beginPath(); c.ellipse(p[0], 32.5, 5.6, 3.2, 0, Math.PI, Math.PI * 2); c.fill(); c.stroke();
+    });
+    // body, sitting up and facing Honey (to the left)
+    var bodyG = c.createLinearGradient(0, -26, 0, 20);
+    bodyG.addColorStop(0, furHi); bodyG.addColorStop(1, fur);
+    c.fillStyle = bodyG; c.strokeStyle = ink; c.lineWidth = 2.8;
+    c.beginPath(); c.ellipse(2, -2, 20, 24, -0.12, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = cream;
+    c.beginPath(); c.ellipse(-5, 4, 11, 16, -0.1, 0, Math.PI * 2); c.fill();
+    // feet gripping the branch
+    c.fillStyle = fur; c.strokeStyle = ink; c.lineWidth = 2.4;
+    c.beginPath(); c.ellipse(-13, 19, 10, 5, 0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(15, 19, 10, 5, -0.1, 0, Math.PI * 2); c.fill(); c.stroke();
+    // head with tufty ears
+    c.fillStyle = fur; c.strokeStyle = ink; c.lineWidth = 2.6;
+    [[-23, -42], [-5, -46]].forEach(function (p) {
+      c.beginPath();
+      c.moveTo(p[0] - 6, p[1] + 10); c.lineTo(p[0], p[1] - 6); c.lineTo(p[0] + 7, p[1] + 9);
+      c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = ink; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(p[0], p[1] - 6); c.lineTo(p[0] - 2, p[1] - 13); c.stroke();
+      c.lineWidth = 2.6;
+    });
+    c.fillStyle = bodyG;
+    c.beginPath(); c.arc(-12, -30, 17, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = cream;
+    c.beginPath(); c.ellipse(-20, -23, 10, 7.5, 0.15, 0, Math.PI * 2); c.fill();
+    // cheeky scolding face
+    c.fillStyle = "#3a2110";
+    c.beginPath(); c.ellipse(-18, -33, 4.6, 5.6, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#fff";
+    c.beginPath(); c.arc(-16.6, -35.4, 1.7, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = ink; c.lineWidth = 3;
+    c.beginPath(); c.moveTo(-25, -41); c.lineTo(-12, -37.5); c.stroke();
+    c.fillStyle = "#4a2a1a";
+    c.beginPath(); c.ellipse(-29, -27, 4, 3.2, 0.2, 0, Math.PI * 2); c.fill();
+    c.fillStyle = "#fff"; c.strokeStyle = ink; c.lineWidth = 1.6;
+    rr(c, -25, -19, 6, 6, 1.5); c.fill(); c.stroke(); // one big tooth
+    // paws clutching an acorn
+    c.fillStyle = "#d29c58"; c.strokeStyle = ink; c.lineWidth = 2.2;
+    c.beginPath(); c.ellipse(-21, -7, 6.5, 8, 0.2, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = "#7a4c20";
+    c.beginPath(); c.ellipse(-22, -13, 7, 4, 0.2, Math.PI, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = fur;
+    c.beginPath(); c.ellipse(-14, -9, 6, 4.6, -0.5, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(-27, -4, 5.4, 4.2, 0.6, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  }
+  function drawSkyObstacle(ob) {
+    if (ob.type === "bee") drawBee(ob);
+    else if (ob.type === "frisbee") drawFrisbee(ob);
+    else if (ob.type === "tennis") drawTennisBall(ob);
+    else drawSquirrel(ob);
+  }
+  function skyObstacleY(ob) {
+    return ob.baseY + Math.sin(time * ob.bobFreq + ob.phase) * ob.bobAmp * K;
+  }
   function drawToken(t) {
     var bobY = Math.sin(time * 3.2 + t.seed) * 5 * K;
     var r = 17 * K, x = t.x, y = t.y + bobY;
@@ -782,6 +1002,19 @@
     // farm gates rising from the ground — no top section to fly under
     var gw = gateWidth();
     gates.forEach(function (p) { drawGate(p.x, p.top, gw); });
+
+    // dog-related obstacles in the sky, between the gates
+    skyObs.forEach(drawSkyObstacle);
+    if (state === "ready") {
+      // a preview of what's waiting in the sky, flanking TAP TO PLAY
+      drawSkyObstacle({ type: "frisbee", x: W * 0.14, phase: 1.3,
+        y: H * 0.485 + Math.sin(time * 2.6 + 1.3) * 8 * K });
+      drawSkyObstacle({ type: "tennis", x: W * 0.86, phase: 2.2,
+        y: H * 0.485 + Math.sin(time * 3.4 + 2.2) * 12 * K });
+      drawSkyObstacle({ type: "squirrel", x: W * 0.14, phase: 0.7, y: H * 0.66 });
+      drawSkyObstacle({ type: "bee", x: W * 0.87, phase: 4.1,
+        y: H * 0.67 + Math.sin(time * 5.2 + 4.1) * 11 * K });
+    }
 
     // ground: scalloped grass strip over brown dirt
     ctx.fillStyle = "#8a5a2b";
@@ -840,10 +1073,48 @@
   }
   function reset() {
     score = 0; newBest = false;
-    gates = []; particles = []; tokens = []; floaters = [];
+    gates = []; particles = []; tokens = []; floaters = []; skyObs = [];
+    lastSkyType = ""; lastCrash = "gate";
     honey.y = groundY(); honey.vy = 0; honey.rot = 0;
     honey.grounded = true; honey.jumps = 0; honey.landTimer = 0;
     scoreEl.textContent = "0";
+  }
+  // One sky obstacle midway between two gates. Its height lane is
+  // picked against the neighbouring gate heights so there is always a
+  // fair route: low ones she runs underneath on the floor, high ones
+  // she flies beneath, mid ones she can weave either way. A low
+  // obstacle never follows a tall gate (no time to drop back down),
+  // and a squirrel's branch never sits in the high lane.
+  function spawnSkyObstacle(prev, next) {
+    if (Math.random() > 0.68 + Math.min(0.14, score * 0.008)) return;
+    var gy = H - groundH;
+    var x = prev.x + (next.x - prev.x) * (0.46 + Math.random() * 0.08);
+    if (x < W + 60 * K) return; // never pop in on screen (e.g. after a resize)
+    var types = ["bee", "frisbee", "tennis", "squirrel", "bee", "frisbee", "squirrel"];
+    var type = types[Math.floor(Math.random() * types.length)];
+    if (type === lastSkyType) type = types[(types.indexOf(type) + 3) % types.length];
+    lastSkyType = type;
+    var prevH = (gy - prev.top) / K, nextH = (gy - next.top) / K;
+    var lanes = (prevH > 215 || nextH > 235)
+      ? ["mid", "mid", "high"]
+      : ["low", "low", "mid", "mid", "high"];
+    var lane = lanes[Math.floor(Math.random() * lanes.length)];
+    if (type === "squirrel" && lane === "high") lane = "mid";
+    var laneH = lane === "low" ? 158 + Math.random() * 22
+      : lane === "mid" ? 222 + Math.random() * 26
+      : 300 + Math.random() * 34;
+    var bob = type === "bee" ? { amp: 13, freq: 5.2 }
+      : type === "frisbee" ? { amp: 9, freq: 2.6 }
+      : type === "tennis" ? { amp: 15, freq: 3.4 }
+      : { amp: 0, freq: 0 }; // the squirrel's branch stays put
+    var ob = {
+      type: type, x: x,
+      baseY: clamp(gy - laneH * K, 66 * K, gy - 128 * K),
+      y: 0, phase: Math.random() * 10,
+      bobAmp: bob.amp, bobFreq: bob.freq, warned: false
+    };
+    ob.y = skyObstacleY(ob);
+    skyObs.push(ob);
   }
   function spawnGate(x, first) {
     var gy = H - groundH;
@@ -861,7 +1132,12 @@
     }
     hgt = clamp(hgt, 68, 275);
     var top = gy - hgt * K;
+    var prev = gates.length ? gates[gates.length - 1] : null;
     gates.push({ x: x, top: top, scored: false });
+    // From the third gate on, most gaps between gates also hold one
+    // sky obstacle, midway between them so it never lines up with a
+    // gate into an impossible wall.
+    if (prev && gates.length > 2) spawnSkyObstacle(prev, gates[gates.length - 1]);
     // golden paw prints float above some gates as a bonus for clearing them
     if (Math.random() < 0.5) {
       tokens.push({
@@ -881,7 +1157,7 @@
     sfx.bark();
     jump(); // the starting tap is her first jump, up from the floor
     $("announcer").textContent =
-      "Go! Tap to jump from the floor, then keep tapping to flap her ears and fly over the gates.";
+      "Go! Tap to jump from the floor, keep tapping to flap her ears and fly over the gates, and dodge the bees, frisbees, tennis balls and squirrels in the sky.";
   }
   function burst(x, y, n, tint, spread) {
     for (var i = 0; i < n; i++) {
@@ -921,9 +1197,10 @@
     sfx.land();
     burst(honey.x - 6 * honey.scale, groundY() + 25 * honey.scale, 5, "214,178,130");
   }
-  function crash() {
-    // only gates crash Honey now — the floor is safe to land and run on
+  function crash(kind) {
+    // gates and sky obstacles crash Honey — the floor is safe to land and run on
     if (state !== "playing") return;
+    lastCrash = kind || "gate";
     sfx.crash();
     shake = reducedMotion.matches ? 0 : 13;
     flash = 0.55;
@@ -950,6 +1227,10 @@
     $("bestScore").textContent = best;
     $("newBest").classList.toggle("show", newBest);
     $("honeyMessage").textContent = newBest ? "New personal best — good girl, Honey!"
+      : lastCrash === "bee" ? "Ouch! Mind the angry bees, Honey!"
+      : lastCrash === "frisbee" ? "Bonk! Watch out for frisbees!"
+      : lastCrash === "tennis" ? "Bonk! Mind the tennis balls!"
+      : lastCrash === "squirrel" ? "That squirrel got you, Honey!"
       : score >= 20 ? "Good girl, Honey!"
       : score >= 10 ? "Lovely flying, Honey!"
       : "Oh Honey! Let's try again!";
@@ -1026,11 +1307,25 @@
     var gw = gateWidth();
     gates.forEach(function (p) { p.x -= speed() * dt; });
     tokens.forEach(function (t) { t.x -= speed() * dt; });
-    if (gates.length && gates[gates.length - 1].x < W - gateSpacing()) {
+    skyObs.forEach(function (ob) {
+      ob.x -= speed() * dt;
+      ob.y = skyObstacleY(ob);
+      // a little warning as each one comes into view
+      if (!ob.warned && ob.x < W - 30 * K && ob.x > honey.x) {
+        ob.warned = true;
+        if (ob.type === "bee") sfx.buzz();
+        else if (ob.type === "frisbee") sfx.whoosh();
+        else if (ob.type === "squirrel") sfx.chatter();
+      }
+    });
+    // Keep the next gate (and the sky obstacle before it) queued well
+    // off screen, so nothing ever pops into view.
+    while (gates.length && gates[gates.length - 1].x < W + gateSpacing()) {
       spawnGate(gates[gates.length - 1].x + gateSpacing());
     }
     gates = gates.filter(function (p) { return p.x + gw > -30; });
     tokens = tokens.filter(function (t) { return t.x > -50; });
+    skyObs = skyObs.filter(function (ob) { return ob.x > -90 * K; });
 
     var cx = honey.x + 4 * honey.scale, cy = honey.y, r = 15.5 * K;
     // golden paw bonus
@@ -1062,7 +1357,25 @@
       }
       // crash only into the gate itself; flying over the top is clear
       var hitX = cx + r > p.x && cx - r < p.x + gw;
-      if (hitX && cy + r > p.top) { crash(); return; }
+      if (hitX && cy + r > p.top) { crash("gate"); return; }
+    }
+    // sky obstacles crash her too — run under them, fly under the high
+    // ones, or weave over the mid ones
+    for (var si = 0; si < skyObs.length; si++) {
+      var ob = skyObs[si], hit = false;
+      var odx = cx - ob.x, ody = cy - ob.y;
+      if (ob.type === "bee" || ob.type === "tennis") {
+        var orad = r + (ob.type === "bee" ? 19 : 20) * K;
+        hit = odx * odx + ody * ody < orad * orad;
+      } else if (ob.type === "frisbee") {
+        var ex = odx / (33 * K + r * 0.65), ey = ody / (13 * K + r * 0.65);
+        hit = ex * ex + ey * ey < 1;
+      } else { // squirrel on her branch: a forgiving rounded box
+        var qx = clamp(cx, ob.x - 46 * K, ob.x + 46 * K);
+        var qy = clamp(cy, ob.y - 40 * K, ob.y + 20 * K);
+        hit = (cx - qx) * (cx - qx) + (cy - qy) * (cy - qy) < r * r;
+      }
+      if (hit) { crash(ob.type); return; }
     }
     // landing on the floor is safe: she keeps running
     if (!honey.grounded && honey.vy >= 0 && honey.y >= groundY()) land();
