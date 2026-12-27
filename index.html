@@ -41,16 +41,21 @@
   @keyframes pop{40%{transform:translateX(-50%) scale(1.22)}}
 
 
-  #muteBtn{
-    position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;z-index:20;
+  #muteBtn,#musicBtn{
+    position:absolute;top:max(12px,env(safe-area-inset-top,0px));z-index:20;
     width:48px;height:48px;border-radius:14px;border:3px solid var(--ink);
     background:var(--btn-grad);color:#5b3410;display:grid;place-items:center;padding:0;
     box-shadow:0 4px 0 rgba(64,32,10,.55);
   }
-  #muteBtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(64,32,10,.55)}
-  #muteBtn svg{width:24px;height:24px}
+  #muteBtn{right:12px}
+  #musicBtn{left:12px}
+  #muteBtn:active,#musicBtn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(64,32,10,.55)}
+  #muteBtn svg,#musicBtn svg{width:24px;height:24px}
   #muteBtn .waves{display:block}#muteBtn .slash{display:none}
   #muteBtn.muted .waves{display:none}#muteBtn.muted .slash{display:block}
+  #musicBtn .slash{display:none}
+  #musicBtn.off .slash{display:block}
+  #musicBtn.off .note{opacity:.45}
 
   /* ---- start screen ---- */
   #startScreen{
@@ -93,6 +98,13 @@
     font-weight:600;font-size:clamp(15px,4.2vw,18px);line-height:1.35;color:#5b3410;
   }
   .howTo strong{color:#d92323}
+  .songTitle{
+    margin:12px 0 0;padding:5px 14px;border-radius:999px;
+    background:rgba(64,32,10,.55);color:#ffe9b8;
+    font-weight:600;font-size:13.5px;letter-spacing:.05em;
+    text-shadow:0 1px 0 rgba(0,0,0,.4);
+  }
+  .songTitle .note{color:#ffd23e}
   .tapPrompt{
     position:relative;margin-top:auto;margin-bottom:25vh;
     padding:16px 44px 15px;border-radius:20px;
@@ -183,11 +195,22 @@
 <body>
 <div id="wrap">
   <h1 class="sr-only">HONEY – THE VIZSLADOR</h1>
-  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe, and running along it is a good way to duck under sky obstacles. Jump and flap over the farm gates, dodge the angry bees, frisbees, tennis balls and squirrels in the sky, and catch golden paw prints for a bonus point. Press M to mute.</p>
+  <p class="sr-only">Honey runs along the floor. Tap, click, or press space to make her jump from the floor, then keep tapping to flap her ears and keep flying. Landing back on the floor is safe, and running along it is a good way to duck under sky obstacles. Jump and flap over the farm gates, dodge the angry bees, frisbees, tennis balls and squirrels in the sky, and catch golden paw prints for a bonus point. Press M to mute sound effects, N to turn the music on or off.</p>
   <canvas id="game" aria-label="HONEY – THE VIZSLADOR game canvas. Tap, click, or press space to make Honey jump from the floor, keep tapping to flap her ears and fly over the gates, and dodge the bees, frisbees, tennis balls and squirrels in the sky."></canvas>
 
   <div id="score" aria-hidden="true">0</div>
 
+
+  <button id="musicBtn" type="button" aria-label="Turn music off" aria-pressed="true" title="Music: Honey the Vizslador">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <g class="note">
+        <path d="M9 18V6l10-2v11"></path>
+        <circle cx="6.5" cy="18" r="2.8" fill="currentColor" stroke="none"></circle>
+        <circle cx="16.5" cy="15" r="2.8" fill="currentColor" stroke="none"></circle>
+      </g>
+      <path class="slash" d="M4 4l16 16"></path>
+    </svg>
+  </button>
 
   <button id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -207,6 +230,7 @@
     <p class="subtitle">THE VIZSLADOR</p>
     <p class="bestLine" id="bestLine"></p>
     <p class="howTo">Tap to jump from the floor!<br />Keep tapping to flap her ears and <strong>fly</strong> over the gates.<br />Dodge the bees, frisbees and squirrels in the sky!</p>
+    <p class="songTitle"><span class="note" aria-hidden="true">&#9834;</span> &ldquo;Honey the Vizslador&rdquo;</p>
     <div class="tapPrompt">TAP TO PLAY
       <span class="tab" aria-hidden="true">
         <svg viewBox="0 0 100 100"><ellipse cx="50" cy="66" rx="24" ry="19"/><ellipse cx="18" cy="42" rx="11" ry="15" transform="rotate(-18 18 42)"/><ellipse cx="39" cy="28" rx="11" ry="16" transform="rotate(-6 39 28)"/><ellipse cx="62" cy="28" rx="11" ry="16" transform="rotate(6 62 28)"/><ellipse cx="83" cy="42" rx="11" ry="15" transform="rotate(18 83 42)"/></svg>
@@ -394,6 +418,236 @@
       [523, 659, 784, 1046].forEach(function (f, i) { tone(f, f, 0.18, "triangle", 0.15, i * 0.11); });
     }
   };
+
+  /* ---------- soundtrack: "Honey the Vizslador" ----------
+     An original song written for Honey, synthesised live with Web
+     Audio — no audio files, so it stays free to host anywhere.
+     Cheerful folk-pop in G major at 132 bpm: an 8-bar verse, then a
+     bigger 8-bar chorus with the singalong hook (B–D–G, "Hon-ey,
+     Hon-ey, flap those ears and fly!"), then it loops seamlessly
+     back to the verse. Harmonica-ish lead, banjo-ish plucked chord
+     notes, a simple boom-chick bass line, and light kick, chick,
+     hat and shaker percussion. It starts on the first tap (browser
+     audio rules), sits gently under the sound effects, ducks for a
+     moment when Honey crashes, and has its own on/off button,
+     separate from the sound-effects mute. */
+  var musicOn = true, musicGain = null, musicTimer = null;
+  var musicStep = 0, musicNextTime = 0;
+  var MUSIC_VOL = 0.62, STEP_DUR = 60 / 132 / 2; // eighth notes
+  var CHORDS = {
+    G:  { root: 43, tones: [67, 71, 74] },
+    C:  { root: 48, tones: [64, 67, 72] },
+    Em: { root: 40, tones: [64, 67, 71] },
+    D:  { root: 38, tones: [66, 69, 74] }
+  };
+  var VERSE_CHORDS  = ["G", "C", "G", "D", "G", "C", "Em", "D"];
+  var CHORUS_CHORDS = ["G", "C", "Em", "D", "G", "C", "D", "G"];
+  // Melody as [midi note, length in eighth notes]; each section is
+  // 8 bars = 64 eighth notes. Verse stays low and bouncy, the chorus
+  // leaps up to the hook and climbs to a B5 before settling home.
+  var VERSE_MELODY = [
+    [74,2],[71,1],[67,1],[71,2],[74,2],   // Honey runs through the fields
+    [76,3],[74,1],[72,2],[69,2],           // tongue out, tail wagging
+    [71,2],[74,1],[79,1],[78,2],[74,2],    // over the gate she goes
+    [78,3],[76,1],[74,2],[71,2],           // ears like wings in the sun
+    [74,2],[71,1],[67,1],[71,2],[74,2],    // past the bees and the frisbees
+    [76,2],[79,2],[76,1],[74,1],[72,2],    // chasing every golden paw
+    [76,3],[74,1],[71,2],[67,2],           // good girl, keep on flying
+    [69,2],[71,1],[74,1],[78,4]            // here comes the chorus…
+  ];
+  var CHORUS_MELODY = [
+    [71,1],[74,1],[79,2],[78,1],[76,1],[74,2],  // Hon-ey, Hon-ey, flap those ears
+    [76,2],[72,1],[76,1],[79,4],                // and fly, fly, fly
+    [76,1],[79,1],[83,2],[79,1],[76,1],[74,2],  // Hon-ey, Hon-ey, over the gates
+    [78,3],[76,1],[74,2],[69,2],                // and through the sky
+    [71,1],[74,1],[79,2],[78,1],[76,1],[74,2],  // Hon-ey, Hon-ey, flap those ears
+    [76,2],[79,2],[81,1],[79,1],[76,2],         // the whole world cheering
+    [78,2],[81,2],[78,1],[76,1],[74,2],         // good girl, Honey, good girl
+    [79,4],[74,2],[71,2]                        // Honey the Vizslador!
+  ];
+  var MELODY_AT = {}; // step index (0–127) -> [midi, steps, isChorus]
+  (function () {
+    var step = 0;
+    VERSE_MELODY.forEach(function (n) { MELODY_AT[step] = [n[0], n[1], false]; step += n[1]; });
+    CHORUS_MELODY.forEach(function (n) { MELODY_AT[step] = [n[0], n[1], true]; step += n[1]; });
+  })();
+  function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  // a third below, staying in G major, for the chorus harmony
+  function harmonyMidi(m) {
+    var scale = [0, 2, 4, 6, 7, 9, 11];
+    for (var d = 3; d <= 4; d++) {
+      if (scale.indexOf(((m - d) % 12 + 12) % 12) >= 0) return m - d;
+    }
+    return m - 4;
+  }
+  var noiseBuf = null;
+  function getNoiseBuf() {
+    if (!noiseBuf) {
+      noiseBuf = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      var d = noiseBuf.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return noiseBuf;
+  }
+  // harmonica-ish lead: two slightly detuned reeds through a soft
+  // lowpass, with a gentle vibrato that blooms on longer notes
+  function leadNote(midi, t, dur, vol) {
+    var f = midiHz(midi);
+    var g = audio.createGain();
+    var filt = audio.createBiquadFilter();
+    filt.type = "lowpass"; filt.frequency.value = 2600; filt.Q.value = 0.6;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.035);
+    g.gain.setValueAtTime(vol, t + Math.max(0.04, dur - 0.07));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    filt.connect(g); g.connect(musicGain);
+    [-4, 3].forEach(function (cents) {
+      var o = audio.createOscillator();
+      o.type = "sawtooth"; o.frequency.value = f; o.detune.value = cents;
+      var og = audio.createGain(); og.gain.value = 0.5;
+      o.connect(og); og.connect(filt);
+      var lfo = audio.createOscillator(), lfoG = audio.createGain();
+      lfo.frequency.value = 5.4;
+      lfoG.gain.setValueAtTime(0, t);
+      lfoG.gain.linearRampToValueAtTime(f * 0.006, t + Math.min(0.35, dur));
+      lfo.connect(lfoG); lfoG.connect(o.frequency);
+      o.start(t); o.stop(t + dur + 0.03);
+      lfo.start(t); lfo.stop(t + dur + 0.03);
+    });
+  }
+  // banjo-ish pluck: bright triangle with a fast decay and a pick click
+  function pluckNote(midi, t, vol) {
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = "triangle"; o.frequency.value = midiHz(midi);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    o.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + 0.27);
+    var o2 = audio.createOscillator(), g2 = audio.createGain();
+    o2.type = "square"; o2.frequency.value = midiHz(midi) * 2;
+    g2.gain.setValueAtTime(vol * 0.22, t);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+    o2.connect(g2); g2.connect(musicGain);
+    o2.start(t); o2.stop(t + 0.08);
+  }
+  function bassNote(midi, t, dur, vol) {
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = "triangle"; o.frequency.value = midiHz(midi);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + dur + 0.03);
+    var o2 = audio.createOscillator(), g2 = audio.createGain();
+    o2.type = "sine"; o2.frequency.value = midiHz(midi) * 2;
+    g2.gain.setValueAtTime(vol * 0.35, t);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.7);
+    o2.connect(g2); g2.connect(musicGain);
+    o2.start(t); o2.stop(t + dur);
+  }
+  function kick(t, vol) {
+    var o = audio.createOscillator(), g = audio.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(52, t + 0.11);
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    o.connect(g); g.connect(musicGain);
+    o.start(t); o.stop(t + 0.16);
+  }
+  function noiseHit(t, dur, vol, type, freq) {
+    var src = audio.createBufferSource(); src.buffer = getNoiseBuf();
+    src.loop = true;
+    var f = audio.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+    var g = audio.createGain();
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(musicGain);
+    src.start(t, Math.random() * 0.5); src.stop(t + dur + 0.02);
+  }
+  function scheduleStep(step, t) {
+    var bar = Math.floor(step / 8), inBar = step % 8;
+    var chorus = bar >= 8;
+    var chord = CHORDS[chorus ? CHORUS_CHORDS[bar - 8] : VERSE_CHORDS[bar]];
+    // melody (+ a harmony third in the chorus, so it lifts)
+    var note = MELODY_AT[step];
+    if (note) {
+      var dur = note[1] * STEP_DUR * 0.94;
+      leadNote(note[0], t, dur, chorus ? 0.105 : 0.09);
+      if (chorus) leadNote(harmonyMidi(note[0]), t, dur, 0.045);
+    }
+    // banjo plucks: gentle quarters in the verse, rolling eighths
+    // in the chorus
+    if (chorus || inBar % 2 === 0) {
+      var pattern = [0, 1, 2, 1, 0, 1, 2, 1];
+      var toneIdx = pattern[inBar];
+      pluckNote(chord.tones[toneIdx] + (inBar === 6 ? 12 : 0), t,
+        chorus ? 0.055 : 0.042);
+    }
+    // boom-chick bass: root on 1 and 3, fifth walking up to the
+    // next bar; the chorus adds a little bounce on the "and of 4"
+    if (inBar === 0) bassNote(chord.root, t, STEP_DUR * 1.9, 0.16);
+    if (inBar === 4) bassNote(chord.root + 7, t, STEP_DUR * 1.9, 0.13);
+    if (chorus && inBar === 7) bassNote(chord.root + 12, t, STEP_DUR * 0.9, 0.08);
+    // light percussion
+    if (inBar === 0 || inBar === 4) kick(t, chorus ? 0.24 : 0.18);
+    if (inBar === 2 || inBar === 6) noiseHit(t, 0.09, chorus ? 0.075 : 0.05, "bandpass", 1900); // chick
+    noiseHit(t, 0.035, inBar % 2 ? 0.028 : 0.016, "highpass", 7500); // hat
+    noiseHit(t + STEP_DUR / 2, 0.03, 0.014, "bandpass", 6200); // shaker offbeat
+    if (chorus && inBar === 0 && bar % 4 === 0) {
+      noiseHit(t, 0.3, 0.03, "highpass", 8000); // soft crash into the phrase
+    }
+  }
+  function musicScheduler() {
+    if (!audio || !musicOn) return;
+    // if the tab slept, pick the song up from now instead of
+    // firing a burst of missed notes
+    if (musicNextTime < audio.currentTime - 0.1) {
+      musicNextTime = audio.currentTime + 0.06;
+    }
+    while (musicNextTime < audio.currentTime + 0.14) {
+      scheduleStep(musicStep, musicNextTime);
+      musicStep = (musicStep + 1) % 128; // 16 bars, then loop
+      musicNextTime += STEP_DUR;
+    }
+  }
+  function startMusic() {
+    if (!audio || !musicOn || musicTimer) return;
+    if (!musicGain) {
+      musicGain = audio.createGain();
+      musicGain.gain.value = MUSIC_VOL;
+      musicGain.connect(audio.destination);
+    }
+    musicGain.gain.cancelScheduledValues(audio.currentTime);
+    musicGain.gain.setTargetAtTime(MUSIC_VOL, audio.currentTime, 0.12);
+    musicNextTime = audio.currentTime + 0.08;
+    musicScheduler();
+    musicTimer = setInterval(musicScheduler, 27);
+  }
+  function stopMusic() {
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+    if (audio && musicGain) {
+      musicGain.gain.cancelScheduledValues(audio.currentTime);
+      musicGain.gain.setTargetAtTime(0, audio.currentTime, 0.05);
+    }
+  }
+  // dip the song under the crash, then let it swell back
+  function duckMusic() {
+    if (!audio || !musicGain || !musicOn) return;
+    var t = audio.currentTime;
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setTargetAtTime(MUSIC_VOL * 0.22, t, 0.03);
+    musicGain.gain.setTargetAtTime(MUSIC_VOL, t + 0.55, 0.45);
+  }
+  function toggleMusic() {
+    musicOn = !musicOn;
+    var btn = $("musicBtn");
+    btn.classList.toggle("off", !musicOn);
+    btn.setAttribute("aria-pressed", String(musicOn));
+    btn.setAttribute("aria-label", musicOn ? "Turn music off" : "Turn music on");
+    if (musicOn) { ensureAudio(); startMusic(); }
+    else stopMusic();
+  }
 
   // ---------- Honey artwork ----------
   function rr(c, x, y, w, h, r) {
@@ -1272,6 +1526,7 @@
     if (state !== "playing") return;
     lastCrash = kind || "gate";
     sfx.crash();
+    duckMusic();
     shake = reducedMotion.matches ? 0 : 13;
     flash = 0.55;
     state = "falling";
@@ -1313,6 +1568,7 @@
   }
   function press() {
     ensureAudio();
+    startMusic(); // first tap starts Honey's song
     if (state === "ready") start();
     else if (state === "playing") jump();
     else if (state === "over" && time - overAt > 0.45) start();
@@ -1534,9 +1790,12 @@
       if (!e.repeat) press();
     } else if (e.code === "KeyM") {
       toggleMute();
+    } else if (e.code === "KeyN") {
+      toggleMusic();
     }
   });
-  $("playAgain").addEventListener("click", function () { ensureAudio(); start(); });
+  $("playAgain").addEventListener("click", function () { ensureAudio(); startMusic(); start(); });
+  $("musicBtn").addEventListener("click", function () { toggleMusic(); });
   function toggleMute() {
     muted = !muted;
     var btn = $("muteBtn");
