@@ -278,8 +278,10 @@
      between them), dodge the angry bees, spinning frisbees, tennis
      balls and squirrels on branches that appear midway between gates
      — never lined up with a gate, so there is always a fair route
-     over, under or between — and catch golden paw prints floating
-     above some gates for a bonus point. Honey is drawn on canvas to
+     over, under or between — and catch golden paw prints scattered at
+     random heights between the gates for a bonus point: low lines to
+     run through along the floor, and arcs, diagonals and high singles
+     to fly through. Honey is drawn on canvas to
      match her artwork — warm
      golden-brown coat, lighter muzzle and belly, long floppy ear, big
      glossy eye, open smiling mouth with tongue out, red collar with a
@@ -1116,6 +1118,79 @@
     ob.y = skyObstacleY(ob);
     skyObs.push(ob);
   }
+  // Golden paw coins appear at random spots in the open stretch
+  // between gates — never just perched on top of a gate. A group is a
+  // single coin, a horizontal line, an arc to jump/fly through, or a
+  // climbing/descending diagonal, at a random height: low enough to
+  // collect while running along the floor, a hop up, mid-sky, or high.
+  // Candidates are retried until every coin sits clear of the gates
+  // and any sky obstacle, so collecting them is always fair.
+  function spawnCoins(prev, next) {
+    if (Math.random() > 0.62) return;
+    var gy = H - groundH, gw = gateWidth();
+    var minX = Math.max((prev ? prev.x + gw : 0) + 36 * K, W + 36 * K);
+    var maxX = next.x - 36 * K;
+    var maxH = (gy - 62 * K) / K; // highest coin centre, above the floor
+    if (maxX - minX < 8 * K || maxH < 80) return;
+    for (var attempt = 0; attempt < 10; attempt++) {
+      var roll = Math.random();
+      var pattern = roll < 0.34 ? "single"
+        : roll < 0.56 ? "line"
+        : roll < 0.8 ? "arc" : "diagonal";
+      var count = pattern === "single" ? 1
+        : 3 + (Math.random() < 0.45 ? 1 : 0) + (Math.random() < 0.22 ? 1 : 0);
+      var step = 44 * K;
+      while (count > 1 && (count - 1) * step > maxX - minX) count--;
+      var span = (count - 1) * step;
+      var startX = minX + Math.random() * Math.max(0, maxX - minX - span);
+      // random height band: running low, a hop, mid-sky, or high
+      var band = Math.random(), base;
+      if (band < 0.28) base = 38 + Math.random() * 18;
+      else if (band < 0.52) base = 92 + Math.random() * 60;
+      else if (band < 0.78) base = 165 + Math.random() * 73;
+      else base = 252 + Math.random() * 80;
+      var amp = 34 + Math.random() * 30; // arc rise (or dip)
+      var rising = Math.random() < 0.72;
+      var slope = (36 + Math.random() * 48) * (Math.random() < 0.5 ? -1 : 1);
+      if (pattern === "arc") {
+        base = clamp(base, rising ? 40 : 40 + amp, rising ? maxH - amp : maxH);
+      } else if (pattern === "diagonal") {
+        base = clamp(base, 40 + Math.abs(slope) / 2, maxH - Math.abs(slope) / 2);
+      } else {
+        base = clamp(base, 38, maxH);
+      }
+      var coins = [], safe = true;
+      for (var i = 0; i < count; i++) {
+        var t = count === 1 ? 0 : i / (count - 1);
+        var hgt = base;
+        if (pattern === "arc") hgt += (rising ? 1 : -1) * Math.sin(Math.PI * t) * amp;
+        else if (pattern === "diagonal") hgt += (t - 0.5) * slope;
+        var coin = {
+          x: startX + i * step,
+          y: gy - clamp(hgt, 34, maxH) * K,
+          seed: Math.random() * 10
+        };
+        // keep clear of every gate and sky obstacle
+        for (var gi = 0; gi < gates.length && safe; gi++) {
+          var g = gates[gi];
+          if (coin.x > g.x - 34 * K && coin.x < g.x + gw + 34 * K &&
+              coin.y > g.top - 42 * K) safe = false;
+        }
+        for (var oi = 0; oi < skyObs.length && safe; oi++) {
+          var ob = skyObs[oi];
+          var dx = (coin.x - ob.x) / K, dy = (coin.y - ob.baseY) / K;
+          if (ob.type === "squirrel") {
+            if ((dx / 98) * (dx / 98) + (dy / 84) * (dy / 84) < 1) safe = false;
+          } else if (dx * dx + dy * dy < 84 * 84) safe = false;
+        }
+        coins.push(coin);
+      }
+      if (safe) {
+        coins.forEach(function (coin) { tokens.push(coin); });
+        return;
+      }
+    }
+  }
   function spawnGate(x, first) {
     var gy = H - groundH;
     // Gate heights ask for different amounts of jumping: a low gate is a
@@ -1138,14 +1213,9 @@
     // sky obstacle, midway between them so it never lines up with a
     // gate into an impossible wall.
     if (prev && gates.length > 2) spawnSkyObstacle(prev, gates[gates.length - 1]);
-    // golden paw prints float above some gates as a bonus for clearing them
-    if (Math.random() < 0.5) {
-      tokens.push({
-        x: x + gateWidth() / 2,
-        y: Math.max(48 * K, top - 54 * K),
-        seed: Math.random() * 10
-      });
-    }
+    // golden paw coins scattered randomly in the stretch before this
+    // gate (spawned after the sky obstacle so they can keep clear of it)
+    spawnCoins(prev, gates[gates.length - 1]);
   }
   function start() {
     reset();
